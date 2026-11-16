@@ -61,15 +61,15 @@ export const FloatingTOC: React.FC<FloatingTOCProps> = ({ items }) => {
   if (items.length === 0) return null;
 
   return (
-    <nav className="hidden xl:block top-1/3 right-4 z-50 fixed bg-stone-900/90 shadow-xl backdrop-blur-md p-3 border border-stone-800 rounded-2xl w-60">
+    <nav className="hidden xl:block top-1/3 right-4 z-50 fixed bg-surface-panel/90 shadow-xl backdrop-blur-md p-3 border border-line-default rounded-2xl w-60">
       <ul className="space-y-3">
         {items.map((item) => (
           <li key={item.id}>
             <button
               onClick={() => scrollTo(item.id)}
-              className={`text-left cursor-pointer p-3 w-full text-xs font-medium transition-colors truncate hover:text-white hover:bg-white/5 rounded-lg ${activeId === item.id
-                ? 'text-white'
-                : 'text-stone-400 '
+              className={`text-left cursor-pointer p-3 w-full text-xs font-medium transition-colors truncate hover:text-fg-primary hover:bg-surface-hover rounded-lg ${activeId === item.id
+                ? 'text-fg-primary'
+                : 'text-fg-tertiary '
                 }`}
             >
               {item.title}

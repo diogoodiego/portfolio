@@ -46,7 +46,8 @@
       "depth": "Drilling monitoring platform.",
       "ifsolve": "Platform for evaluating UX heuristics.",
       "geowellex": "Educational portal for the energy sector.",
-      "diga": "Card game digital experience."
+      "diga": "Card game digital experience.",
+      "smp": "Drilling performance indicators page."
     },
     "projectRoles": {
       "productDesign": "Product Design",
@@ -244,5 +245,192 @@
   "StoryCard": {
     "uiChallengeTitle": "Ui chalange",
     "uiChallengeCaption": "The images being displayed are a challenge I do to try and replicate interfaces I found beautiful in Figma, and these are some of the ones I liked the most."
+  },
+  "SmpWeb": {
+    "meta": "Case study: user research on SMP Web",
+    "title": "When the chart has the data, but not the answer",
+    "date": "Nov 13, 2026",
+    "intro": "Drilling an oil well is expensive every single day, and the people following the operation need to answer a simple question: are we on schedule? On SMP Web, a drilling monitoring system, only 1 of 3 users could answer that question from the chart on screen. I placed a block above the chart that spells out the difference in meters and, in validation, 4 of 4 new users answered correctly, in 2.5 seconds on average. The block is already in production.",
+    "toc": {
+      "context": "Context",
+      "problem": "The problem: two lines and no answer",
+      "solution": "The solution: the difference written on screen",
+      "validation": "Validation",
+      "limits": "Limitations",
+      "sources": "Sources"
+    },
+    "fig": {
+      "pipeline": "What SMP Web is",
+      "profiles": "User profiles",
+      "steps": "How the project unfolded",
+      "problem": "Figure 1. Version tested in the first round. The chart with the planned and actual lines is on the right, under the title Drilling progress.",
+      "beforeAfter": "Drilling progress · before and after",
+      "progress": "Figure 2. Progress block in the revised version: current depth and the difference from the plan sit at the top; below them, the bar to the target, the required pace and the line chart."
+    },
+    "context1": "Drilling an oil well can take weeks: the rig, the equipment that bores into the ground, advances meter by meter down to the depth set in the plan. The rig is rented by the day, and the cost of the operation depends mostly on time. In offshore wells, 70% to 80% of the cost is tied to how long the operation takes (McKinsey, 2015), and a semi-submersible rig contracted by bp in 2026 costs US$ 375 thousand per day (Brazil Energy Insight, 2026). That is why comparing actual progress against the plan is an established practice in the industry (Thonhauser et al., SPE 99880): spotting a delay early is what lets you act before it turns into cost.",
+    "context2": "SMP Web, built by Geowellex, is the software these teams use to follow drilling: data leaves the monitoring cabin installed next to the rig and reaches the interface through the cloud.",
+    "context3": "The people who check the performance indicators page, the SMP Web screen that summarizes drilling progress, are geologists, petroleum engineers and cabin operators, the professionals who work in the monitoring cabin next to the rig. Many of them work for operators, the companies responsible for the well. The profiles differ, but they all need to know quickly whether the operation is on pace.",
+    "context4": "I'm a product designer at Geowellex. On this project I ran the interviews, analyzed the results and made the sketches and Figma prototypes, working with two developers and a product manager (PM). The redesign started when the page had to take on a new set of drilling performance indicators; before reorganizing it, I interviewed users to understand where reading broke down.",
+    "problem1": "In the version tested in the first round, progress was shown on a depth-over-days chart with two lines: actual depth, recorded day by day, and planned depth. In this kind of chart, common in the industry, depth grows downward: the lower the line goes, the deeper the well.",
+    "problem2": "I asked 3 users, two geologists and one petroleum engineer, whether drilling was behind or ahead of plan. Only the engineer answered correctly; the two geologists couldn't compare the lines.",
+    "problem3": "To answer, a person had to find the current point on each line, estimate the vertical distance between them and remember that, on this chart, going down means moving forward. Research on visual perception helps explain the failure: when two curves run in the same direction, the eye tends to judge the shortest distance between them, not the vertical difference, which makes the gap look smaller than it is. William Cleveland demonstrated this effect with William Playfair's classic charts (Wheeler, 2013).",
+    "problem4": "Stephen Few, a reference in dashboard design, defines a dashboard as a single screen with the most important information for the user's job, made to be read at a glance (UXmatters, 2007). A screen where 2 of 3 users can't find the main answer doesn't do that job.",
+    "solution1": "In the revised version, I placed a progress block above the chart that answers the question without requiring a comparison. Its central element is the difference from the day's plan, that is, where drilling should be today: in the example, +1.61 m, meaning 1.61 meters ahead, next to the current depth (1,282.56 m). A bar shows progress toward the target, the well's final depth, with a marker for the day's plan. The line chart stays right below, as detail.",
+    "solution2": "The block also carries information for the follow-up question, whether the current pace is enough to reach the target: a text-and-color status showing whether the operation is above or below the required pace (Ahead of required pace or Behind required pace), the actual average advance next to the required advance in meters per day, and the projected finish date. Validation only tested reading the delay; these elements haven't been evaluated with users yet.",
+    "solution3": "The progress block format is already used in other Geowellex systems; reusing it keeps the products consistent and builds on a pattern users already know. The choice also follows two data visualization recommendations. Guides on plan-versus-actual comparisons recommend showing the difference explicitly instead of making the reader estimate the distance between two lines (How to Visualize Plan vs Actual). And in Cleveland and McGill's classic ranking of graphical perception, position along a common scale, like the end of a bar, is what we read most accurately, ahead of lengths, angles and areas (Cornell INFO 3312).",
+    "validation1": "To validate the solution, I interviewed 4 users who hadn't seen the page before, 2 cabin operators and 2 geologists, and asked the same question from the first round on the revised version.",
+    "validationTable": {
+      "head": [
+        "",
+        "Round 1",
+        "Round 2"
+      ],
+      "rows": [
+        [
+          "Version",
+          "Two lines",
+          "Progress block"
+        ],
+        [
+          "Participants",
+          "3 (2 geologists, 1 petroleum engineer)",
+          "4 new (2 geologists, 2 cabin operators)"
+        ],
+        [
+          "Answered correctly",
+          "1 of 3",
+          "4 of 4"
+        ]
+      ]
+    },
+    "validation2": "All 4 participants answered in 2 to 4 seconds, 2.5 s on average, and the question was among the fastest of the whole session. The two new geologists, the profile that struggled most in the first round, got it right on the first try.",
+    "validation3": "The three users from the first round also saw the revised version. One of the geologists, who hadn't been able to answer before, said something like: \"Wow, now it works! Now I can see whether it's behind or not. Remember how, with the other one, we weren't sure?\"",
+    "validation4": "The progress block is already in production, and so far I haven't received any reports of difficulty with it.",
+    "limits1": "The results come from 7 users across two rounds and point to a direction, without statistical value. The revision also changed other components on the page; I attribute the improvement in reading the delay to the progress block because it was the change made in the area that answers that question. The costs cited in Context describe the industry and don't measure SMP Web's impact. The absence of reports in production is also no substitute for usage measurement.",
+    "sources": [
+      {
+        "pre": "Brun, A.; Aerts, G.; Jerkø, M. ",
+        "label": "How to achieve 50% reduction in offshore drilling costs",
+        "href": "https://www.mckinsey.com/~/media/McKinsey/dotcom/client_service/Oil%20and%20gas/PDFs/How%20to%20achieve%2050%20percent%20reduction%20in%20offshore%20drilling%20costs.ashx",
+        "post": ". McKinsey & Company, 2015."
+      },
+      {
+        "pre": "",
+        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
+        "href": "https://brazilenergyinsight.com/2026/03/12/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+        "post": ". Brazil Energy Insight, 2026."
+      },
+      {
+        "pre": "Thonhauser, G. et al. ",
+        "label": "Use of Real-Time Rig-Sensor Data To Improve Daily Drilling Reporting, Benchmarking, and Planning: A Case Study",
+        "href": "https://www.ipt.ntnu.no/~kleppe/pub/ie2006/pdfs/spe99880.pdf",
+        "post": ". SPE 99880, 2006."
+      },
+      {
+        "pre": "",
+        "label": "Book Review: Information Dashboard Design",
+        "href": "https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php",
+        "post": ", on Stephen Few's book. UXmatters, 2007."
+      },
+      {
+        "pre": "Wheeler, A. ",
+        "label": "Hanging rootograms and viz differences in time series",
+        "href": "https://andrewpwheeler.com/2013/08/28/hanging-rootograms-and-viz-differences-in-time-series/",
+        "post": ", 2013."
+      },
+      {
+        "pre": "",
+        "label": "How to Visualize Plan vs Actual",
+        "href": "https://nastengraph.substack.com/p/how-to-visualize-plan-vs-actual",
+        "post": "."
+      },
+      {
+        "pre": "",
+        "label": "Graphical perception",
+        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
+        "post": ". Cornell University, INFO 3312."
+      }
+    ],
+    "diagrams": {
+      "pipeline": {
+        "data": "operation data",
+        "cloud": "Cloud",
+        "indicators": "indicators",
+        "rig": "Drilling rig",
+        "rigSub": "where drilling happens",
+        "cabin": "Cabin",
+        "cabinSub": "sends the operation data",
+        "web": "SMP Web",
+        "webSub": "shows the indicators"
+      },
+      "profiles": {
+        "question": "Is the operation behind or ahead?",
+        "geo": "Geologists",
+        "geoSub": "2 in round 1 and 2 in round 2",
+        "eng": "Petroleum engineers",
+        "engSub": "1 interviewed in round 1",
+        "op": "Cabin operators",
+        "opSub": "2 interviewed in round 2"
+      },
+      "steps": [
+        {
+          "title": "Round 1",
+          "lines": [
+            "3 users, line chart",
+            "behind or ahead?"
+          ]
+        },
+        {
+          "title": "Problem",
+          "lines": [
+            "1 of 3 read the delay",
+            "by comparing two lines"
+          ]
+        },
+        {
+          "title": "Solution",
+          "lines": [
+            "progress block at the top",
+            "difference written in meters"
+          ]
+        },
+        {
+          "title": "Round 2",
+          "lines": [
+            "4 new users",
+            "same question, new version"
+          ]
+        },
+        {
+          "title": "Validation",
+          "lines": [
+            "4 of 4 read the delay",
+            "2.5 s on average"
+          ]
+        },
+        {
+          "title": "In production",
+          "lines": [
+            "block in use on SMP Web",
+            "no reports of difficulty"
+          ]
+        }
+      ],
+      "beforeAfter": {
+        "before": "Before: two depth lines",
+        "after": "After: progress block",
+        "planned": "planned",
+        "observed": "actual",
+        "time": "time",
+        "value": "1,282.56 m",
+        "delta": "+1.61 m",
+        "target": "target 1,500 m",
+        "plan": "today's plan",
+        "beforeQ": "Behind or ahead? The user has to work it out.",
+        "beforeR": "Round 1: 1 of 3 got it right",
+        "afterQ": "The answer is already written: ahead.",
+        "afterR": "Round 2: 4 of 4 got it right"
+      }
+    }
   }
 }

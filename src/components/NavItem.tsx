@@ -22,11 +22,11 @@ export const NavItem: React.FC<NavItemProps> = ({
       onClick={onClick}
       className={`relative rounded-full text-sm font-medium px-5 py-3 transition-all duration-400 leading-none h-full flex items-center
         ${isActive
-          ? "text-white bg-white/10 "
-          : "text-white/65 hover:text-white after:w-0 hover:after:w-full"
+          ? "text-fg-primary bg-surface-selected "
+          : "text-fg-tertiary hover:text-fg-primary after:w-0 hover:after:w-full"
         } ${className || ""}`}
     >
-      {isActive ? <span className="top-0 left-1/2 absolute bg-white rounded-b-full w-8 h-[3px] -translate-x-1/2"></span> : ""}
+      {isActive ? <span className="top-0 left-1/2 absolute bg-fg-primary rounded-b-full w-8 h-[3px] -translate-x-1/2"></span> : ""}
       {children}
     </Link>
   );

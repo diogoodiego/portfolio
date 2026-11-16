@@ -9,7 +9,7 @@ export default function GeowellexCaseStudy() {
   const t = useTranslations("Geowellex");
 
   return (
-    <main className="relative bg-stone-950 selection:bg-rose-500 min-h-screen font-sans text-stone-300 selection:text-white">
+    <main className="relative bg-surface-canvas selection:bg-rose-500 min-h-screen font-sans text-fg-secondary selection:text-fg-primary">
       <Navbar />
 
       {/* Main Article Content Container */}
@@ -20,16 +20,16 @@ export default function GeowellexCaseStudy() {
             {t("meta")}
           </div>
 
-          <h1 className="font-bold text-white text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight">
+          <h1 className="font-bold text-fg-primary text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight">
             {t("title")}
           </h1>
 
-          <p className="font-medium text-stone-300 text-xl sm:text-2xl leading-relaxed">
+          <p className="font-medium text-fg-secondary text-xl sm:text-2xl leading-relaxed">
             {t("subtitle")}
           </p>
 
-          <div className="space-y-2 bg-stone-900/40 p-6 border border-stone-800/50 rounded-xl text-stone-400 text-base sm:text-lg leading-relaxed">
-            <div><strong className="text-stone-300">{t("role")}</strong> {t("roleVal")}</div>
+          <div className="space-y-2 bg-surface-panel/40 p-6 border border-line-subtle rounded-xl text-fg-tertiary text-base sm:text-lg leading-relaxed">
+            <div><strong className="text-fg-secondary">{t("role")}</strong> {t("roleVal")}</div>
           </div>
 
 
@@ -37,10 +37,10 @@ export default function GeowellexCaseStudy() {
 
         {/* Section 1 */}
         <section className="space-y-4">
-          <h2 className="font-bold text-white text-2xl sm:text-3xl tracking-tight">
+          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
             {t("contentTitle")}
           </h2>
-          <p className="text-stone-300 text-base sm:text-lg leading-relaxed">
+          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
             {t("contentText")}
           </p>
         </section>

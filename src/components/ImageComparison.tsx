@@ -19,7 +19,7 @@ export function ImageComparison({
   const [sliderPosition, setSliderPosition] = useState(50);
 
   return (
-    <div className="group relative shadow-2xl border border-white/5 rounded-2xl w-full aspect-[16/10] sm:aspect-video overflow-hidden select-none">
+    <div className="group relative shadow-2xl border border-line-subtle rounded-2xl w-full aspect-[16/10] sm:aspect-video overflow-hidden select-none">
       {/* Right Image (Background) */}
       <Image
         src={rightImage}
@@ -50,7 +50,7 @@ export function ImageComparison({
         <div className="bg-zinc-400 w-1 h-full" />
 
         {/* Handle */}
-        <div className="absolute flex justify-center items-center bg-white shadow-lg rounded-md w-8 h-8 transform">
+        <div className="absolute flex justify-center items-center bg-action-primary shadow-lg rounded-md w-8 h-8 transform">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -61,7 +61,7 @@ export function ImageComparison({
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-stone-800"
+            className="text-action-primary-fg"
           >
             <polyline points="9 16 5 12 9 8"></polyline>
             <polyline points="15 8 19 12 15 16"></polyline>

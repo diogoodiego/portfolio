@@ -26,7 +26,7 @@ export default function DigaDuvidoCaseStudy() {
   };
 
   return (
-    <main className="relative bg-stone-950 selection:bg-rose-500 min-h-screen font-sans text-stone-300 selection:text-white">
+    <main className="relative bg-surface-canvas selection:bg-rose-500 min-h-screen font-sans text-fg-secondary selection:text-fg-primary">
       <Navbar />
 
       {/* Main Article Content Container */}
@@ -37,16 +37,16 @@ export default function DigaDuvidoCaseStudy() {
             {t("meta")}
           </div>
 
-          <h1 className="font-bold text-white text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight">
+          <h1 className="font-bold text-fg-primary text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight">
             {t("title")}
           </h1>
 
-          <p className="font-medium text-stone-300 text-xl sm:text-2xl leading-relaxed">
+          <p className="font-medium text-fg-secondary text-xl sm:text-2xl leading-relaxed">
             {t("subtitle")}
           </p>
 
-          <div className="space-y-2 bg-stone-900/40 p-6 border border-stone-800/50 rounded-xl text-stone-400 text-base sm:text-lg leading-relaxed">
-            <div><strong className="text-stone-300">{t("role")}</strong> {t("roleVal")}</div>
+          <div className="space-y-2 bg-surface-panel/40 p-6 border border-line-subtle rounded-xl text-fg-tertiary text-base sm:text-lg leading-relaxed">
+            <div><strong className="text-fg-secondary">{t("role")}</strong> {t("roleVal")}</div>
           </div>
 
 
@@ -54,15 +54,15 @@ export default function DigaDuvidoCaseStudy() {
 
         {/* Section 1 */}
         <section className="space-y-6">
-          <h2 className="font-bold text-white text-2xl sm:text-3xl tracking-tight">
+          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
             {t("contentTitle")}
           </h2>
-          <p className="text-stone-300 text-base sm:text-lg leading-relaxed">
+          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
             {t("contentText")}
           </p>
 
           {/* Slider */}
-          <div className="relative w-full aspect-[16/10] overflow-hidden rounded-md border border-stone-800 group bg-stone-900/40">
+          <div className="relative w-full aspect-[16/10] overflow-hidden rounded-md border border-line-default group bg-surface-panel/40">
             {images.map((src, index) => (
               <div
                 key={index}
@@ -83,13 +83,13 @@ export default function DigaDuvidoCaseStudy() {
             {/* Controls */}
             <button
               onClick={(e) => { e.stopPropagation(); handlePrev(); }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-surface-overlay hover:bg-surface-overlay text-fg-primary p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
             <button
               onClick={(e) => { e.stopPropagation(); handleNext(); }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/50 hover:bg-black/80 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-surface-overlay hover:bg-surface-overlay text-fg-primary p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
             >
               <ChevronRight className="w-6 h-6" />
             </button>
@@ -101,7 +101,7 @@ export default function DigaDuvidoCaseStudy() {
                   key={index}
                   onClick={(e) => { e.stopPropagation(); setCurrentIndex(index); }}
                   className={`w-2 h-2 rounded-full transition-all cursor-pointer ${
-                    index === currentIndex ? "bg-white w-4" : "bg-white/40 hover:bg-white/70"
+                    index === currentIndex ? "bg-fg-primary w-4" : "bg-fg-disabled hover:bg-fg-tertiary"
                   }`}
                 />
               ))}
@@ -113,7 +113,7 @@ export default function DigaDuvidoCaseStudy() {
       {/* Image Lightbox Overlay */}
       {expandedImage && (
         <div
-          className="z-50 fixed inset-0 flex justify-center items-center bg-black/90 backdrop-blur-sm p-4 sm:p-8 transition-all cursor-zoom-out"
+          className="z-50 fixed inset-0 flex justify-center items-center bg-surface-overlay backdrop-blur-sm p-4 sm:p-8 transition-all cursor-zoom-out"
           onClick={() => setExpandedImage(null)}
         >
           <div className="relative flex justify-center items-center w-full max-w-7xl max-h-[90vh]">

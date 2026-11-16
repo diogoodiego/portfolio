@@ -25,10 +25,10 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
 
   const itemContent = (
     <>
-      <span className={`${lg ? "font-medium text-3xl md:text-5xl tracking-tight" : "font-iceberg text-2xl"} text-stone-400 group-hover/item:text-stone-50 transition-colors duration-200`}>
+      <span className={`${lg ? "font-medium text-3xl md:text-5xl tracking-tight" : "font-iceberg text-2xl"} text-fg-tertiary group-hover/item:text-fg-primary transition-colors duration-200`}>
         {item.name}
       </span>
-      <span className={`${lg ? "text-base" : "text-sm"} text-stone-600 group-hover/item:text-stone-50 text-right italic transition-colors duration-200`}>
+      <span className={`${lg ? "text-base" : "text-sm"} text-fg-disabled group-hover/item:text-fg-primary text-right italic transition-colors duration-200`}>
         {item.meta.match(/^\d+$/) ? `${item.meta}` : item.meta}
       </span>
     </>
@@ -48,7 +48,7 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
             top: mousePos.y + 20,
           }}
         >
-          <div className="bg-black shadow-2xl p-2 rounded-xl w-64 md:w-80 overflow-hidden">
+          <div className="bg-surface-canvas shadow-2xl p-2 rounded-xl w-64 md:w-80 overflow-hidden">
             <div className="relative rounded-lg w-full aspect-video overflow-hidden">
               {item.thumbnail.endsWith(".mp4") ? (
                 <video
@@ -69,9 +69,9 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
             </div>
 
             <div className="p-3">
-              <h4 className="font-bold text-white text-sm">{item.name}</h4>
+              <h4 className="font-bold text-fg-primary text-sm">{item.name}</h4>
               {item.description && (
-                <p className="mt-1 text-stone-400 text-xs line-clamp-2">
+                <p className="mt-1 text-fg-tertiary text-xs line-clamp-2">
                   {item.description}
                 </p>
               )}
@@ -80,7 +80,7 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
                   {item.roles.map((role, i) => (
                     <span
                       key={i}
-                      className="bg-stone-800 px-2 py-0.5 rounded text-[9px] text-stone-300"
+                      className="bg-surface-raised px-2 py-0.5 rounded text-[9px] text-fg-secondary"
                     >
                       {role}
                     </span>
@@ -97,7 +97,7 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
   return (
     <>
       <li
-        className={`group/item flex justify-between items-center text-xs cursor-pointer ${lg ? "py-8 md:py-10 border-b border-stone-800" : ""}`}
+        className={`group/item flex justify-between items-center text-xs cursor-pointer ${lg ? "py-8 md:py-10 border-b border-line-default" : ""}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onMouseMove={handleMouseMove}

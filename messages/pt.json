@@ -46,7 +46,8 @@
       "depth": "Plataforma de monitoramento de perfuração.",
       "ifsolve": "Plataforma para avaliação de heurísticas de UX.",
       "geowellex": "Portal educacional para o setor de energia.",
-      "diga": "Experiência digital de jogo de cartas."
+      "diga": "Experiência digital de jogo de cartas.",
+      "smp": "Página de indicadores de performance da perfuração."
     },
     "projectRoles": {
       "productDesign": "Product Design",
@@ -244,5 +245,192 @@
   "StoryCard": {
     "uiChallengeTitle": "Ui chalange",
     "uiChallengeCaption": "As imagens que estão sendo exibidas são um desafio que tento fazer para tentar replicar no Figma interfaces que achei bonitas e que essas são algumas que mais gostei."
+  },
+  "SmpWeb": {
+    "meta": "Estudo de caso: pesquisa com usuários no SMP Web",
+    "title": "Quando o gráfico tem a informação, mas não a resposta",
+    "date": "13 nov 2026",
+    "intro": "Perfurar um poço de petróleo custa caro a cada dia, e quem acompanha a operação precisa responder a uma pergunta simples: estamos dentro do prazo? No SMP Web, sistema de monitoramento de perfuração, apenas 1 de 3 usuários conseguiu responder a essa pergunta pelo gráfico da tela. Coloquei acima do gráfico um bloco que escreve a diferença em metros e, na validação, 4 de 4 usuários novos responderam corretamente, em 2,5 segundos em média. O bloco já está em produção.",
+    "toc": {
+      "context": "Contexto",
+      "problem": "O problema: duas linhas e nenhuma resposta",
+      "solution": "A solução: a diferença escrita na tela",
+      "validation": "A validação",
+      "limits": "Limitações",
+      "sources": "Fontes"
+    },
+    "fig": {
+      "pipeline": "O que é o SMP Web",
+      "profiles": "Perfis de usuário",
+      "steps": "O percurso do projeto",
+      "problem": "Figura 1. Versão testada na primeira rodada. O gráfico com as linhas planejada e realizada fica à direita, sob o título Drilling progress (progresso da perfuração).",
+      "beforeAfter": "Progresso da perfuração · antes e depois",
+      "progress": "Figura 2. Bloco de progresso da versão revisada: a profundidade atual e a diferença em relação ao plano ficam no topo; abaixo, a barra até a meta, o ritmo necessário e o gráfico de linhas."
+    },
+    "context1": "Perfurar um poço de petróleo pode levar semanas: a sonda, o equipamento que perfura o solo, avança metro a metro até a profundidade definida no planejamento. A sonda é alugada por diária, e o custo da operação depende sobretudo do tempo. Em poços no mar, de 70% a 80% do custo está ligado à duração da operação (McKinsey, 2015), e uma sonda semissubmersível contratada pela bp em 2026 custa US$ 375 mil por dia (Brazil Energy Insight, 2026). Por isso, comparar o progresso realizado com o planejado é uma prática consolidada no setor (Thonhauser et al., SPE 99880): perceber cedo um atraso é o que permite agir antes que ele vire custo.",
+    "context2": "O SMP Web, desenvolvido pela Geowellex, é o software que essas equipes usam para acompanhar a perfuração: os dados saem da cabine de monitoramento instalada ao lado da sonda e chegam à interface pela nuvem.",
+    "context3": "Quem consulta a página de indicadores de performance, a tela do SMP Web que resume o andamento da perfuração, são geólogos, engenheiros de petróleo e operadores de cabine, os profissionais que trabalham na cabine de monitoramento junto à sonda. Muitos deles são de empresas operadoras, as empresas responsáveis pelo poço. Os perfis são diferentes, mas todos precisam saber rapidamente se a operação está no ritmo previsto.",
+    "context4": "Sou product designer na Geowellex. Neste projeto, conduzi as entrevistas, analisei os resultados e fiz os sketches e os protótipos no Figma, trabalhando com dois desenvolvedores e um gerente de produto (PM). O redesign começou quando a página precisou receber um novo conjunto de indicadores sobre o desempenho da perfuração; antes de reorganizá-la, entrevistei os usuários para entender onde a leitura falhava.",
+    "problem1": "Na versão testada na primeira rodada, o progresso aparecia em um gráfico de profundidade ao longo dos dias, com duas linhas: a profundidade realizada, registrada dia a dia, e a profundidade planejada. Nesse tipo de gráfico, comum no setor, a profundidade cresce para baixo: quanto mais a linha desce, mais fundo está o poço.",
+    "problem2": "Perguntei a 3 usuários, dois geólogos e um engenheiro de petróleo, se a perfuração estava atrasada ou adiantada em relação ao plano. Apenas o engenheiro respondeu corretamente; os dois geólogos não conseguiram comparar as linhas.",
+    "problem3": "Para responder, a pessoa precisava achar o ponto atual em cada linha, estimar a distância vertical entre elas e lembrar que, nesse gráfico, descer significa avançar. A pesquisa em percepção visual ajuda a explicar a falha: quando duas curvas seguem na mesma direção, o olho tende a avaliar a menor distância entre elas, e não a diferença vertical, o que faz a diferença parecer menor do que é. William Cleveland demonstrou esse efeito com os gráficos clássicos de William Playfair (Wheeler, 2013).",
+    "problem4": "Stephen Few, referência em design de dashboards, define o dashboard como uma tela única com a informação mais importante para o trabalho de quem o usa, feita para ser lida num relance (UXmatters, 2007). Uma tela em que 2 de 3 usuários não encontram a resposta principal não cumpre esse papel.",
+    "solution1": "Na versão revisada, coloquei acima do gráfico um bloco de progresso que responde à pergunta sem exigir comparação. O elemento central é a diferença em relação ao plano do dia, isto é, onde a perfuração deveria estar hoje: no exemplo, +1,61 m, ou seja, 1,61 metro adiantado, ao lado da profundidade atual (1.282,56 m). Uma barra mostra o avanço até a meta, a profundidade final do poço, com um marcador do plano do dia. O gráfico de linhas continua logo abaixo, como detalhe.",
+    "solution2": "O bloco também traz informações para a pergunta seguinte, se o ritmo atual basta para chegar à meta: um status em texto e cor que indica se a operação está acima ou abaixo do ritmo necessário (Ahead of required pace ou Behind required pace), o avanço médio real ao lado do avanço necessário, em metros por dia, e a data prevista de término. A validação testou apenas a leitura do atraso; esses elementos ainda não foram avaliados com usuários.",
+    "solution3": "O formato de bloco de progresso já é usado em outros sistemas da Geowellex; reaproveitá-lo mantém a consistência entre os produtos e parte de um padrão que os usuários já conhecem. A escolha também segue duas recomendações da visualização de dados. Guias sobre comparação entre planejado e realizado recomendam mostrar a diferença de forma explícita, em vez de deixar o leitor estimar a distância entre duas linhas (How to Visualize Plan vs Actual). E, no ranking clássico de Cleveland e McGill sobre percepção gráfica, a posição ao longo de uma escala comum, como a ponta de uma barra, é o que lemos com mais precisão, acima de comprimentos, ângulos e áreas (Cornell INFO 3312).",
+    "validation1": "Para validar a solução, entrevistei 4 usuários que ainda não conheciam a página, 2 operadores de cabine e 2 geólogos, e fiz a mesma pergunta da primeira rodada na versão revisada.",
+    "validationTable": {
+      "head": [
+        "",
+        "1ª rodada",
+        "2ª rodada"
+      ],
+      "rows": [
+        [
+          "Versão",
+          "Duas linhas",
+          "Bloco de progresso"
+        ],
+        [
+          "Participantes",
+          "3 (2 geólogos, 1 engenheiro de petróleo)",
+          "4 novos (2 geólogos, 2 operadores de cabine)"
+        ],
+        [
+          "Responderam corretamente",
+          "1 de 3",
+          "4 de 4"
+        ]
+      ]
+    },
+    "validation2": "Os 4 participantes responderam em 2 a 4 segundos, 2,5 s em média, e a pergunta ficou entre as mais rápidas de toda a sessão. Os dois geólogos novos, perfil que teve mais dificuldade na primeira rodada, acertaram na primeira tentativa.",
+    "validation3": "Os três usuários da primeira rodada também viram a versão revisada. Um dos geólogos, que antes não havia conseguido responder, comentou algo como: \"Nossa, agora sim! Agora eu consigo ver se está atrasado ou não. Lembra que, da outra, a gente ficou na dúvida?\"",
+    "validation4": "O bloco de progresso já está em produção, e até o momento não recebi relatos de dificuldade com ele.",
+    "limits1": "Os resultados vêm de 7 usuários em duas rodadas e indicam uma direção, sem valor estatístico. A revisão também alterou outros componentes da página; atribuo a melhora na leitura do atraso ao bloco de progresso porque ele foi a mudança feita na área que responde a essa pergunta. Os custos citados no Contexto descrevem o setor e não medem o impacto do SMP Web. A ausência de relatos em produção também não substitui uma medição de uso.",
+    "sources": [
+      {
+        "pre": "Brun, A.; Aerts, G.; Jerkø, M. ",
+        "label": "How to achieve 50% reduction in offshore drilling costs",
+        "href": "https://www.mckinsey.com/~/media/McKinsey/dotcom/client_service/Oil%20and%20gas/PDFs/How%20to%20achieve%2050%20percent%20reduction%20in%20offshore%20drilling%20costs.ashx",
+        "post": ". McKinsey & Company, 2015."
+      },
+      {
+        "pre": "",
+        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
+        "href": "https://brazilenergyinsight.com/2026/03/12/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+        "post": ". Brazil Energy Insight, 2026."
+      },
+      {
+        "pre": "Thonhauser, G. et al. ",
+        "label": "Use of Real-Time Rig-Sensor Data To Improve Daily Drilling Reporting, Benchmarking, and Planning: A Case Study",
+        "href": "https://www.ipt.ntnu.no/~kleppe/pub/ie2006/pdfs/spe99880.pdf",
+        "post": ". SPE 99880, 2006."
+      },
+      {
+        "pre": "",
+        "label": "Book Review: Information Dashboard Design",
+        "href": "https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php",
+        "post": ", sobre o livro de Stephen Few. UXmatters, 2007."
+      },
+      {
+        "pre": "Wheeler, A. ",
+        "label": "Hanging rootograms and viz differences in time series",
+        "href": "https://andrewpwheeler.com/2013/08/28/hanging-rootograms-and-viz-differences-in-time-series/",
+        "post": ", 2013."
+      },
+      {
+        "pre": "",
+        "label": "How to Visualize Plan vs Actual",
+        "href": "https://nastengraph.substack.com/p/how-to-visualize-plan-vs-actual",
+        "post": "."
+      },
+      {
+        "pre": "",
+        "label": "Graphical perception",
+        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
+        "post": ". Cornell University, INFO 3312."
+      }
+    ],
+    "diagrams": {
+      "pipeline": {
+        "data": "dados da operação",
+        "cloud": "Nuvem",
+        "indicators": "indicadores",
+        "rig": "Sonda de perfuração",
+        "rigSub": "onde a perfuração acontece",
+        "cabin": "Cabine",
+        "cabinSub": "envia os dados da operação",
+        "web": "SMP Web",
+        "webSub": "mostra os indicadores"
+      },
+      "profiles": {
+        "question": "A operação está atrasada ou adiantada?",
+        "geo": "Geólogos",
+        "geoSub": "2 na 1ª rodada e 2 na 2ª",
+        "eng": "Engenheiros de petróleo",
+        "engSub": "1 entrevistado na 1ª rodada",
+        "op": "Operadores de cabine",
+        "opSub": "2 entrevistados na 2ª rodada"
+      },
+      "steps": [
+        {
+          "title": "1ª rodada",
+          "lines": [
+            "3 usuários, gráfico de linhas",
+            "atrasada ou adiantada?"
+          ]
+        },
+        {
+          "title": "Problema",
+          "lines": [
+            "1 de 3 leu o atraso",
+            "comparando duas linhas"
+          ]
+        },
+        {
+          "title": "Solução",
+          "lines": [
+            "bloco de progresso no topo",
+            "diferença escrita em metros"
+          ]
+        },
+        {
+          "title": "2ª rodada",
+          "lines": [
+            "4 usuários novos",
+            "mesma pergunta, nova versão"
+          ]
+        },
+        {
+          "title": "Validação",
+          "lines": [
+            "4 de 4 leram o atraso",
+            "2,5 s em média"
+          ]
+        },
+        {
+          "title": "Em produção",
+          "lines": [
+            "bloco em uso no SMP Web",
+            "sem relatos de dificuldade"
+          ]
+        }
+      ],
+      "beforeAfter": {
+        "before": "Antes: duas linhas de profundidade",
+        "after": "Depois: bloco de progresso",
+        "planned": "planejado",
+        "observed": "realizado",
+        "time": "tempo",
+        "value": "1282,56 m",
+        "delta": "+1,61 m",
+        "target": "meta de 1500 m",
+        "plan": "plano do dia",
+        "beforeQ": "Atrasada ou adiantada? O usuário precisa deduzir.",
+        "beforeR": "1ª rodada: 1 de 3 acertaram",
+        "afterQ": "A resposta já vem escrita: adiantada.",
+        "afterR": "2ª rodada: 4 de 4 acertaram"
+      }
+    }
   }
 }

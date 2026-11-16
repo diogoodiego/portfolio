@@ -143,7 +143,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
         onMouseMove={handleMouseMove}
         onTouchStart={() => setIsPaused(true)}
         onTouchEnd={() => setIsPaused(false)}
-        className={`group relative flex min-h-[300px] h-full w-full select-none flex-col justify-between overflow-hidden rounded-lg bg-stone-900 shadow-xl transition-all duration-300 hover:border-white/20 cursor-pointer ${className}`}
+        className={`group relative flex min-h-[300px] h-full w-full select-none flex-col justify-between overflow-hidden rounded-lg bg-surface-panel shadow-xl transition-all duration-300 hover:border-line-focus cursor-pointer ${className}`}
       >
       {/* Background Image with Framer Motion crossfade */}
       <AnimatePresence mode="popLayout">
@@ -170,7 +170,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
       {/* Top Header: Title + Progress Bars with Gradient Background */}
       <div className="z-10 flex flex-col gap-2 p-4 bg-gradient-to-b from-black/80 via-black/40 to-transparent pointer-events-none pb-8">
         {/* Title */}
-        <h3 className="text-white font-medium text-sm drop-shadow-md">
+        <h3 className="text-fg-primary font-medium text-sm drop-shadow-md">
           {t('uiChallengeTitle')}
         </h3>
         
@@ -193,7 +193,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
                   setCurrentIndex(index);
                   setProgress(0);
                 }}
-                className="flex-1 bg-white/25 hover:bg-white/40 backdrop-blur-sm rounded-full h-1 overflow-hidden transition-colors cursor-pointer"
+                className="flex-1 bg-fg-disabled hover:bg-fg-disabled backdrop-blur-sm rounded-full h-1 overflow-hidden transition-colors cursor-pointer"
               >
                 <div
                   className="bg-gradient-to-r from-white/90 to-white rounded-full h-full transition-all duration-75 ease-linear"
@@ -213,7 +213,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
             e.stopPropagation();
             prevStory();
           }}
-          className="flex justify-center items-center bg-stone-950/60 hover:bg-stone-900/90 shadow-lg backdrop-blur-md border border-white/10 rounded-full w-8 h-8 font-bold text-white active:scale-95 transition-transform cursor-pointer pointer-events-auto"
+          className="flex justify-center items-center bg-surface-canvas/60 hover:bg-surface-panel/90 shadow-lg backdrop-blur-md border border-line-default rounded-full w-8 h-8 font-bold text-fg-primary active:scale-95 transition-transform cursor-pointer pointer-events-auto"
           aria-label="Previous story"
         >
           <ChevronLeft className="stroke-[2.5] w-4 h-4" />
@@ -224,7 +224,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({
             e.stopPropagation();
             nextStory();
           }}
-          className="flex justify-center items-center bg-stone-950/60 hover:bg-stone-900/90 shadow-lg backdrop-blur-md border border-white/10 rounded-full w-8 h-8 font-bold text-white active:scale-95 transition-transform cursor-pointer pointer-events-auto"
+          className="flex justify-center items-center bg-surface-canvas/60 hover:bg-surface-panel/90 shadow-lg backdrop-blur-md border border-line-default rounded-full w-8 h-8 font-bold text-fg-primary active:scale-95 transition-transform cursor-pointer pointer-events-auto"
           aria-label="Next story"
         >
           <ChevronRight className="stroke-[2.5] w-4 h-4" />
@@ -242,13 +242,13 @@ export const StoryCard: React.FC<StoryCardProps> = ({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.15 }}
-              className="fixed z-[9999] pointer-events-none w-64 bg-stone-950/90 backdrop-blur-md border border-white/10 rounded-lg p-3 shadow-2xl"
+              className="fixed z-[9999] pointer-events-none w-64 bg-surface-canvas/90 backdrop-blur-md border border-line-default rounded-lg p-3 shadow-2xl"
               style={{
                 left: mousePos.x + 16,
                 top: mousePos.y + 16,
               }}
             >
-              <p className="text-white/90 text-xs leading-relaxed">
+              <p className="text-fg-secondary text-xs leading-relaxed">
                 {t('uiChallengeCaption')}
               </p>
             </motion.div>

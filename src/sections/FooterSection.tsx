@@ -47,17 +47,17 @@ interface ResumeItem {
 
 const ContactItem = ({ label, action, value, href }: ContactInfo) => (
   <div>
-    <h4 className="mb-2 font-bold text-[10px] text-stone-500 tracking-widest">
+    <h4 className="mb-2 font-bold text-[10px] text-fg-tertiary tracking-widest">
       {label}
     </h4>
     <a
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="group block font-medium text-white hover:text-[#f85c37] text-xs transition-colors duration-200"
+      className="group block font-medium text-fg-primary hover:text-[#f85c37] text-xs transition-colors duration-200"
     >
       {action} &rarr;{" "}
-      <span className="block mt-0.5 text-stone-400 group-hover:text-stone-300 transition-colors duration-200">
+      <span className="block mt-0.5 text-fg-tertiary group-hover:text-fg-secondary transition-colors duration-200">
         {value}
       </span>
     </a>
@@ -89,16 +89,16 @@ const ResumeItemComponent = ({ institution, role, period, href }: ResumeItem) =>
     <div className="flex flex-col flex-1">
       <div className="flex justify-between items-center gap-4">
         <div className="flex items-center gap-2">
-          <h5 className="font-iceberg text-stone-200 group-hover:text-stone-50 text-xl tracking-wide transition-colors duration-200">
+          <h5 className="font-iceberg text-fg-secondary group-hover:text-fg-primary text-xl tracking-wide transition-colors duration-200">
             {institution}
           </h5>
           <SparkleIcon />
         </div>
-        <span className="text-stone-600 group-hover:text-stone-400 text-sm italic transition-colors duration-200 shrink-0">
+        <span className="text-fg-disabled group-hover:text-fg-tertiary text-sm italic transition-colors duration-200 shrink-0">
           {period}
         </span>
       </div>
-      <p className="text-stone-400 group-hover:text-stone-300 text-base leading-relaxed transition-colors duration-200">
+      <p className="text-fg-tertiary group-hover:text-fg-secondary text-base leading-relaxed transition-colors duration-200">
         {role}
       </p>
     </div>
@@ -170,6 +170,7 @@ export const FooterSection = () => {
   ];
 
   const PROJECTS: InfoItem[] = [
+    { name: "SMP Web", meta: "26", href: "/smp-web", thumbnail: "/assets/smp/revised.png", roles: [t("projectRoles.uxResearch"), t("projectRoles.usability")], description: t("projectDesc.smp") },
     { name: "Croft Design System", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [t("projectRoles.productDesign"), t("projectRoles.designSystem")], description: t("projectDesc.croft") },
     { name: "Depth Track", meta: "24", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [t("projectRoles.uxUiDesign"), t("projectRoles.frontend")], description: t("projectDesc.depth") },
     { name: "IFSolve Platform", meta: "23", href: "/ifsolve", thumbnail: "/assets/ifsolve/preview.mp4", roles: [t("projectRoles.uxResearch"), t("projectRoles.usability")], description: t("projectDesc.ifsolve") },
@@ -180,7 +181,7 @@ export const FooterSection = () => {
   return (
     <footer
       id="contact"
-      className="relative flex flex-col justify-center bg-stone-950 p-6 lg:p-12 lg:p-16 py-16 w-full min-h-screen overflow-hidden animate-fade-in"
+      className="relative flex flex-col justify-center bg-surface-canvas p-6 lg:p-12 lg:p-16 py-16 w-full min-h-screen overflow-hidden animate-fade-in"
     >
       <div className="flex lg:flex-row flex-col gap-4 mb-4">
         {/* Left Column: Profile / About me Card */}
@@ -212,7 +213,7 @@ export const FooterSection = () => {
 
           <div className="z-10 relative mt-auto pt-48">
 
-            <p className="max-w-[360px] font-medium text-white text-base lg:text-lg leading-snug">
+            <p className="max-w-[360px] font-medium text-fg-primary text-base lg:text-lg leading-snug">
               {t("aboutMeText")}
             </p>
           </div>
@@ -220,10 +221,10 @@ export const FooterSection = () => {
         {/* Right Column: Experience, Education, Projects */}
         <div className="flex flex-col flex-1 gap-4">
           {/* Top Row: Experience and Education */}
-          <div className="flex lg:flex-row flex-col flex-1 gap-8 bg-white/5 p-6 rounded-lg">
+          <div className="flex lg:flex-row flex-col flex-1 gap-8 bg-surface-panel p-6 rounded-lg">
             <div className="flex flex-col flex-1 gap-2">
               {/* Experience Section */}
-              <p className="font-medium text-stone-500 text-lg">{t("experience")}</p>
+              <p className="font-medium text-fg-tertiary text-lg">{t("experience")}</p>
               <div className="flex flex-col gap-4">
                 {EXPERIENCE.map((item, idx) => (
                   <ResumeItemComponent key={idx} {...item} />
@@ -232,7 +233,7 @@ export const FooterSection = () => {
             </div>
             <div className="flex flex-col flex-1 gap-2">
               {/* Education Section */}
-              <p className="font-medium text-stone-500 text-lg">{t("education")}</p>
+              <p className="font-medium text-fg-tertiary text-lg">{t("education")}</p>
               <div className="flex flex-col gap-4">
                 {EDUCATION.map((item, idx) => (
                   <ResumeItemComponent key={idx} {...item} />
@@ -243,18 +244,18 @@ export const FooterSection = () => {
           {/* Middle Row: Projects and Extra Info */}
           <div className="flex lg:flex-row flex-col gap-4">
             {/* Projects Section */}
-            <div className="flex flex-col flex-1 gap-2 bg-white/5 p-6 rounded-lg">
-              <p className="font-medium text-stone-500 text-lg">{t("projects")}</p>
+            <div className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
+              <p className="font-medium text-fg-tertiary text-lg">{t("projects")}</p>
               <InfoList items={PROJECTS} />
             </div>
             {/* Extra Info Section */}
-            <div className="flex flex-row bg-white/5 rounded-lg w-full lg:w-[40%] aspect-video">
+            <div className="flex flex-row bg-surface-panel rounded-lg w-full lg:w-[40%] aspect-video">
               <StoryCard />
             </div>
           </div>
           {/* Bottom Row: Additional Rows */}
-          <div className="flex lg:flex-row flex-col items-center gap-8 bg-white/5 p-6 rounded-lg overflow-hidden">
-            <p className="lg:me-auto font-semibold text-stone-300 text-2xl text-center">{t("letsChat")}</p>
+          <div className="flex lg:flex-row flex-col items-center gap-8 bg-surface-panel p-6 rounded-lg overflow-hidden">
+            <p className="lg:me-auto font-semibold text-fg-secondary text-2xl text-center">{t("letsChat")}</p>
             <div className="flex gap-4">
               {/* Desktop Copy Email Button */}
               <button
@@ -264,7 +265,7 @@ export const FooterSection = () => {
                     className: "!bg-green-900 !border-green-800 !text-green-100",
                   })
                 }}
-                className="group hidden sm:flex items-center gap-0 hover:gap-2 bg-white/5 px-5 py-2 rounded-full text-stone-400 hover:text-stone-50 text-lg cursor-pointer"
+                className="group hidden sm:flex items-center gap-0 hover:gap-2 bg-action-secondary hover:bg-action-secondary-hover active:bg-action-secondary-pressed px-5 py-2 rounded-full text-fg-tertiary hover:text-action-secondary-fg text-lg cursor-pointer"
               >
                 {t("copyEmail")}
                 <div className="w-0 group-hover:w-5 overflow-hidden transition-all duration-200 ease-in-out">
@@ -274,7 +275,7 @@ export const FooterSection = () => {
               {/* Mobile Mailto Link */}
               <a
                 href="mailto:diogo.sam.nascimento@gmail.com"
-                className="group sm:hidden flex items-center gap-0 hover:gap-2 bg-white/5 px-5 py-2 rounded-full text-stone-400 hover:text-stone-50 text-lg cursor-pointer"
+                className="group sm:hidden flex items-center gap-0 hover:gap-2 bg-action-secondary hover:bg-action-secondary-hover active:bg-action-secondary-pressed px-5 py-2 rounded-full text-fg-tertiary hover:text-action-secondary-fg text-lg cursor-pointer"
               >
                 {t("sendEmail")}
                 <div className="w-0 group-hover:w-5 overflow-hidden transition-all duration-200 ease-in-out">
@@ -285,7 +286,7 @@ export const FooterSection = () => {
                 href="https://www.linkedin.com/in/diogo-santos-nascimento/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-0 hover:gap-2 bg-white/5 px-5 py-2 rounded-full text-stone-400 hover:text-stone-50 text-lg cursor-pointer"
+                className="group flex items-center gap-0 hover:gap-2 bg-action-secondary hover:bg-action-secondary-hover active:bg-action-secondary-pressed px-5 py-2 rounded-full text-fg-tertiary hover:text-action-secondary-fg text-lg cursor-pointer"
               >
                 Linkedin
                 <div className="w-0 group-hover:w-5 overflow-hidden transition-all duration-200 ease-in-out">

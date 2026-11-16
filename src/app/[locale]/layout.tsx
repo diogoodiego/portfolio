@@ -66,7 +66,7 @@ export default async function RootLayout({
             position="bottom-center"
             toastOptions={{
               classNames: {
-                toast: "!bg-stone-900 !border !border-white/10 !text-stone-300 !rounded-xl !shadow-2xl !flex !items-center !justify-center",
+                toast: "!bg-surface-panel !border !border-line-default !text-fg-secondary !rounded-xl !shadow-2xl !flex !items-center !justify-center",
                 title: "!text-md !font-medium",
               }
             }}

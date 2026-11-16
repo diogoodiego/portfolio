@@ -25,12 +25,12 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variantClasses = {
     primary:
-      "bg-white text-black hover:bg-white hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(59,130,246,0.35)] active:translate-y-0",
+      "bg-action-primary text-action-primary-fg hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(59,130,246,0.35)] active:translate-y-0",
     secondary:
-      "bg-white/10 text-white backdrop-blur-md border border-white/10 hover:bg-white/15 hover:border-white/20 hover:-translate-y-0.5",
-    ghost: "bg-transparent text-white hover:bg-white/5",
+      "bg-action-secondary text-action-secondary-fg backdrop-blur-md border border-line-default hover:bg-action-secondary-hover active:bg-action-secondary-pressed hover:border-line-focus hover:-translate-y-0.5",
+    ghost: "bg-action-ghost text-action-ghost-fg hover:bg-action-ghost-hover active:bg-action-ghost-pressed",
     outline:
-      "bg-transparent text-white border border-white/20 hover:border-[#3b82f6] hover:bg-[#3b82f6]/5",
+      "bg-transparent text-fg-primary border border-line-focus hover:border-[#3b82f6] hover:bg-[#3b82f6]/5",
   }[variant];
 
   const sizeClasses = {
@@ -55,7 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button className={classes} disabled={disabled || isLoading} {...props}>
       {isLoading && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+          <div className="w-5 h-5 border-2 border-line-focus border-t-line-selected rounded-full animate-spin" />
         </div>
       )}
       {!isLoading && leftIcon && <span>{leftIcon}</span>}

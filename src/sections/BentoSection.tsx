@@ -18,6 +18,7 @@ export const BentoSection = () => {
 
   // Same items/previews as the footer list
   const PROJECTS: InfoItem[] = [
+    { name: "SMP Web", meta: "26", href: "/smp-web", thumbnail: "/assets/smp/revised.png", roles: [tf("projectRoles.uxResearch"), tf("projectRoles.usability")], description: tf("projectDesc.smp") },
     { name: "Croft", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [tf("projectRoles.productDesign"), tf("projectRoles.designSystem")], description: tf("projectDesc.croft") },
     { name: "Depth Track", meta: "24", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [tf("projectRoles.uxUiDesign"), tf("projectRoles.frontend")], description: tf("projectDesc.depth") },
     { name: "IFSolve", meta: "23", href: "/ifsolve", thumbnail: "/assets/ifsolve/preview.mp4", roles: [tf("projectRoles.uxResearch"), tf("projectRoles.usability")], description: tf("projectDesc.ifsolve") },
@@ -26,18 +27,18 @@ export const BentoSection = () => {
   ];
 
   return (
-    <section id="projects" className="flex flex-col bg-stone-950 p-6 md:p-8 md:px-16 lg:px-24 py-4 lg:pt-24 min-h-screen">
+    <section id="projects" className="flex flex-col bg-surface-canvas p-6 md:p-8 md:px-16 lg:px-24 py-4 lg:pt-24 min-h-screen">
       <div className="flex md:flex-row flex-col flex-shrink-0 justify-between md:items-baseline gap-4 mb-8">
-        <h2 className="font-bold text-white text-4xl md:text-5xl lg:text-6xl tracking-tight">
+        <h2 className="font-bold text-fg-primary text-4xl md:text-5xl lg:text-6xl tracking-tight">
           {t("title")}
         </h2>
-        <p className="max-w-md text-stone-400 text-sm md:text-base md:text-right">
+        <p className="max-w-md text-fg-tertiary text-sm md:text-base md:text-right">
           {t("subtitle")}
         </p>
       </div>
 
       <div className="relative flex-1">
-        <ul className="relative z-10 flex flex-col border-stone-800 border-t">
+        <ul className="relative z-10 flex flex-col border-line-default border-t">
           {PROJECTS.map((item) => (
             <ProjectHoverCard key={item.href} item={item} size="lg" />
           ))}

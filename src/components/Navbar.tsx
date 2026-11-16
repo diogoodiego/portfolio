@@ -5,6 +5,7 @@ import { Link } from "@/i18n/routing";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NavItem } from "./NavItem";
+import { Sketch } from "./Sketch";
 import navbarImage from "@/assets/navbar_image.jpg";
 import Image from "next/image";
 import { usePathname, useRouter } from "@/i18n/routing";
@@ -94,23 +95,26 @@ export const Navbar: React.FC = () => {
       initial={{ opacity: 0, y: -20, x: "-50%" }}
       animate={{ opacity: 1, y: 0, x: "-50%" }}
       transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] as const }}
-      className="top-8 left-1/2 z-[1000] fixed flex flex-row justify-center items-start px-4 sm:px-8 md:px-16 lg:px-32 xl:px-72 w-full"
+      className={`top-8 left-1/2 z-[1000] fixed flex flex-row justify-center items-start w-full transition-[padding] duration-300 ${isScrolled ? "px-4 sm:px-8 md:px-16 lg:px-32 xl:px-72" : "px-10 sm:px-16 md:px-20 lg:px-28"}`}
     >
       {/* Corpo Central da Navbar */}
       <div
-        className={`flex flex-row items-center flex-1 justify-between rounded-full transition-all duration-200 ${isScrolled ? "bg-stone-950/60 border border-white/5 backdrop-blur-sm px-6 py-3" : ""
+        className={`flex flex-row items-center flex-1 justify-between rounded-full transition-all duration-200 ${isScrolled ? "bg-surface-canvas/60 border border-line-subtle backdrop-blur-sm px-6 py-3" : ""
           }`}
       >
+        <Sketch pill delay={0.2} label="logo">
         <Link
           href="/"
-          className={`flex group relative items-center gap-2 bg-stone-950/60 p-3 pe-6 rounded-full font-bold text-white text-xl sm:text-2xl no-underline tracking-tight ${isScrolled ? "!p-0 bg-transparent" : ""}`}
+          className="flex group relative items-center gap-2 rounded-full font-bold text-fg-primary text-xl sm:text-2xl no-underline tracking-tight"
         >
           <Image src={navbarImage} alt="diogoodiego" className="rounded-full w-8 h-8"></Image>
           <span>DIO</span>
           <span className="group-hover:left-[-18px] z-[-10] group-hover:z-[100] absolute w-4 h-4 text-base group-hover:-rotate-45 transition-all animate-hang duration-200">🤙</span>
         </Link>
+        </Sketch>
 
-        <div className={`flex items-center p-3 pe-5 rounded-full ${isScrolled ? "bg-transparent p-0!" : "bg-stone-950/60"}`}>
+        <Sketch pill delay={0.35} label="nav">
+        <div className="flex items-center rounded-full">
           <div className="hidden md:flex items-center gap-3 sm:gap-4">
             <NavItem
               href="/"
@@ -157,7 +161,7 @@ export const Navbar: React.FC = () => {
             <div className="group relative flex justify-center items-center">
               <button
                 onClick={() => setIsLangOpen(!isLangOpen)}
-                className="flex justify-center items-center shadow-sm rounded-full focus:outline-none ring-3 ring-white/40 hover:ring-white/60 focus:ring-white/60 w-[22px] h-[22px] overflow-hidden transition-all duration-300 cursor-pointer"
+                className="flex justify-center items-center shadow-sm rounded-full focus:outline-none ring-3 ring-line-focus hover:ring-line-focus focus:ring-line-focus w-[22px] h-[22px] overflow-hidden transition-all duration-300 cursor-pointer"
                 aria-label={t("switchLanguage")}
               >
                 <img
@@ -167,7 +171,7 @@ export const Navbar: React.FC = () => {
                 />
               </button>
 
-              <div className="top-full left-1/2 z-50 absolute bg-stone-800 opacity-0 group-hover:opacity-100 shadow-lg mt-3 px-2 py-1 border border-white/10 rounded-md text-white/90 text-xs whitespace-nowrap transition-opacity -translate-x-1/2 pointer-events-none">
+              <div className="top-full left-1/2 z-50 absolute bg-surface-raised opacity-0 group-hover:opacity-100 shadow-lg mt-3 px-2 py-1 border border-line-default rounded-md text-fg-secondary text-xs whitespace-nowrap transition-opacity -translate-x-1/2 pointer-events-none">
                 {t("switchLanguage")}
               </div>
             </div>
@@ -177,22 +181,22 @@ export const Navbar: React.FC = () => {
                 initial={{ opacity: 0, y: -5, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
-                className="top-full right-0 z-50 absolute flex flex-col gap-0.5 bg-stone-900/95 shadow-2xl backdrop-blur-md mt-3 p-1.5 border border-white/10 rounded-2xl min-w-[140px]"
+                className="top-full right-0 z-50 absolute flex flex-col gap-0.5 bg-surface-panel/95 shadow-2xl backdrop-blur-md mt-3 p-1.5 border border-line-default rounded-2xl min-w-[140px]"
               >
                 <button
                   onClick={() => changeLanguage("en")}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${locale === "en" ? "bg-white/10 text-white font-medium" : "text-white/70 hover:text-white hover:bg-white/5"}`}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${locale === "en" ? "bg-surface-selected text-fg-primary font-medium" : "text-fg-tertiary hover:text-fg-primary hover:bg-surface-hover"}`}
                 >
-                  <div className="rounded-full ring-1 ring-white/20 w-5 h-5 overflow-hidden shrink-0">
+                  <div className="rounded-full ring-1 ring-line-focus w-5 h-5 overflow-hidden shrink-0">
                     <img src="https://flagcdn.com/us.svg" alt="English" className="w-full h-full object-cover scale-[1.5]" />
                   </div>
                   {t("english")}
                 </button>
                 <button
                   onClick={() => changeLanguage("pt")}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${locale === "pt" ? "bg-white/10 text-white font-medium" : "text-white/70 hover:text-white hover:bg-white/5"}`}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors ${locale === "pt" ? "bg-surface-selected text-fg-primary font-medium" : "text-fg-tertiary hover:text-fg-primary hover:bg-surface-hover"}`}
                 >
-                  <div className="rounded-full ring-1 ring-white/20 w-5 h-5 overflow-hidden shrink-0">
+                  <div className="rounded-full ring-1 ring-line-focus w-5 h-5 overflow-hidden shrink-0">
                     <img src="https://flagcdn.com/br.svg" alt="Português" className="w-full h-full object-cover scale-[1.5]" />
                   </div>
                   {t("portuguese")}
@@ -203,12 +207,13 @@ export const Navbar: React.FC = () => {
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex justify-center items-center bg-white/5 hover:bg-white/10 ml-2 p-1.5 rounded-full w-8 h-8 text-white/70 hover:text-white transition-colors"
+            className="md:hidden flex justify-center items-center bg-action-secondary hover:bg-action-secondary-hover ml-2 p-1.5 rounded-full w-8 h-8 text-fg-tertiary hover:text-fg-primary transition-colors"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
+        </Sketch>
       </div>
 
       <AnimatePresence>
@@ -218,7 +223,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, height: "auto", scale: 1 }}
             exit={{ opacity: 0, height: 0, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="md:hidden top-full right-4 left-4 absolute flex flex-col gap-1 bg-stone-900/95 shadow-2xl backdrop-blur-xl mt-3 p-2 border border-white/10 rounded-2xl overflow-hidden origin-top"
+            className="md:hidden top-full right-4 left-4 absolute flex flex-col gap-1 bg-surface-panel/95 shadow-2xl backdrop-blur-xl mt-3 p-2 border border-line-default rounded-2xl overflow-hidden origin-top"
           >
             <NavItem
               href="/"

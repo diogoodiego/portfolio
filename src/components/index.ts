@@ -10,3 +10,4 @@ export * from './BentoCard';
 export * from './FloatingTOC';
 export * from './ImageComparison';
 export * from './ProjectHoverCard';
+export * from './Sketch';

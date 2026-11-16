@@ -4,16 +4,154 @@
 @import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap');
 @import "tailwindcss";
 
+/* Semantic tokens from Figma "Portfolio" collection. Dark is the default mode. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface-canvas: #0c0d0c;
+  --surface-panel: #121413;
+  --surface-raised: #1f2421;
+  --surface-sunken: rgb(211 224 216 / 0.1);
+  --surface-hover: rgb(211 224 216 / 0.1);
+  --surface-selected: rgb(211 224 216 / 0.2);
+  --surface-overlay: rgb(31 36 33 / 0.8);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgb(211 224 216 / 0.8);
+  --text-tertiary: rgb(211 224 216 / 0.7);
+  --text-disabled: rgb(211 224 216 / 0.4);
+
+  --icon-primary: #ffffff;
+  --icon-secondary: rgb(211 224 216 / 0.8);
+
+  --border-subtle: rgb(211 224 216 / 0.05);
+  --border-default: rgb(211 224 216 / 0.1);
+  --border-focus: rgb(211 224 216 / 0.5);
+  --border-selected: #ffffff;
+
+  --action-primary-bg: #ffffff;
+  --action-primary-bg-hover: rgb(31 36 33 / 0.1);
+  --action-primary-bg-pressed: rgb(31 36 33 / 0.3);
+  --action-primary-text: #0c0d0c;
+  --action-brand-bg: #bfffd5;
+  --action-brand-bg-hover: rgb(31 36 33 / 0.1);
+  --action-brand-bg-pressed: rgb(31 36 33 / 0.3);
+  --action-brand-text: #0c0d0c;
+  --action-secondary-bg: rgb(211 224 216 / 0.1);
+  --action-secondary-bg-hover: rgb(211 224 216 / 0.2);
+  --action-secondary-bg-pressed: rgb(211 224 216 / 0.3);
+  --action-secondary-text: #ffffff;
+  --action-ghost-bg: rgb(31 36 33 / 0.05);
+  --action-ghost-bg-hover: rgb(211 224 216 / 0.1);
+  --action-ghost-bg-pressed: rgb(211 224 216 / 0.2);
+  --action-ghost-text: #ffffff;
+  --action-disabled-bg: rgb(211 224 216 / 0.1);
+  --action-disabled-text: rgb(211 224 216 / 0.6);
+
   --theme-color: #e11d48;
   --theme-color-rgb: 225, 29, 72;
 }
 
+/* Light mode values, not wired to any toggle yet. */
+:root[data-theme="light"] {
+  --surface-canvas: #e9f0eb;
+  --surface-panel: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: rgb(31 36 33 / 0.1);
+  --surface-hover: rgb(31 36 33 / 0.1);
+  --surface-selected: rgb(31 36 33 / 0.2);
+  --surface-overlay: rgb(31 36 33 / 0.6);
+
+  --text-primary: #0c0d0c;
+  --text-secondary: rgb(31 36 33 / 0.8);
+  --text-tertiary: rgb(31 36 33 / 0.7);
+  --text-disabled: rgb(31 36 33 / 0.4);
+
+  --icon-primary: #0c0d0c;
+  --icon-secondary: rgb(31 36 33 / 0.8);
+
+  --border-subtle: rgb(31 36 33 / 0.1);
+  --border-default: rgb(31 36 33 / 0.2);
+  --border-focus: rgb(31 36 33 / 0.5);
+  --border-selected: #0c0d0c;
+
+  --action-primary-bg: #0c0d0c;
+  --action-primary-bg-hover: rgb(211 224 216 / 0.1);
+  --action-primary-bg-pressed: rgb(211 224 216 / 0.3);
+  --action-primary-text: #ffffff;
+  --action-brand-bg: #004517;
+  --action-brand-bg-hover: rgb(211 224 216 / 0.1);
+  --action-brand-bg-pressed: rgb(211 224 216 / 0.3);
+  --action-brand-text: #ffffff;
+  --action-secondary-bg: rgb(31 36 33 / 0.1);
+  --action-secondary-bg-hover: rgb(31 36 33 / 0.2);
+  --action-secondary-bg-pressed: rgb(31 36 33 / 0.3);
+  --action-secondary-text: #0c0d0c;
+  --action-ghost-bg: rgb(211 224 216 / 0.05);
+  --action-ghost-bg-hover: rgb(31 36 33 / 0.1);
+  --action-ghost-bg-pressed: rgb(31 36 33 / 0.2);
+  --action-ghost-text: #0c0d0c;
+  --action-disabled-bg: rgb(31 36 33 / 0.1);
+  --action-disabled-text: rgb(31 36 33 / 0.6);
+}
+
+@theme {
+  /* Primitives (opacity steps = Tailwind modifier, e.g. bg-light-300/10) */
+  --color-jade-100: #004517;
+  --color-jade-200: #3da25e;
+  --color-jade-300: #bfffd5;
+  --color-dark-100: #0c0d0c;
+  --color-dark-200: #121413;
+  --color-dark-300: #1f2421;
+  --color-dark-400: #252b27;
+  --color-light-100: #ffffff;
+  --color-light-200: #e9f0eb;
+  --color-light-300: #d3e0d8;
+  --color-light-400: #bed1c5;
+  --color-scarlet-100: #700000;
+  --color-scarlet-200: #ab2020;
+  --color-scarlet-300: #e65757;
+}
+
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-selected: var(--surface-selected);
+  --color-surface-overlay: var(--surface-overlay);
+
+  --color-fg-primary: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-tertiary: var(--text-tertiary);
+  --color-fg-disabled: var(--text-disabled);
+
+  --color-icon-primary: var(--icon-primary);
+  --color-icon-secondary: var(--icon-secondary);
+
+  --color-line-subtle: var(--border-subtle);
+  --color-line-default: var(--border-default);
+  --color-line-focus: var(--border-focus);
+  --color-line-selected: var(--border-selected);
+
+  --color-action-primary: var(--action-primary-bg);
+  --color-action-primary-hover: var(--action-primary-bg-hover);
+  --color-action-primary-pressed: var(--action-primary-bg-pressed);
+  --color-action-primary-fg: var(--action-primary-text);
+  --color-action-brand: var(--action-brand-bg);
+  --color-action-brand-hover: var(--action-brand-bg-hover);
+  --color-action-brand-pressed: var(--action-brand-bg-pressed);
+  --color-action-brand-fg: var(--action-brand-text);
+  --color-action-secondary: var(--action-secondary-bg);
+  --color-action-secondary-hover: var(--action-secondary-bg-hover);
+  --color-action-secondary-pressed: var(--action-secondary-bg-pressed);
+  --color-action-secondary-fg: var(--action-secondary-text);
+  --color-action-ghost: var(--action-ghost-bg);
+  --color-action-ghost-hover: var(--action-ghost-bg-hover);
+  --color-action-ghost-pressed: var(--action-ghost-bg-pressed);
+  --color-action-ghost-fg: var(--action-ghost-text);
+  --color-action-disabled: var(--action-disabled-bg);
+  --color-action-disabled-fg: var(--action-disabled-text);
+
   --font-sans: "Barlow", sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-rokkitt: "Rokkitt", serif;
@@ -33,16 +171,9 @@
   box-shadow: 0 0 20px rgba(var(--theme-color-rgb), 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
   font-family: "Barlow", Arial, Helvetica, sans-serif;
   line-height: 140% !important;
 }

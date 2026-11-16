@@ -15,10 +15,10 @@ export const BentoCard: React.FC<BentoCardProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col bg-white/5 shadow-xl backdrop-blur-md p-6 md:p-8 rounded-xl transition-all duration-300 ${className}`}
+      className={`flex flex-col bg-surface-panel shadow-xl backdrop-blur-md p-6 md:p-8 rounded-xl transition-all duration-300 ${className}`}
     >
       {title && (
-        <h4 className="mb-4 font-bold text-stone-500 text-xs tracking-widest">
+        <h4 className="mb-4 font-bold text-fg-tertiary text-xs tracking-widest">
           {title}
         </h4>
       )}

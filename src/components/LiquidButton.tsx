@@ -311,7 +311,7 @@ export const LiquidButton: React.FC<LiquidButtonProps> = ({
 
   return (
     <button
-      className={`relative inline-flex items-center justify-center rounded-xl overflow-hidden text-white font-bold px-6 py-3 transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-xl overflow-hidden text-fg-primary font-bold px-6 py-3 transition-transform hover:scale-[1.02] active:scale-[0.98] shadow-lg ${className}`}
       {...props}
     >
       <canvas

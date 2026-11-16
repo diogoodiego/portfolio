@@ -226,34 +226,34 @@ export const MusicPlayer = () => {
   const rotation = -135 + volume * 270;
 
   return (
-    <div className="group z-10 relative flex flex-row items-stretch gap-0 bg-stone-950 p-2 pr-0 rounded-tl-2xl overflow-hidden">
-      <div className="flex flex-row items-center gap-1 bg-stone-900 p-1 rounded-lg">
-        <div className="relative flex flex-col items-center gap-2 bg-stone-950 m-0 p-3 border-4 border-stone-950 rounded-lg overflow-hidden">
+    <div className="group z-10 relative flex flex-row items-stretch gap-0 bg-surface-canvas p-2 pr-0 rounded-tl-2xl overflow-hidden">
+      <div className="flex flex-row items-center gap-1 bg-surface-panel p-1 rounded-lg">
+        <div className="relative flex flex-col items-center gap-2 bg-surface-canvas m-0 p-3 border-4 border-surface-canvas rounded-lg overflow-hidden">
           <div className="top-0 left-0 z-2 absolute bg-linear-to-bl from-30% from-white/0 via-white/8 to-80% to-white/0 w-full h-full pointer-events-none"></div>
 
           <div className="flex flex-row items-center gap-3">
             <div className="relative rounded-md w-12 h-12 overflow-hidden shrink-0">
               <Image src={abba} alt="Abba" className="w-full h-full object-cover" />
               <div
-                className={`absolute inset-0 flex items-center justify-center bg-black/75 backdrop-blur-[1px] transition-all duration-300 pointer-events-none ${showVolumeOverlay ? "opacity-100 scale-100" : "opacity-0 scale-95"
+                className={`absolute inset-0 flex items-center justify-center bg-surface-overlay backdrop-blur-[1px] transition-all duration-300 pointer-events-none ${showVolumeOverlay ? "opacity-100 scale-100" : "opacity-0 scale-95"
                   }`}
               >
-                <span className="font-bold text-white text-xs">
+                <span className="font-bold text-fg-primary text-xs">
                   {Math.round(volume * 100)}%
                 </span>
               </div>
             </div>
             <div className="flex flex-col">
-              <h3 className="font-semibold text-md text-stone-50 truncate leading-tight">
+              <h3 className="font-semibold text-md text-fg-primary truncate leading-tight">
                 The Winner Takes It All
               </h3>
               <div className="flex items-center gap-1 mt-0.5">
-                <span className="font-medium text-stone-400 text-xs">ABBA</span>
+                <span className="font-medium text-fg-tertiary text-xs">ABBA</span>
                 {isPlaying && (
                   <span className="flex items-center gap-[1px] h-2" aria-hidden="true">
-                    <span className="bg-stone-500 rounded-full w-[1.5px] h-[3px] animate-[pulse_0.6s_infinite_alternate]" />
-                    <span className="bg-stone-500 rounded-full w-[1.5px] h-[6px] animate-[pulse_0.4s_infinite_alternate_0.15s]" />
-                    <span className="bg-stone-500 rounded-full w-[1.5px] h-[4px] animate-[pulse_0.5s_infinite_alternate_0.3s]" />
+                    <span className="bg-fg-tertiary rounded-full w-[1.5px] h-[3px] animate-[pulse_0.6s_infinite_alternate]" />
+                    <span className="bg-fg-tertiary rounded-full w-[1.5px] h-[6px] animate-[pulse_0.4s_infinite_alternate_0.15s]" />
+                    <span className="bg-fg-tertiary rounded-full w-[1.5px] h-[4px] animate-[pulse_0.5s_infinite_alternate_0.3s]" />
                   </span>
                 )}
               </div>
@@ -261,7 +261,7 @@ export const MusicPlayer = () => {
           </div>
 
           <div className="flex flex-col w-full min-w-[140px]">
-            <span className="text-stone-200 text-xs">
+            <span className="text-fg-secondary text-xs">
               {currentTime} / {duration}
             </span>
 
@@ -269,7 +269,7 @@ export const MusicPlayer = () => {
             <div
               id="music-progress-bar"
               onClick={handleProgressBarClick}
-              className="bg-stone-200/30 hover:bg-stone-50/40 mt-4 rounded-full w-full h-1 overflow-hidden transition-colors cursor-pointer"
+              className="bg-fg-disabled hover:bg-fg-tertiary mt-4 rounded-full w-full h-1 overflow-hidden transition-colors cursor-pointer"
               role="progressbar"
               aria-valuenow={Math.round(progress)}
               aria-valuemin={0}
@@ -277,7 +277,7 @@ export const MusicPlayer = () => {
               aria-label="Music progress"
             >
               <div
-                className="bg-stone-50 h-full transition-all duration-300 ease-out"
+                className="bg-fg-primary h-full transition-all duration-300 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -287,7 +287,7 @@ export const MusicPlayer = () => {
             <button
               id="music-skip-back-btn"
               aria-label="Previous track"
-              className="bg-transparent hover:bg-stone-50/10 p-2 border-0 rounded-full outline-none text-stone-50/80 transition-colors cursor-pointer shrink-0"
+              className="bg-transparent hover:bg-surface-hover p-2 border-0 rounded-full outline-none text-fg-secondary transition-colors cursor-pointer shrink-0"
             >
               <SkipBack size={16} />
             </button>
@@ -296,7 +296,7 @@ export const MusicPlayer = () => {
               id="music-play-pause-btn"
               onClick={handlePlayClick}
               aria-label={isPlaying ? "Pause music" : "Play music"}
-              className="flex justify-center items-center bg-stone-50 shadow-lg shadow-stone-900/10 hover:shadow-xl p-2.5 border-0 rounded-full outline-none w-9 h-9 text-black hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out cursor-pointer shrink-0"
+              className="flex justify-center items-center bg-action-primary shadow-lg hover:shadow-xl p-2.5 border-0 rounded-full outline-none w-9 h-9 text-action-primary-fg hover:scale-105 active:scale-95 transition-all duration-300 ease-in-out cursor-pointer shrink-0"
             >
               {isPlaying ? <Pause size={14} fill="currentColor" /> : <Play size={14} className="ml-[1px]" fill="currentColor" />}
             </button>
@@ -304,7 +304,7 @@ export const MusicPlayer = () => {
             <button
               id="music-skip-forward-btn"
               aria-label="Next track"
-              className="bg-transparent hover:bg-stone-50/10 p-2 border-0 rounded-full outline-none text-stone-50/80 transition-colors cursor-pointer shrink-0"
+              className="bg-transparent hover:bg-surface-hover p-2 border-0 rounded-full outline-none text-fg-secondary transition-colors cursor-pointer shrink-0"
             >
               <SkipForward size={16} />
             </button>
@@ -314,7 +314,7 @@ export const MusicPlayer = () => {
         </div>
 
         {/* Volume Knob */}
-        <div className="flex flex-col justify-center items-center gap-1.5 bg-linear-to-br from-stone-400 via-stone-600 to-stone-500 p-4 border border-white/2 rounded-lg h-full select-none shrink-0">
+        <div className="flex flex-col justify-center items-center gap-1.5 bg-linear-to-br from-stone-400 via-stone-600 to-stone-500 p-4 border border-line-subtle rounded-lg h-full select-none shrink-0">
           <div className="knob-bezel">
             <div
               ref={knobRef}
