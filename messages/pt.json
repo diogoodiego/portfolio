@@ -15,11 +15,17 @@
   },
   "Bento": {
     "title": "Cases em destaque",
-    "subtitle": "Design system, componentes de visualização de dados e avaliação de usabilidade."
+    "subtitle": "Design system, componentes de visualização de dados e avaliação de usabilidade.",
+    "otherTitle": "Outros trabalhos",
+    "results": {
+      "smp": "Leitura de \"adiantado ou atrasado\" subiu de 1/3 para 4/4 acertos, em 2,5 s.",
+      "depth": "Exibir um trecho de profundidade caiu de 30 s para 12 s; componente nos 9 projetos da suíte.",
+      "croft": "Design system que unifica os produtos de monitoramento da Geowellex."
+    }
   },
   "Footer": {
     "aboutMeTitle": "Sobre mim",
-    "aboutMeText": "Sou o Diogo, designer de produto na Geowellex, em Natal. Desenho interfaces para quem toma decisão olhando dados em tempo real: engenheiros de petróleo, petrofísicos e operadores de sonda. Trabalho perto da engenharia: sou formado em Análise e Desenvolvimento de Sistemas e já implementei interfaces em React.",
+    "aboutMeText": "Sou o Diogo, designer de produto na Geowellex, em Natal. Desenho interfaces para quem toma decisão olhando dados em tempo real: engenheiros de petróleo, petrofísicos e operadores de sonda. Trabalho perto da engenharia: sou formado em Análise e Desenvolvimento de Sistemas e já implementei interfaces em React. Hoje desenho a nova interface do WellWatcher, aplicação de monitoramento em tempo real de dados de operações de petróleo, em fase de refinamento. Criei o UXBeholder, app desktop para gravar e analisar sessões de usabilidade, que uso nos testes da Geowellex.",
     "experience": "Experiência",
     "education": "Educação",
     "projects": "Projetos",
@@ -28,14 +34,14 @@
     "emailCopied": "Email copiado!",
     "sendEmail": "Enviar email",
     "roles": {
-      "uxuiDesigner": "UX/UI Designer",
       "uiFrontend": "UI Designer e Desenvolvedor Front-end",
       "uiFreelance": "UI Designer (freelancer)",
       "techAnalysis": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
-      "techWeb": "Técnico em Informática para Internet"
+      "techWeb": "Técnico em Informática para Internet",
+      "productDesigner": "Product Designer"
     },
     "periods": {
-      "present": "2021 – atual",
+      "present": "2021–atual",
       "p21_25": "2021-2025",
       "p17_21": "2017-2021",
       "p20_21": "2020 – 2021",
@@ -45,8 +51,6 @@
       "croft": "Um sistema de design escalável para produtos empresariais.",
       "depth": "Plataforma de monitoramento de perfuração.",
       "ifsolve": "Plataforma para avaliação de heurísticas de UX.",
-      "geowellex": "Portal educacional para o setor de energia.",
-      "diga": "Experiência digital de jogo de cartas.",
       "smp": "Página de indicadores de performance da perfuração."
     },
     "projectRoles": {
@@ -113,152 +117,243 @@
   },
   "DepthTrack": {
     "meta": "UX/UI Design & Engenharia • Estudo de caso",
-    "title": "Depth Track",
-    "subtitle": "Redesenhando a régua de profundidade de um dashboard de perfuração de poços",
-    "role": "Papel:",
-    "roleVal": "Pesquisa, Design e Desenvolvimento",
-    "product": "Produto:",
-    "productVal": "STRATVISION, Well Log Intelligence",
-    "users": "Usuários:",
-    "usersVal": "engenheiros de petróleo, geólogos, petrofísicos, engenheiros de dados, operadores de sala de controle, engenheiros de perfuração, operadores de sonda e supervisores",
-    "jobTitle": "Lead Product Designer",
+    "title": "Depth Track: o problema que ninguém reclamava",
+    "summaryTitle": "Resumo",
+    "summary": {
+      "head": [
+        "Papel",
+        "Time",
+        "Período",
+        "Produto"
+      ],
+      "rows": [
+        [
+          "Pesquisa, design e desenvolvimento (sozinho)",
+          "Aprovação de 1 PM",
+          "Jun/2025, cerca de 2 semanas",
+          "STRATVISION, Geowellex"
+        ]
+      ]
+    },
+    "intro": "No STRATVISION, ajustar a faixa de profundidade levava 4 passos, e as pessoas fazem isso dezenas de vezes por dia. Redesenhei a régua para ser o próprio controle. Na tarefa mais completa, o tempo caiu de cerca de 30 para 12 segundos. O componente foi adotado sem treinamento e hoje está nos 9 projetos da suíte STRATVISION.",
     "toc": {
-      "context": "1. O contexto",
-      "listening": "2. Ouvindo quem usa",
-      "problem": "3. O problema",
-      "prototype": "4. Primeiro protótipo",
-      "structure": "5. A estrutura final",
-      "missingMoment": "6. O momento que faltava",
-      "result": "7. Resultado",
-      "learnings": "8. Aprendizado"
+      "context": "Contexto: a peça de que todo o resto depende",
+      "appeared": "Como o problema apareceu",
+      "problem": "O problema",
+      "constraint": "A restrição: mudar sem assustar",
+      "prototype": "Protótipo com usuários reais",
+      "solution": "A solução",
+      "code": "Do design ao código",
+      "result": "Resultado",
+      "after": "Depois do lançamento",
+      "limits": "Limitações",
+      "takeaways": "O que eu levo"
     },
-    "contextTitle": "1. O contexto",
-    "contextText": "O STRATVISION exibe curvas de perfuração (ROP, WOB, Gamma Ray, gases) ao longo da profundidade do poço, em tempo real. A régua de profundidade parece o elemento mais simples do dashboard. Mas é dela que depende toda a leitura correta do restante da tela.",
-    "listeningTitle": "2. Ouvindo quem usa",
-    "listeningText1": "Conduzi entrevistas presenciais com 9 pessoas: 2 engenheiros de petróleo, 3 geólogos e 4 desenvolvedores. O objetivo era entender outras funcionalidades do sistema, não a régua de profundidade.",
-    "listeningText2": "Mas controlar a profundidade exibida é algo que se faz o tempo todo no STRATVISION. Então, enquanto conversávamos e eles me mostravam o próprio trabalho, eu os via interagindo com o depth track repetidas vezes.",
-    "listeningText3": "Ninguém reclamou dele. E foi justamente isso que chamou minha atenção: o componente era o padrão do projeto havia tanto tempo que todos já estavam acostumados. Softwares dessa indústria raramente têm uma UX bem trabalhada, e os usuários aprendem a conviver com fluxos lentos e burocráticos como se fossem normais.",
-    "problemTitle": "3. O problema",
-    "problemIntro": "Para definir o trecho do poço a ser analisado, o usuário precisava:",
-    "problemStep1": "Digitar a profundidade mínima em um campo numérico",
-    "problemStep2": "Digitar a profundidade máxima em outro campo",
-    "problemStep3": "Escolher a escala em um select",
-    "problemStep4": "Usar uma barra de rolagem, caso o trecho fosse maior que o espaço em tela",
-    "problemText1": "Quatro passos para uma ação que se repete dezenas de vezes por análise. Cada ajuste de trecho significava voltar aos campos e recomeçar.",
-    "problemText2": "Ao investigar o componente, encontrei um segundo sintoma. Testando na escala 1:25, os ticks de profundidade ficavam tão distantes uns dos outros que a régua virava um espaço praticamente vazio. Como dar um super zoom numa régua real: só sobra o espaço entre os traços. Em escalas mais próximas, o usuário perdia a noção de onde estava no poço.",
-    "prototypeTitle": "4. Primeiro protótipo, feedback real",
-    "prototypeText": "Levei o primeiro protótipo (Figma) para os mesmos engenheiros, geólogos e desenvolvedores testarem. Cada pessoa tentou uma interação diferente sem eu explicar nada: clicar e arrastar para navegar, clicar na coluna central para mudar a escala. Fui incorporando cada uma dessas descobertas ao componente.",
-    "structureTitle": "5. A estrutura final: uma coluna para cada dor",
-    "structureIntro": "Em vez de quatro controles separados, a régua passou a ser o próprio controle. Dividi o componente em três colunas, e cada uma substitui uma parte do fluxo antigo.",
-    "structureItem1": "Visão geral: saber onde estou.",
-    "structureDesc1": "Mostra o poço inteiro, com o trecho visível marcado. Clicar e arrastar essa marcação define a profundidade analisada, o que antes exigia digitar mínimo e máximo e usar a barra de rolagem.",
-    "structureItem2": "Escala: ajustar sem procurar.",
-    "structureDesc2": "A coluna central troca a escala com um clique ou com o scroll do mouse, direto onde o olhar já está. Antes, era preciso ir até um select fora da régua.",
-    "structureItem3": "Detalhe: não se perder no zoom.",
-    "structureDesc3": "Amplia o trecho selecionado e adiciona mais indicadores de profundidade. É ela que resolve o problema da escala 1:25: mesmo nas escalas mais próximas, a régua nunca fica vazia.",
-    "comparison": {
-      "before": "Antes",
-      "after": "Depois",
-      "before1": "Digitar profundidade mínima e máxima",
-      "after1": "Arrastar a marcação na visão geral",
-      "before2": "Escolher a escala em um select",
-      "after2": "Clicar ou rolar na coluna de escala",
-      "before3": "Barra de rolagem para trechos longos",
-      "after3": "Navegação direta na visão geral",
-      "before4": "Ticks sumindo em escalas próximas",
-      "after4": "Coluna de detalhe com indicadores extras"
+    "context1": "O STRATVISION mostra curvas de perfuração em tempo real em função da profundidade do poço, para 20 a 50 usuários. A régua de profundidade define qual trecho está na tela, então toda análise passa por ela. Um ganho de poucos segundos se repete dezenas de vezes por dia, por usuário.",
+    "appeared1": "Ninguém pediu essa mudança. Fiz 9 entrevistas presenciais (2 engenheiros de petróleo, 3 geólogos e 4 desenvolvedores) sobre o produto em geral. A régua não foi citada, mas apareceu o tempo todo enquanto as pessoas trabalhavam. Como já estavam acostumadas, ninguém reclamava.",
+    "appeared2": "Levei a lacuna a um dos PMs, que aprovou o trabalho.",
+    "problemList": [
+      {
+        "b": "Lento:",
+        "t": "definir a faixa exigia 4 passos: campo de mínimo, campo de máximo, seleção de escala e barra de rolagem."
+      },
+      {
+        "b": "Ilegível de perto:",
+        "t": "na escala 1:25, as marcações de profundidade ficavam tão espaçadas que a régua parecia vazia."
+      }
+    ],
+    "constraint1": "O time de geologia é conservador e costuma rejeitar mudanças radicais antes mesmo de testá-las. Por isso a nova régua não podia se afastar muito do componente atual. Em vez de trocar a régua por outro controle, transformei a própria régua no controle, num lugar para onde os usuários já olhavam.",
+    "prototype1": "Explorei algumas ideias de régua, e nenhuma foi descartada: cada uma virou uma parte da versão final. Testei um protótipo no Figma com as mesmas pessoas, sem dar instruções. Elas tentaram arrastar para navegar e clicar na coluna central para mudar a escala, e incorporei esses gestos ao componente.",
+    "prototype2": "Dois participantes, um desenvolvedor e um geólogo, travaram no mesmo ponto e perguntaram \"o que eu faço?\". Como dois perfis diferentes travaram igual, tratei como problema do design. A solução foi uma legenda flutuante que aparece ao passar o mouse, inspirada em HUDs de jogos.",
+    "solution1": "A régua virou três colunas, cada uma resolvendo uma dor:",
+    "solutionTable": {
+      "head": [
+        "Coluna",
+        "O que faz",
+        "Dor que resolve"
+      ],
+      "rows": [
+        [
+          "Visão geral",
+          "Arrastar um marcador define a faixa",
+          "Os 4 passos para definir a faixa"
+        ],
+        [
+          "Escala",
+          "Clicar ou rolar muda a escala",
+          "O seletor de escala separado"
+        ],
+        [
+          "Detalhe",
+          "Visão ampliada com indicadores extras",
+          "A régua vazia em escalas como 1:25"
+        ]
+      ]
     },
-    "missingTitle": "6. O momento que faltava: \"E então, o que eu faço?\"",
-    "missingText1": "Na primeira rodada de testes, com um desenvolvedor e um geólogo, os dois tiveram a mesma reação: travaram diante do componente e fizeram essa pergunta. Se perfis tão diferentes empacavam no mesmo ponto, a interação não era autoexplicativa.",
-    "missingText2": "Criei uma legenda flutuante, inspirada em HUDs de jogos, que aparece ao passar o mouse e explica cada gesto disponível.",
-    "resultTitle": "7. Resultado",
-    "resultHighlight": "De 30 para 12 segundos",
-    "resultText1": ", em média, para definir o trecho do poço a ser analisado. Uma redução de 60% numa ação repetida várias vezes ao dia.",
-    "resultText2": "Adoção imediata, sem necessidade de treinamento. O componente foi para o design system do produto, pronto para reuso em outras telas.",
-    "quote": "\"Eu tinha visto que as profundidades sumiam quando mudava a escala, mas achei que só eu me incomodava.\"",
-    "quoteAuthor": "— feedback espontâneo de um usuário, após o lançamento",
-    "learningsTitle": "8. Aprendizado",
-    "learningsText1": "Nem todo problema de UX chega como reclamação. Às vezes ele é só silenciosamente tolerado, principalmente em indústrias onde ferramentas burocráticas são a norma. Esse problema nunca teria aparecido num formulário de feedback: só apareceu porque eu estava ali, observando as pessoas trabalharem.",
-    "learningsText2": "E a forma mais rápida de descobrir a interação certa é colocar o protótipo na frente de gente real o quanto antes."
+    "code1": "Além de pesquisar e desenhar, implementei o componente sozinho, sem cortar nada do escopo. Estar dos dois lados permitiu ir do problema observado à entrega em cerca de 2 semanas.",
+    "result1": "Cronometrei 3 geólogos antes e depois da mudança.",
+    "resultTable": {
+      "head": [
+        "Tarefa",
+        "Antes",
+        "Depois"
+      ],
+      "rows": [
+        [
+          "Escolher uma escala e exibir um trecho de profundidade específico",
+          "~30 s",
+          "~12 s"
+        ],
+        [
+          "Tarefas simples (escolher escala, escolher topo e base)",
+          "—",
+          "1 a 5 s mais rápidas"
+        ],
+        [
+          "Passos para definir a faixa",
+          "4",
+          "1 gesto"
+        ]
+      ]
+    },
+    "result2": "O componente foi adotado sem treinamento e hoje está implementado nos 9 projetos da suíte STRATVISION.",
+    "after1": "Alguns usuários não encontraram o menu de escalas fixas, como 1:100. Estou adicionando tooltips e tours para deixar essas pistas na interface e estudando formas mais intuitivas de oferecer esse controle.",
+    "limits": [
+      "O tempo foi medido com 3 geólogos, então os números indicam direção, não prova estatística.",
+      "Não há medição de uso em produção."
+    ],
+    "takeaways1": "Alguns problemas de UX nunca viram reclamação: as pessoas se acostumam. Observar o trabalho real e colocar protótipos na mão dos usuários cedo foi o que revelou este. Hoje eu investiria mais tempo em testes estruturados, incluindo testes A/B, antes de fechar a solução."
   },
   "IfSolve": {
-    "meta": "Estudo de caso: avaliação heurística do IFSolve",
-    "title": "O que 51 problemas de usabilidade me ensinaram sobre olhar de verdade para uma interface",
-    "jobTitle": "UX/UI Designer & Pesquisador de Usabilidade",
-    "toc": {
-      "start": "1. O ponto de partida",
-      "challenge": "2. O desafio",
-      "process": "3. Como eu trabalhei",
-      "findings": "4. Achados que me marcaram",
-      "takeaways": "5. O que levo desse projeto"
-    },
-    "startTitle": "1. O ponto de partida",
-    "startText1": "Esse projeto nunca pareceu simples. Foi a primeira vez que fiz uma avaliação heurística completa de um software, e não apenas de uma tela isolada como exercício de aula. O IFSolve é um sistema de provas e questões online usado por alunos e professores, e o trabalho envolvia percorrer toda a experiência: login, criação de avaliações, cadastro de questões e resposta de provas.",
-    "startText2": "Comparado aos exercícios anteriores, a diferença era clara. Eu não estava analisando um recorte pronto, eu precisava enxergar o sistema inteiro, entender o contexto de uso de cada tela e, principalmente, justificar cada problema encontrado com uma diretriz concreta.",
-    "challengeTitle": "2. O desafio",
-    "challengeText1": "O projeto fazia parte da faculdade, desenvolvido entre alunos e acompanhado por professores orientadores. Meu papel era percorrer cada tela do sistema como um usuário real faria, comparar o que encontrava com uma lista de diretrizes de usabilidade (a Lista Eureca, de Matos e Freire, 2023) e documentar cada desvio de forma clara o suficiente para que qualquer colega de equipe entendesse o problema e sua gravidade.",
-    "challengeText2": "No fim, o relatório reuniu <strong class=\"text-white\">51 violações de diretriz</strong>, organizadas por tela, princípio violado e gravidade (crítico, grave, moderado, leve).",
-    "processTitle": "3. Como eu trabalhei",
-    "processDesc": "Separei o processo em três etapas que hoje uso como base pessoal para qualquer avaliação heurística:",
-    "processItem1": "1. Mapear a jornada, não só as telas.",
-    "processDesc1": "Percorri o fluxo completo, login, criação de avaliação, cadastro de questão, resposta e visualização de resultado, como se fosse um aluno de verdade tentando terminar uma prova.",
-    "processItem2": "2. Confrontar cada tela com a lista de diretrizes.",
-    "processDesc2": "Cada achado virou um \"VD\" (Violação de Diretriz), sempre com a mesma estrutura: descrição do problema, sugestão de correção, princípio violado e gravidade. Essa disciplina de formato foi o que tornou o relatório útil de verdade, e não só uma lista de opiniões.",
-    "processItem3": "3. Priorizar pela gravidade, não pela quantidade.",
-    "processDesc3": "Ter 51 pontos não significa que o sistema é ruim, significa que dava pra separar sinal de ruído. Isso me ensinou a resistir à tentação de \"empilhar problemas\" e focar em comunicar o que realmente trava o usuário.",
-    "findingsTitle": "4. Alguns achados que se destacaram",
+    "meta": "Outros trabalhos",
+    "title": "IFSolve: avaliação heurística (fev/2023)",
+    "text": "Projeto acadêmico do IFRN: um sistema web de provas e questões para alunos e professores, feito por uma equipe de 6 pessoas. Fiquei com o design e o front-end; os outros 5 cuidaram do desenvolvimento front e back-end. Fiz sozinho a avaliação heurística completa das 9 telas, usando a Lista Eureca (Matos e Freire, 2023). Registrei 51 violações (5 críticas, 16 graves, 14 moderadas e 16 leves), priorizei por gravidade e propus uma nova Home. O sistema não chegou a ser usado pelo IFRN, então as correções não foram implementadas nem testadas.",
     "findingsAltNew": "Nova interface da Home",
-    "findingsAltOld": "Antiga interface da Home",
-    "findingsItem1Title": "Campo de busca inoperante.",
-    "findingsItem1Desc": "O campo de pesquisa no topo do sistema não executava nenhuma ação ao ser acionado, apesar de apresentar a aparência de um elemento funcional. Classificado como crítico, esse tipo de falha compromete uma funcionalidade básica esperada em qualquer barra de busca.",
-    "findingsItem2Title": "Perda silenciosa de dados.",
-    "findingsItem2Desc": "Ao fechar a aba durante o cadastro de uma avaliação, todo o conteúdo digitado era perdido, sem aviso prévio ou opção de recuperação. Classificado como grave, esse problema gera retrabalho direto para quem está preenchendo o formulário.",
-    "findingsItem3Title": "Campo de resposta sem contraste visual.",
-    "findingsItem3Desc": "O campo de texto destinado a respostas discursivas não possuía borda nem cor de fundo, o que comprometia sua visibilidade como área de entrada de dados.",
-    "findingsItem4Title": "Falta de feedback ao submeter uma avaliação incompleta.",
-    "findingsItem4Desc": "O sistema permitia o envio de uma prova sem nenhuma questão respondida, sem exibir qualquer mensagem de alerta. Classificado como crítico, esse tipo de ausência de feedback pode resultar na submissão indevida de avaliações incompletas.",
-    "takeawaysTitle": "5. O que eu levo desse projeto",
-    "takeawaysText1": "Eu não conhecia avaliação heurística antes desse projeto. Quem me apresentou o método foi a professora Silva Matos, autora da própria Lista Eureca usada na avaliação, e por isso cheguei sem nenhuma ideia formada sobre como o processo deveria funcionar. Isso acabou sendo bom: aprendi o método enquanto aplicava, sem preconceitos sobre o que \"devia\" encontrar ou como classificar cada problema.",
-    "takeawaysText2": "Com o tempo, percebi que o valor real da avaliação está em traduzir percepção em argumento: não basta sentir que algo está errado, é preciso nomear o princípio, medir a gravidade e propor um caminho de solução que outra pessoa consiga executar sem precisar te perguntar nada.",
-    "takeawaysText3": "Foi também o projeto que me ensinou a não confundir volume com profundidade. Um relatório com 51 pontos só é útil se alguém conseguir abrir ele e, em cinco minutos, saber exatamente o que resolver primeiro."
-  },
-  "Geowellex": {
-    "meta": "UX/UI Design & Frontend • Estudo de caso",
-    "title": "Geowellex Education",
-    "subtitle": "Portal educacional para o setor de energia.",
-    "role": "Papel:",
-    "roleVal": "Design + Desenvolvimento",
-    "jobTitle": "Product Designer",
-    "contentTitle": "Visão geral",
-    "contentText": "Geowellex Education é uma plataforma educacional projetada especificamente para o setor de energia, com o objetivo de fornecer treinamento e recursos de alta qualidade para profissionais da área. O projeto focou em criar uma experiência de aprendizado intuitiva, acessível e engajadora, preenchendo a lacuna entre conteúdo técnico complexo e um design amigável ao usuário."
-  },
-  "DigaDuvido": {
-    "meta": "UI Design & Branding • Estudo de caso",
-    "title": "Diga Duvido",
-    "subtitle": "Experiência digital de jogo de cartas.",
-    "role": "Papel:",
-    "roleVal": "Design + Desenvolvimento",
-    "jobTitle": "Product Designer",
-    "contentTitle": "Visão geral",
-    "contentText": "Projeto escolar criado na disciplina de interface humano-computador: um site de apostas. Este protótipo de interface foi criado no Figma e apresenta um design moderno para apostas em esportes e e-sports. Estou animado para compartilhar este trabalho e adoraria receber feedback sobre a interface e usabilidade."
-  },
-  "StoryCard": {
-    "uiChallengeTitle": "Ui chalange",
-    "uiChallengeCaption": "As imagens que estão sendo exibidas são um desafio que tento fazer para tentar replicar no Figma interfaces que achei bonitas e que essas são algumas que mais gostei."
+    "findingsAltOld": "Antiga interface da Home"
   },
   "SmpWeb": {
     "meta": "Estudo de caso: pesquisa com usuários no SMP Web",
-    "title": "Quando o gráfico tem a informação, mas não a resposta",
     "date": "13 nov 2026",
-    "intro": "Perfurar um poço de petróleo custa caro a cada dia, e quem acompanha a operação precisa responder a uma pergunta simples: estamos dentro do prazo? No SMP Web, sistema de monitoramento de perfuração, apenas 1 de 3 usuários conseguiu responder a essa pergunta pelo gráfico da tela. Coloquei acima do gráfico um bloco que escreve a diferença em metros e, na validação, 4 de 4 usuários novos responderam corretamente, em 2,5 segundos em média. O bloco já está em produção.",
+    "title": "Quando o gráfico tem a informação, mas não a resposta",
+    "summaryTitle": "Resumo",
+    "summary": {
+      "head": [
+        "Papel",
+        "Time",
+        "Período",
+        "Produto"
+      ],
+      "rows": [
+        [
+          "Product designer: pesquisa, análise, sketches, protótipos no Figma",
+          "2 devs, 1 PM, 1 diretor",
+          "Ago–set 2026 (2 rodadas de pesquisa, em produção em set/2026)",
+          "SMP Web, Geowellex"
+        ]
+      ]
+    },
+    "intro": "Na página de indicadores do SMP Web, só 1 em cada 3 usuários conseguia dizer se o poço estava adiantado ou atrasado em relação ao plano. Troquei a leitura de duas linhas por um bloco que escreve a diferença em metros. Na validação, 4 de 4 usuários novos acertaram, em 2,5 segundos em média. O bloco entrou em produção um mês depois da primeira rodada.",
     "toc": {
-      "context": "Contexto",
-      "problem": "O problema: duas linhas e nenhuma resposta",
-      "solution": "A solução: a diferença escrita na tela",
-      "validation": "A validação",
+      "context": "Contexto: por que atraso de perfuração importa",
+      "arrival": "Como o problema chegou",
+      "constraint": "A restrição que guiou o layout",
+      "round1": "Primeira rodada: comparando versões",
+      "alternatives": "Alternativas e trade-offs",
+      "solution": "A solução",
+      "team": "Decisões com o time",
+      "validation": "Validação",
+      "after": "Depois do lançamento",
       "limits": "Limitações",
+      "different": "O que eu faria diferente",
       "sources": "Fontes"
     },
+    "context1": "Em perfuração offshore, o custo cresce com o tempo de sonda. Um exemplo: a bp contratou a sonda Noble Developer para 3 poços em Trinidad e Tobago por 240 dias, a US$ 375 mil por dia. Saber cedo que o poço está atrasado é o que permite agir antes que o atraso vire custo.",
+    "contextSource": {
+      "pre": "Fonte: ",
+      "label": "OilNOW, mar/2026",
+      "href": "https://oilnow.gy/news/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+      "post": "."
+    },
+    "context2": "O SMP Web é o software web da Geowellex para acompanhar a perfuração de poços. Hoje a página de indicadores é usada pela equipe da sonda do tech center da Geowellex, uma sonda completa que já está perfurando, com 6 a 8 usuários na base. A pergunta central deles é: estamos no ritmo do plano?",
+    "arrival1": "Um diretor e o PM da Geowellex pediram a página para receber os indicadores de um novo módulo de análise de performance. O prazo era curto e não havia métrica de sucesso definida para a interface, então defini a minha: nas entrevistas, todos os indicadores e a leitura de \"estimado x constatado\" precisavam ser respondidos corretamente.",
+    "constraint1": "A tela não pode ter rolagem. O operador precisa ver todas as informações de uma vez, então qualquer layout que cresce na vertical foi descartado de saída.",
+    "round1_1": "Em agosto de 2026, testei com 3 usuários (2 geólogos e 1 engenheiro de petróleo) duas formas de exibir os gráficos, e também gráfico de barras x donut. A pergunta-chave era se o poço estava adiantado ou atrasado. No gráfico de duas linhas, só 1 dos 3 acertou.",
+    "round1_2": "O motivo é perceptivo. Comparar duas linhas que se aproximam obriga a estimar a distância entre elas, e essa distância parece menor do que é. A resposta estava no gráfico, mas o usuário precisava calculá-la de cabeça.",
+    "alternatives": [
+      {
+        "b": "Vários cards pequenos x um card maior agrupado:",
+        "t": "os dois funcionaram. A diferença de tempo de leitura ficou abaixo de 2 segundos, então o critério decisivo foi o espaço. Um card maior usa menos margem, gap e padding, o que pesa numa tela sem rolagem. A versão com o card maior agrupado foi para produção."
+      },
+      {
+        "b": "Ordem dos gráficos:",
+        "t": "enquanto prototipava, perguntei a um geólogo a importância de cada gráfico e organizei os blocos em um layout em Z, do mais ao menos importante. Validei essa ordem com outros geólogos e operadores de cabine, nas entrevistas e em conversas rápidas do dia a dia."
+      },
+      {
+        "b": "Escrever a diferença em vez de desenhá-la:",
+        "t": "pela hierarquia de Cleveland e McGill, um número explícito elimina a estimativa que o gráfico exigia. Por isso o bloco mostra a diferença em metros, por exemplo +1,61 m."
+      }
+    ],
+    "solution1": "O bloco de progresso fica acima do gráfico e mostra a diferença em metros em relação ao plano, com uma barra de progresso até a profundidade final.",
+    "solutionList": [
+      {
+        "b": "Reuso em vez de componente novo:",
+        "t": "usei o padrão de bloco de progresso que já existia em outros sistemas da Geowellex. Ganhamos consistência entre produtos e menos esforço de desenvolvimento, em troca de menos liberdade visual."
+      },
+      {
+        "b": "O gráfico continua:",
+        "t": "a linha planejada x realizada ficou abaixo do bloco, para quem precisa do detalhe."
+      }
+    ],
+    "team1": "Na revisão final com PM e devs, trocamos a ordem dos cards para deixar \"constatado x esperado\" em primeiro lugar. Foi um refino: nada da proposta foi cortado.",
+    "team2": "O status de ritmo necessário, o ritmo médio x necessário e a data prevista de término surgiram de uma conversa entre um dev, um geólogo e o PM. Os geólogos aprovaram a ideia e ela tinha baixa complexidade de lógica e de desenvolvimento, então entrou direto, sem passar pelo teste formal.",
+    "validation1": "Em setembro de 2026, testei o bloco com 4 participantes novos (2 geólogos e 2 operadores de cabine), com a mesma pergunta. As sessões foram gravadas e analisadas no UXBeholder, ferramenta de análise de sessões de usabilidade que eu mesmo desenvolvi.",
+    "validationTable": {
+      "head": [
+        "Rodada",
+        "Versão",
+        "Participantes",
+        "Acertos",
+        "Tempo médio"
+      ],
+      "rows": [
+        [
+          "1 (ago/2026)",
+          "Gráfico de duas linhas",
+          "3",
+          "1 de 3",
+          "—"
+        ],
+        [
+          "2 (set/2026)",
+          "Bloco de progresso",
+          "4",
+          "4 de 4",
+          "2,5 s (de 2 a 4 s)"
+        ]
+      ]
+    },
+    "validation2": "Os geólogos, que mais tinham dificuldade na primeira rodada, acertaram todos na segunda.",
+    "after1": "O bloco está em produção desde setembro de 2026. O acompanhamento revelou um problema novo: 2 usuários não encontraram a seleção de data para ver todo o progresso do status do poço. Já estou trabalhando na correção.",
+    "limits": [
+      "A amostra é pequena (7 pessoas em duas rodadas). Os resultados indicam direção, não prova estatística.",
+      "Outros componentes da página mudaram ao mesmo tempo, então a melhora não pode ser atribuída só ao bloco.",
+      "Os elementos de ritmo e data prevista ainda não foram testados com usuários."
+    ],
+    "different1": "A primeira rodada testou muitas coisas de uma vez: duas formas de gráfico e barras x donut na mesma sessão. Um participante chegou a perguntar se já estava acabando. Hoje eu faria testes A/B com mudanças menores entre as versões e dividiria as sessões em pelo menos 3 dias, cada uma focada numa parte da tela.",
+    "sources": [
+      {
+        "pre": "",
+        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
+        "href": "https://oilnow.gy/news/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+        "post": ". OilNOW, mar/2026."
+      },
+      {
+        "pre": "",
+        "label": "Graphical perception",
+        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
+        "post": ". Cornell University, INFO 3312 (sobre Cleveland e McGill)."
+      }
+    ],
     "fig": {
       "pipeline": "O que é o SMP Web",
       "profiles": "Perfis de usuário",
@@ -267,90 +362,6 @@
       "beforeAfter": "Progresso da perfuração · antes e depois",
       "progress": "Figura 2. Bloco de progresso da versão revisada: a profundidade atual e a diferença em relação ao plano ficam no topo; abaixo, a barra até a meta, o ritmo necessário e o gráfico de linhas."
     },
-    "context1": "Perfurar um poço de petróleo pode levar semanas: a sonda, o equipamento que perfura o solo, avança metro a metro até a profundidade definida no planejamento. A sonda é alugada por diária, e o custo da operação depende sobretudo do tempo. Em poços no mar, de 70% a 80% do custo está ligado à duração da operação (McKinsey, 2015), e uma sonda semissubmersível contratada pela bp em 2026 custa US$ 375 mil por dia (Brazil Energy Insight, 2026). Por isso, comparar o progresso realizado com o planejado é uma prática consolidada no setor (Thonhauser et al., SPE 99880): perceber cedo um atraso é o que permite agir antes que ele vire custo.",
-    "context2": "O SMP Web, desenvolvido pela Geowellex, é o software que essas equipes usam para acompanhar a perfuração: os dados saem da cabine de monitoramento instalada ao lado da sonda e chegam à interface pela nuvem.",
-    "context3": "Quem consulta a página de indicadores de performance, a tela do SMP Web que resume o andamento da perfuração, são geólogos, engenheiros de petróleo e operadores de cabine, os profissionais que trabalham na cabine de monitoramento junto à sonda. Muitos deles são de empresas operadoras, as empresas responsáveis pelo poço. Os perfis são diferentes, mas todos precisam saber rapidamente se a operação está no ritmo previsto.",
-    "context4": "Sou product designer na Geowellex. Neste projeto, conduzi as entrevistas, analisei os resultados e fiz os sketches e os protótipos no Figma, trabalhando com dois desenvolvedores e um gerente de produto (PM). O redesign começou quando a página precisou receber um novo conjunto de indicadores sobre o desempenho da perfuração; antes de reorganizá-la, entrevistei os usuários para entender onde a leitura falhava.",
-    "problem1": "Na versão testada na primeira rodada, o progresso aparecia em um gráfico de profundidade ao longo dos dias, com duas linhas: a profundidade realizada, registrada dia a dia, e a profundidade planejada. Nesse tipo de gráfico, comum no setor, a profundidade cresce para baixo: quanto mais a linha desce, mais fundo está o poço.",
-    "problem2": "Perguntei a 3 usuários, dois geólogos e um engenheiro de petróleo, se a perfuração estava atrasada ou adiantada em relação ao plano. Apenas o engenheiro respondeu corretamente; os dois geólogos não conseguiram comparar as linhas.",
-    "problem3": "Para responder, a pessoa precisava achar o ponto atual em cada linha, estimar a distância vertical entre elas e lembrar que, nesse gráfico, descer significa avançar. A pesquisa em percepção visual ajuda a explicar a falha: quando duas curvas seguem na mesma direção, o olho tende a avaliar a menor distância entre elas, e não a diferença vertical, o que faz a diferença parecer menor do que é. William Cleveland demonstrou esse efeito com os gráficos clássicos de William Playfair (Wheeler, 2013).",
-    "problem4": "Stephen Few, referência em design de dashboards, define o dashboard como uma tela única com a informação mais importante para o trabalho de quem o usa, feita para ser lida num relance (UXmatters, 2007). Uma tela em que 2 de 3 usuários não encontram a resposta principal não cumpre esse papel.",
-    "solution1": "Na versão revisada, coloquei acima do gráfico um bloco de progresso que responde à pergunta sem exigir comparação. O elemento central é a diferença em relação ao plano do dia, isto é, onde a perfuração deveria estar hoje: no exemplo, +1,61 m, ou seja, 1,61 metro adiantado, ao lado da profundidade atual (1.282,56 m). Uma barra mostra o avanço até a meta, a profundidade final do poço, com um marcador do plano do dia. O gráfico de linhas continua logo abaixo, como detalhe.",
-    "solution2": "O bloco também traz informações para a pergunta seguinte, se o ritmo atual basta para chegar à meta: um status em texto e cor que indica se a operação está acima ou abaixo do ritmo necessário (Ahead of required pace ou Behind required pace), o avanço médio real ao lado do avanço necessário, em metros por dia, e a data prevista de término. A validação testou apenas a leitura do atraso; esses elementos ainda não foram avaliados com usuários.",
-    "solution3": "O formato de bloco de progresso já é usado em outros sistemas da Geowellex; reaproveitá-lo mantém a consistência entre os produtos e parte de um padrão que os usuários já conhecem. A escolha também segue duas recomendações da visualização de dados. Guias sobre comparação entre planejado e realizado recomendam mostrar a diferença de forma explícita, em vez de deixar o leitor estimar a distância entre duas linhas (How to Visualize Plan vs Actual). E, no ranking clássico de Cleveland e McGill sobre percepção gráfica, a posição ao longo de uma escala comum, como a ponta de uma barra, é o que lemos com mais precisão, acima de comprimentos, ângulos e áreas (Cornell INFO 3312).",
-    "validation1": "Para validar a solução, entrevistei 4 usuários que ainda não conheciam a página, 2 operadores de cabine e 2 geólogos, e fiz a mesma pergunta da primeira rodada na versão revisada.",
-    "validationTable": {
-      "head": [
-        "",
-        "1ª rodada",
-        "2ª rodada"
-      ],
-      "rows": [
-        [
-          "Versão",
-          "Duas linhas",
-          "Bloco de progresso"
-        ],
-        [
-          "Participantes",
-          "3 (2 geólogos, 1 engenheiro de petróleo)",
-          "4 novos (2 geólogos, 2 operadores de cabine)"
-        ],
-        [
-          "Responderam corretamente",
-          "1 de 3",
-          "4 de 4"
-        ]
-      ]
-    },
-    "validation2": "Os 4 participantes responderam em 2 a 4 segundos, 2,5 s em média, e a pergunta ficou entre as mais rápidas de toda a sessão. Os dois geólogos novos, perfil que teve mais dificuldade na primeira rodada, acertaram na primeira tentativa.",
-    "validation3": "Os três usuários da primeira rodada também viram a versão revisada. Um dos geólogos, que antes não havia conseguido responder, comentou algo como: \"Nossa, agora sim! Agora eu consigo ver se está atrasado ou não. Lembra que, da outra, a gente ficou na dúvida?\"",
-    "validation4": "O bloco de progresso já está em produção, e até o momento não recebi relatos de dificuldade com ele.",
-    "limits1": "Os resultados vêm de 7 usuários em duas rodadas e indicam uma direção, sem valor estatístico. A revisão também alterou outros componentes da página; atribuo a melhora na leitura do atraso ao bloco de progresso porque ele foi a mudança feita na área que responde a essa pergunta. Os custos citados no Contexto descrevem o setor e não medem o impacto do SMP Web. A ausência de relatos em produção também não substitui uma medição de uso.",
-    "sources": [
-      {
-        "pre": "Brun, A.; Aerts, G.; Jerkø, M. ",
-        "label": "How to achieve 50% reduction in offshore drilling costs",
-        "href": "https://www.mckinsey.com/~/media/McKinsey/dotcom/client_service/Oil%20and%20gas/PDFs/How%20to%20achieve%2050%20percent%20reduction%20in%20offshore%20drilling%20costs.ashx",
-        "post": ". McKinsey & Company, 2015."
-      },
-      {
-        "pre": "",
-        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
-        "href": "https://brazilenergyinsight.com/2026/03/12/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
-        "post": ". Brazil Energy Insight, 2026."
-      },
-      {
-        "pre": "Thonhauser, G. et al. ",
-        "label": "Use of Real-Time Rig-Sensor Data To Improve Daily Drilling Reporting, Benchmarking, and Planning: A Case Study",
-        "href": "https://www.ipt.ntnu.no/~kleppe/pub/ie2006/pdfs/spe99880.pdf",
-        "post": ". SPE 99880, 2006."
-      },
-      {
-        "pre": "",
-        "label": "Book Review: Information Dashboard Design",
-        "href": "https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php",
-        "post": ", sobre o livro de Stephen Few. UXmatters, 2007."
-      },
-      {
-        "pre": "Wheeler, A. ",
-        "label": "Hanging rootograms and viz differences in time series",
-        "href": "https://andrewpwheeler.com/2013/08/28/hanging-rootograms-and-viz-differences-in-time-series/",
-        "post": ", 2013."
-      },
-      {
-        "pre": "",
-        "label": "How to Visualize Plan vs Actual",
-        "href": "https://nastengraph.substack.com/p/how-to-visualize-plan-vs-actual",
-        "post": "."
-      },
-      {
-        "pre": "",
-        "label": "Graphical perception",
-        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
-        "post": ". Cornell University, INFO 3312."
-      }
-    ],
     "diagrams": {
       "pipeline": {
         "data": "dados da operação",
@@ -432,5 +443,45 @@
         "afterR": "2ª rodada: 4 de 4 acertaram"
       }
     }
+  },
+  "Journey": {
+    "hint": "Arraste o card para o lado para ver a próxima etapa.",
+    "items": [
+      {
+        "period": "Natal, RN",
+        "title": "Diogo",
+        "text": ""
+      },
+      {
+        "period": "2017 – 2021",
+        "title": "Técnico em Informática para Internet",
+        "text": "No IFRN aprendi a base de desenvolvimento web que me aproxima do time de engenharia até hoje."
+      },
+      {
+        "period": "2021",
+        "title": "Geowellex, como front-end",
+        "text": "Cheguei como desenvolvedor front-end, mas já dividia a atenção entre protótipos no Figma, testes de usabilidade e código."
+      },
+      {
+        "period": "2021",
+        "title": "De front-end para UX/UI Designer",
+        "text": "No mesmo ano migrei para o design, com foco maior em UX/UI, sem largar o código."
+      },
+      {
+        "period": "2024",
+        "title": "Croft Design System",
+        "text": "As aplicações usavam Ant Design, mas cada uma tinha uma estética diferente, e piorou quando parte migrou para MUI. Liderei a criação de um design system, toquei o projeto sozinho por um bom tempo e defendi sua importância. Hoje ele é usado em 9 aplicações."
+      },
+      {
+        "period": "Hoje",
+        "title": "Product Designer na Geowellex",
+        "text": "Discuto o direcionamento dos produtos com PMs, faço entrevistas, testes de usabilidade e testes A/B, prototipo, faço handoff e, por estar perto do time de dev, também implemento interfaces."
+      }
+    ]
+  },
+  "Geowellex": {
+    "meta": "Outros trabalhos",
+    "title": "Geowellex Education (jun/2024)",
+    "text": "A pedido do CEO, desenhei e programei em 1 mês um portal para clientes conhecerem os cursos de capacitação da Geowellex: ementa, formato e local das aulas. O portal era só informativo, sem inscrição, e saiu do ar quando a empresa pausou os cursos. O curso divulgado formou mais de 120 alunos, pela minha estimativa."
   }
 }

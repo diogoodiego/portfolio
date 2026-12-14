@@ -1,9 +1,14 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
-import { Navbar, FloatingTOC } from "@/components";
+import { Navbar } from "@/components";
 import { useTranslations } from "next-intl";
+
+const SHOTS = [
+  "/assets/geox-education/FireShot Capture 001 - Geowellex Education - [www.geowellex.com].png",
+  "/assets/geox-education/FireShot Capture 003 - Geowellex Education - [www.geowellex.com].png",
+  "/assets/geox-education/FireShot Capture 004 - Geowellex Education - [www.geowellex.com].png"
+];
 
 export default function GeowellexCaseStudy() {
   const t = useTranslations("Geowellex");
@@ -24,26 +29,15 @@ export default function GeowellexCaseStudy() {
             {t("title")}
           </h1>
 
-          <p className="font-medium text-fg-secondary text-xl sm:text-2xl leading-relaxed">
-            {t("subtitle")}
-          </p>
-
-          <div className="space-y-2 bg-surface-panel/40 p-6 border border-line-subtle rounded-xl text-fg-tertiary text-base sm:text-lg leading-relaxed">
-            <div><strong className="text-fg-secondary">{t("role")}</strong> {t("roleVal")}</div>
-          </div>
-
-
         </header>
 
-        {/* Section 1 */}
-        <section className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("contentTitle")}
-          </h2>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("contentText")}
-          </p>
-        </section>
+        <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">{t("text")}</p>
+
+        {SHOTS.map((src) => (
+          <div key={src} className="bg-surface-panel border border-line-subtle rounded-2xl overflow-hidden">
+            <Image src={encodeURI(src)} alt={t("title")} width={1920} height={1080} className="w-full h-auto" />
+          </div>
+        ))}
       </article>
     </main>
   );

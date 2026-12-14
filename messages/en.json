@@ -15,11 +15,17 @@
   },
   "Bento": {
     "title": "Featured work",
-    "subtitle": "Design system, data-visualization components and usability evaluation."
+    "subtitle": "Design system, data-visualization components and usability evaluation.",
+    "otherTitle": "Other work",
+    "results": {
+      "smp": "Reading \"ahead or behind plan\" went from 1/3 to 4/4 correct, in 2.5 s.",
+      "depth": "Showing a depth interval dropped from 30 s to 12 s; now in all 9 suite projects.",
+      "croft": "Design system unifying Geowellex's monitoring products."
+    }
   },
   "Footer": {
     "aboutMeTitle": "About me",
-    "aboutMeText": "I'm Diogo, a product designer at Geowellex, based in Natal, Brazil. I design interfaces for people who make decisions from real-time data: petroleum engineers, petrophysicists and rig operators. I work close to engineering: I hold a degree in Systems Analysis and Development and have shipped UI in React.",
+    "aboutMeText": "I'm Diogo, a product designer at Geowellex, based in Natal, Brazil. I design interfaces for people who make decisions from real-time data: petroleum engineers, petrophysicists and rig operators. I work close to engineering: I hold a degree in Systems Analysis and Development and have shipped UI in React. Today I'm designing the new interface of WellWatcher, a real-time monitoring application for oil operations data, now in the refinement phase. I built UXBeholder, a desktop app for recording and analyzing usability sessions, which I use in Geowellex's tests.",
     "experience": "Experience",
     "education": "Education",
     "projects": "Projects",
@@ -28,14 +34,14 @@
     "emailCopied": "Email copied!",
     "sendEmail": "Send email",
     "roles": {
-      "uxuiDesigner": "UX/UI Designer",
       "uiFrontend": "UI Designer & Front-end Developer",
       "uiFreelance": "UI Designer (freelance)",
       "techAnalysis": "Technologist in Software Analysis and Development",
-      "techWeb": "Web Development Technician"
+      "techWeb": "Web Development Technician",
+      "productDesigner": "Product Designer"
     },
     "periods": {
-      "present": "2021 – present",
+      "present": "2021–present",
       "p21_25": "2021-2025",
       "p17_21": "2017-2021",
       "p20_21": "2020 – 2021",
@@ -45,8 +51,6 @@
       "croft": "A scalable design system for enterprise products.",
       "depth": "Drilling monitoring platform.",
       "ifsolve": "Platform for evaluating UX heuristics.",
-      "geowellex": "Educational portal for the energy sector.",
-      "diga": "Card game digital experience.",
       "smp": "Drilling performance indicators page."
     },
     "projectRoles": {
@@ -113,152 +117,243 @@
   },
   "DepthTrack": {
     "meta": "UX/UI Design & Engineering • Case study",
-    "title": "Depth Track",
-    "subtitle": "Redesigning the depth track of a well drilling dashboard",
-    "role": "Role:",
-    "roleVal": "Research, Design and Development",
-    "product": "Product:",
-    "productVal": "STRATVISION, Well Log Intelligence",
-    "users": "Users:",
-    "usersVal": "petroleum engineers, geologists, petrophysicists, data engineers, control room operators, drilling engineers, rig operators, and supervisors",
-    "jobTitle": "Lead Product Designer",
+    "title": "Depth Track: the problem nobody complained about",
+    "summaryTitle": "Summary",
+    "summary": {
+      "head": [
+        "Role",
+        "Team",
+        "Period",
+        "Product"
+      ],
+      "rows": [
+        [
+          "Research, design and development (solo)",
+          "Approval from 1 PM",
+          "Jun/2025, about 2 weeks",
+          "STRATVISION, Geowellex"
+        ]
+      ]
+    },
+    "intro": "In STRATVISION, adjusting the depth range took 4 steps, and people do it dozens of times a day. I redesigned the ruler to be the control itself. On the most complete task, time dropped from about 30 to 12 seconds. The component was adopted without training and is now in the 9 projects of the STRATVISION suite.",
     "toc": {
-      "context": "1. The context",
-      "listening": "2. Listening to users",
-      "problem": "3. The problem",
-      "prototype": "4. First prototype",
-      "structure": "5. The final structure",
-      "missingMoment": "6. The missing moment",
-      "result": "7. Result",
-      "learnings": "8. Learnings"
+      "context": "Context: the piece everything else depends on",
+      "appeared": "How the problem showed up",
+      "problem": "The problem",
+      "constraint": "The constraint: change without scaring",
+      "prototype": "Prototype with real users",
+      "solution": "The solution",
+      "code": "From design to code",
+      "result": "Result",
+      "after": "After launch",
+      "limits": "Limitations",
+      "takeaways": "What I take away"
     },
-    "contextTitle": "1. The context",
-    "contextText": "STRATVISION displays drilling curves (ROP, WOB, Gamma Ray, gases) along the well depth in real time. The depth track seems like the simplest element of the dashboard. But the correct reading of the rest of the screen depends entirely on it.",
-    "listeningTitle": "2. Listening to the people who use it",
-    "listeningText1": "I ran in-person interviews with 9 people: 2 petroleum engineers, 3 geologists and 4 developers. The goal was to understand other features of the system, not the depth track.",
-    "listeningText2": "But controlling the displayed depth is something people do all the time in STRATVISION. So, while we talked and they showed me their own work, I watched them interact with the depth track over and over again.",
-    "listeningText3": "Nobody complained about it. And that was exactly what caught my attention: the component had been the project's default for so long that everyone was used to it. Software in this industry rarely has well-crafted UX, and users learn to live with slow, bureaucratic flows as if they were normal.",
-    "problemTitle": "3. The problem",
-    "problemIntro": "To define the section of the well to be analyzed, the user had to:",
-    "problemStep1": "Type the minimum depth into a numeric field",
-    "problemStep2": "Type the maximum depth into another field",
-    "problemStep3": "Choose the scale from a select",
-    "problemStep4": "Use a scrollbar, if the section was larger than the space on screen",
-    "problemText1": "Four steps for an action repeated dozens of times per analysis. Every adjustment to the section meant going back to the fields and starting over.",
-    "problemText2": "While investigating the component, I found a second symptom. Testing at the 1:25 scale, the depth ticks were so far apart that the track became a practically empty space. Like zooming way in on a real ruler: only the space between the marks remains. At closer scales, users lost track of where they were in the well.",
-    "prototypeTitle": "4. First prototype, real feedback",
-    "prototypeText": "I took the first prototype (Figma) to the same engineers, geologists and developers for testing. Each person tried a different interaction without me explaining anything: click and drag to navigate, click on the center column to change the scale. I incorporated each of these findings into the component.",
-    "structureTitle": "5. The final structure: one column for each pain point",
-    "structureIntro": "Instead of four separate controls, the track itself became the control. I split the component into three columns, and each one replaces a part of the old flow.",
-    "structureItem1": "Overview: knowing where I am.",
-    "structureDesc1": "Shows the entire well, with the visible section marked. Clicking and dragging this marker sets the analyzed depth, which previously required typing the minimum and maximum and using the scrollbar.",
-    "structureItem2": "Scale: adjusting without searching.",
-    "structureDesc2": "The center column changes the scale with a click or the mouse wheel, right where the eyes already are. Before, you had to reach for a select outside the track.",
-    "structureItem3": "Detail: not getting lost in the zoom.",
-    "structureDesc3": "Magnifies the selected section and adds more depth indicators. This is what solves the 1:25 scale problem: even at the closest scales, the track is never empty.",
-    "comparison": {
-      "before": "Before",
-      "after": "After",
-      "before1": "Type minimum and maximum depth",
-      "after1": "Drag the marker in the overview",
-      "before2": "Choose the scale from a select",
-      "after2": "Click or scroll on the scale column",
-      "before3": "Scrollbar for long sections",
-      "after3": "Direct navigation in the overview",
-      "before4": "Ticks disappearing at close scales",
-      "after4": "Detail column with extra indicators"
+    "context1": "STRATVISION shows real-time drilling curves as a function of well depth, for 20 to 50 users. The depth ruler defines which interval is on screen, so every analysis goes through it. A gain of a few seconds repeats dozens of times a day, per user.",
+    "appeared1": "Nobody asked for this change. I ran 9 in-person interviews (2 petroleum engineers, 3 geologists and 4 developers) about the product in general. The ruler wasn't mentioned, but it showed up all the time while people worked. Because they were used to it, nobody complained.",
+    "appeared2": "I brought the gap to one of the PMs, who approved the work.",
+    "problemList": [
+      {
+        "b": "Slow:",
+        "t": "setting the range took 4 steps: minimum field, maximum field, scale selection and scroll bar."
+      },
+      {
+        "b": "Unreadable up close:",
+        "t": "at the 1:25 scale, the depth marks were so far apart that the ruler looked empty."
+      }
+    ],
+    "constraint1": "The geology team is conservative and tends to reject radical changes even before trying them. So the new ruler couldn't stray far from the current component. Instead of replacing the ruler with another control, I turned the ruler itself into the control, in a place users already looked at.",
+    "prototype1": "I explored a few ruler ideas, and none was discarded: each one became part of the final version. I tested a Figma prototype with the same people, without giving instructions. They tried dragging to navigate and clicking the center column to change the scale, and I built those gestures into the component.",
+    "prototype2": "Two participants, a developer and a geologist, got stuck at the same point and asked \"what do I do?\". Since two different profiles got stuck the same way, I treated it as a design problem. The solution was a floating legend that appears on hover, inspired by game HUDs.",
+    "solution1": "The ruler became three columns, each solving one pain point:",
+    "solutionTable": {
+      "head": [
+        "Column",
+        "What it does",
+        "Pain it solves"
+      ],
+      "rows": [
+        [
+          "Overview",
+          "Dragging a marker sets the range",
+          "The 4 steps to set the range"
+        ],
+        [
+          "Scale",
+          "Clicking or scrolling changes the scale",
+          "The separate scale selector"
+        ],
+        [
+          "Detail",
+          "Zoomed-in view with extra indicators",
+          "The empty ruler at scales like 1:25"
+        ]
+      ]
     },
-    "missingTitle": "6. The missing moment: \"So, what do I do now?\"",
-    "missingText1": "In the first round of testing, with a developer and a geologist, both had the same reaction: they froze in front of the component and asked that question. If such different profiles got stuck at the same point, the interaction was not self-explanatory.",
-    "missingText2": "I created a floating legend, inspired by game HUDs, that appears on hover and explains each available gesture.",
-    "resultTitle": "7. Result",
-    "resultHighlight": "From 30 to 12 seconds",
-    "resultText1": ", on average, to define the section of the well to be analyzed. A 60% reduction in an action repeated several times a day.",
-    "resultText2": "Immediate adoption, no training needed. The component was added to the product's design system, ready for reuse on other screens.",
-    "quote": "\"I had noticed the depths disappeared when changing the scale, but I thought I was the only one bothered by it.\"",
-    "quoteAuthor": "— spontaneous feedback from a user, after launch",
-    "learningsTitle": "8. Learnings",
-    "learningsText1": "Not every UX problem arrives as a complaint. Sometimes it's just silently tolerated, especially in industries where bureaucratic tools are the norm. This problem would never have shown up in a feedback form: it only surfaced because I was there, watching people work.",
-    "learningsText2": "And the fastest way to discover the right interaction is to put the prototype in front of real people as soon as possible."
+    "code1": "Besides researching and designing, I implemented the component myself, without cutting anything from the scope. Being on both sides made it possible to go from the observed problem to delivery in about 2 weeks.",
+    "result1": "I timed 3 geologists before and after the change.",
+    "resultTable": {
+      "head": [
+        "Task",
+        "Before",
+        "After"
+      ],
+      "rows": [
+        [
+          "Choose a scale and display a specific depth interval",
+          "~30 s",
+          "~12 s"
+        ],
+        [
+          "Simple tasks (choose scale, choose top and base)",
+          "—",
+          "1 to 5 s faster"
+        ],
+        [
+          "Steps to set the range",
+          "4",
+          "1 gesture"
+        ]
+      ]
+    },
+    "result2": "The component was adopted without training and is now implemented in the 9 projects of the STRATVISION suite.",
+    "after1": "Some users couldn't find the fixed scales menu, such as 1:100. I'm adding tooltips and tours to leave these cues in the interface, and studying more intuitive ways to offer this control.",
+    "limits": [
+      "Time was measured with 3 geologists, so the numbers point to a direction, not statistical proof.",
+      "There is no usage measurement in production."
+    ],
+    "takeaways1": "Some UX problems never become complaints: people get used to them. Observing real work and putting prototypes in users' hands early is what revealed this one. Today I'd invest more time in structured tests, including A/B tests, before settling on the solution."
   },
   "IfSolve": {
-    "meta": "Case study: IFSolve heuristic evaluation",
-    "title": "What 51 usability problems taught me about truly looking at an interface",
-    "jobTitle": "UX/UI Designer & Usability Researcher",
-    "toc": {
-      "start": "1. The starting point",
-      "challenge": "2. The challenge",
-      "process": "3. How I worked",
-      "findings": "4. Findings that stood out",
-      "takeaways": "5. What I take from this project"
-    },
-    "startTitle": "1. The starting point",
-    "startText1": "This project never seemed simple. It was the first time I did a complete heuristic evaluation of a software, not just an isolated screen as a class exercise. IFSolve is an online test and questions system used by students and teachers, and the work involved going through the entire experience: login, test creation, question registration, and answering tests.",
-    "startText2": "Compared to previous exercises, the difference was clear. I wasn't analyzing a ready-made snapshot; I needed to see the entire system, understand the usage context of each screen, and most importantly, justify each problem found with a concrete guideline.",
-    "challengeTitle": "2. The challenge",
-    "challengeText1": "The project was part of college, developed among students and supervised by guiding professors. My role was to navigate each screen of the system like a real user would, compare what I found with a list of usability guidelines (the Eureca List, by Matos and Freire, 2023), and document each deviation clearly enough so that any team member could understand the problem and its severity.",
-    "challengeText2": "In the end, the report gathered <strong class=\"text-white\">51 guideline violations</strong>, organized by screen, violated principle, and severity (critical, severe, moderate, mild).",
-    "processTitle": "3. How I worked",
-    "processDesc": "I separated the process into three steps that I now use as a personal baseline for any heuristic evaluation:",
-    "processItem1": "1. Map the journey, not just the screens.",
-    "processDesc1": "I went through the entire flow—login, test creation, question registration, answering, and viewing results—as if I were a real student trying to finish a test.",
-    "processItem2": "2. Confront each screen with the guidelines list.",
-    "processDesc2": "Each finding became a \"GV\" (Guideline Violation), always with the same structure: problem description, correction suggestion, violated principle, and severity. This formatting discipline is what made the report truly useful, not just a list of opinions.",
-    "processItem3": "3. Prioritize by severity, not quantity.",
-    "processDesc3": "Having 51 points doesn't mean the system is bad; it means we could separate signal from noise. This taught me to resist the temptation to \"stack problems\" and focus on communicating what really blocks the user.",
-    "findingsTitle": "4. Some findings that stood out",
+    "meta": "Other work",
+    "title": "IFSolve: heuristic evaluation (Feb/2023)",
+    "text": "Academic project at IFRN: a web system of exams and questions for students and teachers, built by a team of 6. I handled design and front-end; the other 5 took care of front-end and back-end development. On my own, I ran the full heuristic evaluation of the 9 screens, using the Lista Eureca (Matos and Freire, 2023). I recorded 51 violations (5 critical, 16 severe, 14 moderate and 16 minor), prioritized them by severity and proposed a new Home. The system was never used by IFRN, so the fixes were not implemented or tested.",
     "findingsAltNew": "New Home interface",
-    "findingsAltOld": "Old Home interface",
-    "findingsItem1Title": "Inoperative search field.",
-    "findingsItem1Desc": "The search field at the top of the system performed no action when triggered, despite looking like a functional element. Classified as critical, this type of failure compromises a basic functionality expected in any search bar.",
-    "findingsItem2Title": "Silent data loss.",
-    "findingsItem2Desc": "Closing the tab during test creation resulted in the loss of all entered content, with no prior warning or recovery option. Classified as severe, this problem generates direct rework for whoever is filling out the form.",
-    "findingsItem3Title": "Answer field without visual contrast.",
-    "findingsItem3Desc": "The text field intended for discursive answers had no border or background color, which compromised its visibility as a data entry area.",
-    "findingsItem4Title": "Lack of feedback when submitting an incomplete test.",
-    "findingsItem4Desc": "The system allowed the submission of a test without any questions answered, without displaying any warning message. Classified as critical, this type of feedback absence can result in the improper submission of incomplete tests.",
-    "takeawaysTitle": "5. What I take from this project",
-    "takeawaysText1": "I didn't know heuristic evaluation before this project. The person who introduced me to the method was professor Silva Matos, author of the Eureca List itself used in the evaluation, and so I arrived without any preconceived idea of how the process should work. This turned out to be good: I learned the method while applying it, without prejudices about what I \"should\" find or how to classify each problem.",
-    "takeawaysText2": "Over time, I realized that the real value of the evaluation lies in translating perception into argument: it's not enough to feel that something is wrong; you need to name the principle, measure the severity, and propose a solution path that someone else can execute without needing to ask you anything.",
-    "takeawaysText3": "It was also the project that taught me not to confuse volume with depth. A 51-point report is only useful if someone can open it and, in five minutes, know exactly what to solve first."
-  },
-  "Geowellex": {
-    "meta": "UX/UI Design & Frontend • Case study",
-    "title": "Geowellex Education",
-    "subtitle": "Educational portal for the energy sector.",
-    "role": "Role:",
-    "roleVal": "Design + Development",
-    "jobTitle": "Product Designer",
-    "contentTitle": "Overview",
-    "contentText": "Geowellex Education is an educational platform designed specifically for the energy sector, aiming to provide high-quality training and resources for professionals in the field. The project focused on creating an intuitive, accessible, and engaging learning experience, bridging the gap between complex technical content and user-friendly design."
-  },
-  "DigaDuvido": {
-    "meta": "UI Design & Branding • Case study",
-    "title": "Diga Duvido",
-    "subtitle": "Card game digital experience.",
-    "role": "Role:",
-    "roleVal": "Design + Development",
-    "jobTitle": "Product Designer",
-    "contentTitle": "Overview",
-    "contentText": "School project created in the human-computer interface discipline: a betting website. This interface prototype was created in Figma and features a modern design for sports and e-sports betting. I'm excited to share this work and would love to receive feedback on the interface and usability."
-  },
-  "StoryCard": {
-    "uiChallengeTitle": "Ui chalange",
-    "uiChallengeCaption": "The images being displayed are a challenge I do to try and replicate interfaces I found beautiful in Figma, and these are some of the ones I liked the most."
+    "findingsAltOld": "Old Home interface"
   },
   "SmpWeb": {
     "meta": "Case study: user research on SMP Web",
-    "title": "When the chart has the data, but not the answer",
     "date": "Nov 13, 2026",
-    "intro": "Drilling an oil well is expensive every single day, and the people following the operation need to answer a simple question: are we on schedule? On SMP Web, a drilling monitoring system, only 1 of 3 users could answer that question from the chart on screen. I placed a block above the chart that spells out the difference in meters and, in validation, 4 of 4 new users answered correctly, in 2.5 seconds on average. The block is already in production.",
+    "title": "When the chart has the data, but not the answer",
+    "summaryTitle": "Summary",
+    "summary": {
+      "head": [
+        "Role",
+        "Team",
+        "Period",
+        "Product"
+      ],
+      "rows": [
+        [
+          "Product designer: research, analysis, sketches, Figma prototypes",
+          "2 devs, 1 PM, 1 director",
+          "Aug–Sep 2026 (2 research rounds, in production in Sep/2026)",
+          "SMP Web, Geowellex"
+        ]
+      ]
+    },
+    "intro": "On the SMP Web indicators page, only 1 in 3 users could tell whether the well was ahead of or behind plan. I replaced reading two lines with a block that writes out the difference in meters. In validation, 4 of 4 new users got it right, in 2.5 seconds on average. The block went into production one month after the first round.",
     "toc": {
-      "context": "Context",
-      "problem": "The problem: two lines and no answer",
-      "solution": "The solution: the difference written on screen",
+      "context": "Context: why drilling delays matter",
+      "arrival": "How the problem arrived",
+      "constraint": "The constraint that guided the layout",
+      "round1": "First round: comparing versions",
+      "alternatives": "Alternatives and trade-offs",
+      "solution": "The solution",
+      "team": "Decisions with the team",
       "validation": "Validation",
+      "after": "After launch",
       "limits": "Limitations",
+      "different": "What I'd do differently",
       "sources": "Sources"
     },
+    "context1": "In offshore drilling, cost grows with rig time. One example: bp contracted the Noble Developer rig for 3 wells in Trinidad and Tobago for 240 days, at US$ 375 thousand per day. Knowing early that the well is behind is what lets you act before the delay turns into cost.",
+    "contextSource": {
+      "pre": "Source: ",
+      "label": "OilNOW, Mar/2026",
+      "href": "https://oilnow.gy/news/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+      "post": "."
+    },
+    "context2": "SMP Web is Geowellex's web software for following well drilling. Today the indicators page is used by the rig team at the Geowellex tech center, a full rig that is already drilling, with 6 to 8 users in the base. Their central question is: are we on pace with the plan?",
+    "arrival1": "A director and the PM at Geowellex asked for the page to receive the indicators of a new performance analysis module. The deadline was short and there was no success metric defined for the interface, so I defined mine: in the interviews, all indicators and the \"estimated vs. actual\" reading had to be answered correctly.",
+    "constraint1": "The screen can't scroll. The operator needs to see all the information at once, so any layout that grows vertically was ruled out from the start.",
+    "round1_1": "In August 2026, I tested with 3 users (2 geologists and 1 petroleum engineer) two ways of displaying the charts, and also bar vs. donut charts. The key question was whether the well was ahead or behind. On the two-line chart, only 1 of the 3 got it right.",
+    "round1_2": "The reason is perceptual. Comparing two lines that converge forces you to estimate the distance between them, and that distance looks smaller than it is. The answer was in the chart, but the user had to work it out in their head.",
+    "alternatives": [
+      {
+        "b": "Several small cards vs. one larger grouped card:",
+        "t": "both worked. The difference in reading time was under 2 seconds, so the deciding criterion was space. A larger card uses less margin, gap and padding, which matters on a screen without scrolling. The version with the larger grouped card went to production."
+      },
+      {
+        "b": "Chart order:",
+        "t": "while prototyping, I asked a geologist how important each chart was and arranged the blocks in a Z layout, from most to least important. I validated this order with other geologists and cabin operators, in the interviews and in quick day-to-day conversations."
+      },
+      {
+        "b": "Writing the difference instead of drawing it:",
+        "t": "following Cleveland and McGill's hierarchy, an explicit number removes the estimate the chart required. That's why the block shows the difference in meters, for example +1.61 m."
+      }
+    ],
+    "solution1": "The progress block sits above the chart and shows the difference in meters from the plan, with a progress bar to the final depth.",
+    "solutionList": [
+      {
+        "b": "Reuse instead of a new component:",
+        "t": "I used the progress block pattern that already existed in other Geowellex systems. We gained consistency across products and less development effort, in exchange for less visual freedom."
+      },
+      {
+        "b": "The chart stays:",
+        "t": "the planned vs. actual line sits below the block, for those who need the detail."
+      }
+    ],
+    "team1": "In the final review with the PM and devs, we changed the card order to put \"actual vs. expected\" first. It was a refinement: nothing in the proposal was cut.",
+    "team2": "The required pace status, the average vs. required pace and the projected finish date came out of a conversation between a dev, a geologist and the PM. The geologists approved the idea and it had low logic and development complexity, so it went straight in, without formal testing.",
+    "validation1": "In September 2026, I tested the block with 4 new participants (2 geologists and 2 cabin operators), with the same question. The sessions were recorded and analyzed in UXBeholder, a usability session analysis tool I built myself.",
+    "validationTable": {
+      "head": [
+        "Round",
+        "Version",
+        "Participants",
+        "Correct",
+        "Average time"
+      ],
+      "rows": [
+        [
+          "1 (Aug/2026)",
+          "Two-line chart",
+          "3",
+          "1 of 3",
+          "—"
+        ],
+        [
+          "2 (Sep/2026)",
+          "Progress block",
+          "4",
+          "4 of 4",
+          "2.5 s (2 to 4 s)"
+        ]
+      ]
+    },
+    "validation2": "The geologists, who struggled most in the first round, all got it right in the second.",
+    "after1": "The block has been in production since September 2026. Follow-up revealed a new problem: 2 users couldn't find the date selector to see the full progress of the well's status. I'm already working on the fix.",
+    "limits": [
+      "The sample is small (7 people across two rounds). The results point to a direction, not statistical proof.",
+      "Other components on the page changed at the same time, so the improvement can't be attributed to the block alone.",
+      "The pace and projected date elements haven't been tested with users yet."
+    ],
+    "different1": "The first round tested too many things at once: two chart formats and bars vs. donut in the same session. One participant even asked whether it was almost over. Today I'd run A/B tests with smaller changes between versions and split the sessions across at least 3 days, each focused on one part of the screen.",
+    "sources": [
+      {
+        "pre": "",
+        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
+        "href": "https://oilnow.gy/news/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
+        "post": ". OilNOW, Mar/2026."
+      },
+      {
+        "pre": "",
+        "label": "Graphical perception",
+        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
+        "post": ". Cornell University, INFO 3312 (on Cleveland and McGill)."
+      }
+    ],
     "fig": {
       "pipeline": "What SMP Web is",
       "profiles": "User profiles",
@@ -267,90 +362,6 @@
       "beforeAfter": "Drilling progress · before and after",
       "progress": "Figure 2. Progress block in the revised version: current depth and the difference from the plan sit at the top; below them, the bar to the target, the required pace and the line chart."
     },
-    "context1": "Drilling an oil well can take weeks: the rig, the equipment that bores into the ground, advances meter by meter down to the depth set in the plan. The rig is rented by the day, and the cost of the operation depends mostly on time. In offshore wells, 70% to 80% of the cost is tied to how long the operation takes (McKinsey, 2015), and a semi-submersible rig contracted by bp in 2026 costs US$ 375 thousand per day (Brazil Energy Insight, 2026). That is why comparing actual progress against the plan is an established practice in the industry (Thonhauser et al., SPE 99880): spotting a delay early is what lets you act before it turns into cost.",
-    "context2": "SMP Web, built by Geowellex, is the software these teams use to follow drilling: data leaves the monitoring cabin installed next to the rig and reaches the interface through the cloud.",
-    "context3": "The people who check the performance indicators page, the SMP Web screen that summarizes drilling progress, are geologists, petroleum engineers and cabin operators, the professionals who work in the monitoring cabin next to the rig. Many of them work for operators, the companies responsible for the well. The profiles differ, but they all need to know quickly whether the operation is on pace.",
-    "context4": "I'm a product designer at Geowellex. On this project I ran the interviews, analyzed the results and made the sketches and Figma prototypes, working with two developers and a product manager (PM). The redesign started when the page had to take on a new set of drilling performance indicators; before reorganizing it, I interviewed users to understand where reading broke down.",
-    "problem1": "In the version tested in the first round, progress was shown on a depth-over-days chart with two lines: actual depth, recorded day by day, and planned depth. In this kind of chart, common in the industry, depth grows downward: the lower the line goes, the deeper the well.",
-    "problem2": "I asked 3 users, two geologists and one petroleum engineer, whether drilling was behind or ahead of plan. Only the engineer answered correctly; the two geologists couldn't compare the lines.",
-    "problem3": "To answer, a person had to find the current point on each line, estimate the vertical distance between them and remember that, on this chart, going down means moving forward. Research on visual perception helps explain the failure: when two curves run in the same direction, the eye tends to judge the shortest distance between them, not the vertical difference, which makes the gap look smaller than it is. William Cleveland demonstrated this effect with William Playfair's classic charts (Wheeler, 2013).",
-    "problem4": "Stephen Few, a reference in dashboard design, defines a dashboard as a single screen with the most important information for the user's job, made to be read at a glance (UXmatters, 2007). A screen where 2 of 3 users can't find the main answer doesn't do that job.",
-    "solution1": "In the revised version, I placed a progress block above the chart that answers the question without requiring a comparison. Its central element is the difference from the day's plan, that is, where drilling should be today: in the example, +1.61 m, meaning 1.61 meters ahead, next to the current depth (1,282.56 m). A bar shows progress toward the target, the well's final depth, with a marker for the day's plan. The line chart stays right below, as detail.",
-    "solution2": "The block also carries information for the follow-up question, whether the current pace is enough to reach the target: a text-and-color status showing whether the operation is above or below the required pace (Ahead of required pace or Behind required pace), the actual average advance next to the required advance in meters per day, and the projected finish date. Validation only tested reading the delay; these elements haven't been evaluated with users yet.",
-    "solution3": "The progress block format is already used in other Geowellex systems; reusing it keeps the products consistent and builds on a pattern users already know. The choice also follows two data visualization recommendations. Guides on plan-versus-actual comparisons recommend showing the difference explicitly instead of making the reader estimate the distance between two lines (How to Visualize Plan vs Actual). And in Cleveland and McGill's classic ranking of graphical perception, position along a common scale, like the end of a bar, is what we read most accurately, ahead of lengths, angles and areas (Cornell INFO 3312).",
-    "validation1": "To validate the solution, I interviewed 4 users who hadn't seen the page before, 2 cabin operators and 2 geologists, and asked the same question from the first round on the revised version.",
-    "validationTable": {
-      "head": [
-        "",
-        "Round 1",
-        "Round 2"
-      ],
-      "rows": [
-        [
-          "Version",
-          "Two lines",
-          "Progress block"
-        ],
-        [
-          "Participants",
-          "3 (2 geologists, 1 petroleum engineer)",
-          "4 new (2 geologists, 2 cabin operators)"
-        ],
-        [
-          "Answered correctly",
-          "1 of 3",
-          "4 of 4"
-        ]
-      ]
-    },
-    "validation2": "All 4 participants answered in 2 to 4 seconds, 2.5 s on average, and the question was among the fastest of the whole session. The two new geologists, the profile that struggled most in the first round, got it right on the first try.",
-    "validation3": "The three users from the first round also saw the revised version. One of the geologists, who hadn't been able to answer before, said something like: \"Wow, now it works! Now I can see whether it's behind or not. Remember how, with the other one, we weren't sure?\"",
-    "validation4": "The progress block is already in production, and so far I haven't received any reports of difficulty with it.",
-    "limits1": "The results come from 7 users across two rounds and point to a direction, without statistical value. The revision also changed other components on the page; I attribute the improvement in reading the delay to the progress block because it was the change made in the area that answers that question. The costs cited in Context describe the industry and don't measure SMP Web's impact. The absence of reports in production is also no substitute for usage measurement.",
-    "sources": [
-      {
-        "pre": "Brun, A.; Aerts, G.; Jerkø, M. ",
-        "label": "How to achieve 50% reduction in offshore drilling costs",
-        "href": "https://www.mckinsey.com/~/media/McKinsey/dotcom/client_service/Oil%20and%20gas/PDFs/How%20to%20achieve%2050%20percent%20reduction%20in%20offshore%20drilling%20costs.ashx",
-        "post": ". McKinsey & Company, 2015."
-      },
-      {
-        "pre": "",
-        "label": "Noble rig secures $375,000 dayrate contract to drill wells offshore Trinidad and Tobago",
-        "href": "https://brazilenergyinsight.com/2026/03/12/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
-        "post": ". Brazil Energy Insight, 2026."
-      },
-      {
-        "pre": "Thonhauser, G. et al. ",
-        "label": "Use of Real-Time Rig-Sensor Data To Improve Daily Drilling Reporting, Benchmarking, and Planning: A Case Study",
-        "href": "https://www.ipt.ntnu.no/~kleppe/pub/ie2006/pdfs/spe99880.pdf",
-        "post": ". SPE 99880, 2006."
-      },
-      {
-        "pre": "",
-        "label": "Book Review: Information Dashboard Design",
-        "href": "https://www.uxmatters.com/mt/archives/2007/04/book-review-information-dashboard-design.php",
-        "post": ", on Stephen Few's book. UXmatters, 2007."
-      },
-      {
-        "pre": "Wheeler, A. ",
-        "label": "Hanging rootograms and viz differences in time series",
-        "href": "https://andrewpwheeler.com/2013/08/28/hanging-rootograms-and-viz-differences-in-time-series/",
-        "post": ", 2013."
-      },
-      {
-        "pre": "",
-        "label": "How to Visualize Plan vs Actual",
-        "href": "https://nastengraph.substack.com/p/how-to-visualize-plan-vs-actual",
-        "post": "."
-      },
-      {
-        "pre": "",
-        "label": "Graphical perception",
-        "href": "https://info3312.infosci.cornell.edu/slides/04-graphical-perception.html",
-        "post": ". Cornell University, INFO 3312."
-      }
-    ],
     "diagrams": {
       "pipeline": {
         "data": "operation data",
@@ -432,5 +443,45 @@
         "afterR": "Round 2: 4 of 4 got it right"
       }
     }
+  },
+  "Journey": {
+    "hint": "Drag the card sideways to see the next step.",
+    "items": [
+      {
+        "period": "Natal, Brazil",
+        "title": "Diogo",
+        "text": ""
+      },
+      {
+        "period": "2017 – 2021",
+        "title": "Technical degree in Web Computing",
+        "text": "At IFRN I learned the web development basics that keep me close to the engineering team to this day."
+      },
+      {
+        "period": "2021",
+        "title": "Joined Geowellex as a front-end developer",
+        "text": "I joined as a front-end developer, but already split my time between Figma prototypes, usability tests and code."
+      },
+      {
+        "period": "2021",
+        "title": "From front-end to UX/UI Designer",
+        "text": "The same year I moved into design, with a stronger focus on UX/UI, without leaving code behind."
+      },
+      {
+        "period": "2024",
+        "title": "Croft Design System",
+        "text": "Our apps used Ant Design, yet each one looked different, and it got worse when some moved to MUI. I led the creation of a design system, ran it alone for a good while and made the case for it. Today it is used in 9 applications."
+      },
+      {
+        "period": "Now",
+        "title": "Product Designer at Geowellex",
+        "text": "I discuss product direction with PMs, run interviews, usability and A/B tests, prototype, hand off and, being close to the dev team, also implement interfaces."
+      }
+    ]
+  },
+  "Geowellex": {
+    "meta": "Other work",
+    "title": "Geowellex Education (Jun/2024)",
+    "text": "At the CEO's request, I designed and coded, in 1 month, a portal for clients to learn about Geowellex's training courses: syllabus, format and class location. The portal was informational only, with no sign-up, and went offline when the company paused the courses. The course it promoted trained more than 120 students, by my estimate."
   }
 }

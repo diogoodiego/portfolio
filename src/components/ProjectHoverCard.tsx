@@ -12,6 +12,7 @@ export interface InfoItem {
   thumbnail?: string;
   description?: string;
   roles?: string[];
+  result?: string;
 }
 
 export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?: "sm" | "lg" }) => {
@@ -25,8 +26,11 @@ export const ProjectHoverCard = ({ item, size = "sm" }: { item: InfoItem; size?:
 
   const itemContent = (
     <>
-      <span className={`${lg ? "font-medium text-3xl md:text-5xl tracking-tight" : "font-iceberg text-2xl"} text-fg-tertiary group-hover/item:text-fg-primary transition-colors duration-200`}>
-        {item.name}
+      <span className="flex flex-col gap-2">
+        <span className={`${lg ? "font-medium text-3xl md:text-5xl tracking-tight" : "font-iceberg text-2xl"} text-fg-tertiary group-hover/item:text-fg-primary transition-colors duration-200`}>
+          {item.name}
+        </span>
+        {item.result && <span className="max-w-2xl text-fg-secondary text-sm md:text-base">{item.result}</span>}
       </span>
       <span className={`${lg ? "text-base" : "text-sm"} text-fg-disabled group-hover/item:text-fg-primary text-right italic transition-colors duration-200`}>
         {item.meta.match(/^\d+$/) ? `${item.meta}` : item.meta}

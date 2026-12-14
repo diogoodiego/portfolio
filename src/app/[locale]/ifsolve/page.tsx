@@ -1,25 +1,14 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
-import { Navbar, FloatingTOC, ImageComparison } from "@/components";
+import { Navbar, ImageComparison } from "@/components";
 import { useTranslations } from "next-intl";
 
 export default function IFSolveCaseStudy() {
   const t = useTranslations("IfSolve");
 
-  const tocItems = [
-    { id: "ponto-de-partida", title: t("toc.start") },
-    { id: "desafio", title: t("toc.challenge") },
-    { id: "como-trabalhei", title: t("toc.process") },
-    { id: "achados", title: t("toc.findings") },
-    { id: "o-que-levo", title: t("toc.takeaways") }
-  ];
-
   return (
     <main className="relative bg-surface-canvas selection:bg-rose-500 min-h-screen font-sans text-fg-secondary selection:text-fg-primary">
       <Navbar />
-      <FloatingTOC items={tocItems} />
 
       {/* Main Article Content Container */}
       <article className="space-y-12 mx-auto px-6 pt-28 pb-20 max-w-6xl">
@@ -49,97 +38,18 @@ export default function IFSolveCaseStudy() {
           />
         </div>
 
-        {/* Section 1 */}
-        <section id="ponto-de-partida" className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("startTitle")}
-          </h2>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("startText1")}
-          </p>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("startText2")}
-          </p>
-        </section>
+        <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">{t("text")}</p>
 
-        {/* Section 2 */}
-        <section id="desafio" className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("challengeTitle")}
-          </h2>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("challengeText1")}
-          </p>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed" dangerouslySetInnerHTML={{ __html: t("challengeText2") }} />
-        </section>
+        <ImageComparison
+          leftImage="/assets/ifsolve/home_old.webp"
+          rightImage="/assets/ifsolve/home.png"
+          leftAlt={t("findingsAltNew")}
+          rightAlt={t("findingsAltOld")}
+        />
 
-        {/* Section 3 */}
-        <section id="como-trabalhei" className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("processTitle")}
-          </h2>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("processDesc")}
-          </p>
-          <div className="space-y-4 pt-2 text-fg-secondary text-base sm:text-lg leading-relaxed">
-            <p><strong className="text-fg-primary">{t("processItem1")}</strong> {t("processDesc1")}</p>
-            <p><strong className="text-fg-primary">{t("processItem2")}</strong> {t("processDesc2")}</p>
-            <p><strong className="text-fg-primary">{t("processItem3")}</strong> {t("processDesc3")}</p>
-          </div>
-        </section>
-
-        {/* Section 4 */}
-        <section id="achados" className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("findingsTitle")}
-          </h2>
-
-          <div className="pt-4 pb-6">
-            <ImageComparison
-              leftImage="/assets/ifsolve/home_old.webp"
-              rightImage="/assets/ifsolve/home.png"
-              leftAlt={t("findingsAltNew")}
-              rightAlt={t("findingsAltOld")}
-            />
-          </div>
-
-          <ul className="space-y-4 pt-2 text-fg-secondary marker:text-rose-500 text-base sm:text-lg leading-relaxed list-disc list-inside">
-            <li><strong className="text-fg-primary">{t("findingsItem1Title")}</strong> {t("findingsItem1Desc")}</li>
-            <li><strong className="text-fg-primary">{t("findingsItem2Title")}</strong> {t("findingsItem2Desc")}</li>
-            <li><strong className="text-fg-primary">{t("findingsItem3Title")}</strong> {t("findingsItem3Desc")}</li>
-            <li><strong className="text-fg-primary">{t("findingsItem4Title")}</strong> {t("findingsItem4Desc")}</li>
-          </ul>
-        </section>
-
-        {/* Section 5 */}
-        <section id="o-que-levo" className="space-y-4">
-          <h2 className="font-bold text-fg-primary text-2xl sm:text-3xl tracking-tight">
-            {t("takeawaysTitle")}
-          </h2>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("takeawaysText1")}
-          </p>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("takeawaysText2")}
-          </p>
-          <p className="text-fg-secondary text-base sm:text-lg leading-relaxed">
-            {t("takeawaysText3")}
-          </p>
-
-          <div className="pt-4 pb-6">
-            <div className="bg-surface-panel shadow-2xl border border-line-subtle rounded-2xl aspect-video overflow-hidden">
-              <video
-                src="/assets/ifsolve/final.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-        </section>
-
+        <div className="bg-surface-panel shadow-2xl border border-line-subtle rounded-2xl aspect-video overflow-hidden">
+          <video src="/assets/ifsolve/final.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
+        </div>
       </article>
     </main>
   );

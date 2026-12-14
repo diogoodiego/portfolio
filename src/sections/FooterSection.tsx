@@ -1,12 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import side from "../assets/side.png";
 import { ChevronLeft, ChevronRight, ArrowUpRight, Copy } from "lucide-react";
 import { toast } from "sonner";
-import { StoryCard, BentoCard, ProjectHoverCard } from "@/components";
+import { BentoCard, ProjectHoverCard, JourneyStack } from "@/components";
 import dribbble from "@/assets/dribbble.png";
 import linkedin from "@/assets/linkedin.svg";
 import { useTranslations } from "next-intl";
@@ -154,7 +152,7 @@ export const FooterSection = () => {
   const EXPERIENCE: ResumeItem[] = [
     {
       institution: "Geowellex",
-      role: t("roles.uxuiDesigner"),
+      role: t("roles.productDesigner"),
       period: t("periods.present"),
     },
     {
@@ -174,8 +172,6 @@ export const FooterSection = () => {
     { name: "Croft Design System", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [t("projectRoles.productDesign"), t("projectRoles.designSystem")], description: t("projectDesc.croft") },
     { name: "Depth Track", meta: "24", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [t("projectRoles.uxUiDesign"), t("projectRoles.frontend")], description: t("projectDesc.depth") },
     { name: "IFSolve Platform", meta: "23", href: "/ifsolve", thumbnail: "/assets/ifsolve/preview.mp4", roles: [t("projectRoles.uxResearch"), t("projectRoles.usability")], description: t("projectDesc.ifsolve") },
-    { name: "Geowellex Education", meta: "22", href: "/geowellex", thumbnail: "/assets/geox-education/FireShot Capture 001 - Geowellex Education - [www.geowellex.com].png", roles: [t("projectRoles.uiDesign"), t("projectRoles.frontend")], description: t("projectDesc.geowellex") },
-    { name: "Diga Duvido", meta: "21", href: "/diga-duvido", thumbnail: "/assets/diga-duvido/home.webp", roles: [t("projectRoles.productDesign")], description: t("projectDesc.diga") },
   ];
 
   return (
@@ -184,40 +180,7 @@ export const FooterSection = () => {
       className="relative flex flex-col justify-center bg-surface-canvas p-6 lg:p-12 lg:p-16 py-16 w-full min-h-screen overflow-hidden animate-fade-in"
     >
       <div className="flex lg:flex-row flex-col gap-4 mb-4">
-        {/* Left Column: Profile / About me Card */}
-        <div className="group relative flex flex-col justify-between bg-gradient-to-b from-[#a3060e] to-[#CB1019] shadow-2xl p-8 rounded-xl w-full lg:w-[25%] lg:min-h-full aspect-[9/16] sm:aspect-video overflow-hidden shrink-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-stone-950/20 pointer-events-none mix-blend-overlay" />
-
-          <Image
-            src={side}
-            alt="Diogo profile picture"
-            className="-bottom-2 -left-2 z-3 absolute w-[75%] group-hover:w-[76%] scale-x-[-1] transition-all duration-300"
-            priority
-          />
-          <Image
-            src={side}
-            alt="Diogo profile picture"
-            className="-bottom-2 -left-2 z-2 absolute blur-[3px] w-[75%] group-hover:w-[76%] scale-x-[-1] transition-all duration-300"
-            priority
-          />
-          <Image
-            src={side}
-            alt="Shadow"
-            className="-bottom-2 -left-2 z-1 absolute opacity-20 group-hover:opacity-60 blur-lg w-80 scale-x-[-1] transition-all duration-300 mix-blend-plus-darker"
-            priority
-          />
-          <div className="top-0 left-0 z-4 absolute bg-gradient-to-b from-80% from-orange-700/0 to-red-700/90 w-full h-full" />
-          <div className="top-[50%] group-hover:top-[35%] left-1/2 z-0 absolute font-black text-[280px] rotate-6 group-hover:rotate-45 transition-all -translate-x-1/2 -translate-y-1/2 duration-300">
-            DIO
-          </div>
-
-          <div className="z-10 relative mt-auto pt-48">
-
-            <p className="max-w-[360px] font-medium text-fg-primary text-base lg:text-lg leading-snug">
-              {t("aboutMeText")}
-            </p>
-          </div>
-        </div>
+        <JourneyStack />
         {/* Right Column: Experience, Education, Projects */}
         <div className="flex flex-col flex-1 gap-4">
           {/* Top Row: Experience and Education */}
@@ -247,10 +210,6 @@ export const FooterSection = () => {
             <div className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
               <p className="font-medium text-fg-tertiary text-lg">{t("projects")}</p>
               <InfoList items={PROJECTS} />
-            </div>
-            {/* Extra Info Section */}
-            <div className="flex flex-row bg-surface-panel rounded-lg w-full lg:w-[40%] aspect-video">
-              <StoryCard />
             </div>
           </div>
           {/* Bottom Row: Additional Rows */}

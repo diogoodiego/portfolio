@@ -49,17 +49,22 @@ const Table = ({ data }: { data: TableData }) => (
   </div>
 );
 
+type Item = { b: string; t: string };
+
+const Ul = ({ items }: { items: (Item | string)[] }) => (
+  <ul className="space-y-3 pl-6 text-fg-secondary text-base sm:text-lg marker:text-rose-500 leading-relaxed list-disc">
+    {items.map((it, i) =>
+      typeof it === "string" ? <li key={i}>{it}</li> : <li key={i}><strong className="text-fg-primary">{it.b}</strong> {it.t}</li>
+    )}
+  </ul>
+);
+
+const SECTIONS = ["context", "arrival", "constraint", "round1", "alternatives", "solution", "team", "validation", "after", "limits", "different", "sources"] as const;
+
 export default function SmpWebCaseStudy() {
   const t = useTranslations("SmpWeb");
-
-  const tocItems = [
-    { id: "contexto", title: t("toc.context") },
-    { id: "problema", title: t("toc.problem") },
-    { id: "solucao", title: t("toc.solution") },
-    { id: "validacao", title: t("toc.validation") },
-    { id: "limitacoes", title: t("toc.limits") },
-    { id: "fontes", title: t("toc.sources") },
-  ];
+  const src = t.raw("contextSource") as Source;
+  const tocItems = SECTIONS.map((id) => ({ id, title: t(`toc.${id}`) }));
 
   return (
     <main className="relative bg-surface-canvas selection:bg-rose-500 min-h-screen font-sans text-fg-secondary selection:text-fg-primary">
@@ -71,54 +76,85 @@ export default function SmpWebCaseStudy() {
           <div className="font-semibold text-rose-500 text-xs sm:text-sm tracking-wider">{t("meta")}</div>
           <h1 className="font-bold text-fg-primary text-4xl sm:text-5xl md:text-6xl leading-tight tracking-tight">{t("title")}</h1>
           <div className="text-fg-tertiary text-sm">{t("date")}</div>
+          <h2 className="font-semibold text-fg-primary text-lg">{t("summaryTitle")}</h2>
+          <Table data={t.raw("summary") as TableData} />
           <P>{t("intro")}</P>
         </header>
 
-        <section id="contexto" className="space-y-4">
+        <section id="context" className="space-y-4">
           <H2>{t("toc.context")}</H2>
           <P>{t("context1")}</P>
+          <p className="text-fg-tertiary text-sm">
+            {src.pre}
+            <a href={src.href} target="_blank" rel="noopener noreferrer" className="text-fg-primary underline underline-offset-4 hover:text-rose-400">{src.label}</a>
+            {src.post}
+          </p>
           <P>{t("context2")}</P>
           <Diagram caption={t("fig.pipeline")}><PipelineDiagram /></Diagram>
-          <P>{t("context3")}</P>
           <Diagram caption={t("fig.profiles")}><ProfilesDiagram /></Diagram>
-          <P>{t("context4")}</P>
+        </section>
+
+        <section id="arrival" className="space-y-4">
+          <H2>{t("toc.arrival")}</H2>
+          <P>{t("arrival1")}</P>
           <Diagram caption={t("fig.steps")}><StepsDiagram /></Diagram>
         </section>
 
-        <section id="problema" className="space-y-4">
-          <H2>{t("toc.problem")}</H2>
-          <P>{t("problem1")}</P>
-          <Fig src="/assets/smp/problem.png" caption={t("fig.problem")} width={1920} height={1080} />
-          <P>{t("problem2")}</P>
-          <P>{t("problem3")}</P>
-          <P>{t("problem4")}</P>
+        <section id="constraint" className="space-y-4">
+          <H2>{t("toc.constraint")}</H2>
+          <P>{t("constraint1")}</P>
         </section>
 
-        <section id="solucao" className="space-y-4">
+        <section id="round1" className="space-y-4">
+          <H2>{t("toc.round1")}</H2>
+          <P>{t("round1_1")}</P>
+          <Fig src="/assets/smp/problem.png" caption={t("fig.problem")} width={1920} height={1080} />
+          <P>{t("round1_2")}</P>
+        </section>
+
+        <section id="alternatives" className="space-y-4">
+          <H2>{t("toc.alternatives")}</H2>
+          <Ul items={t.raw("alternatives") as Item[]} />
+        </section>
+
+        <section id="solution" className="space-y-4">
           <H2>{t("toc.solution")}</H2>
           <P>{t("solution1")}</P>
-          <P>{t("solution2")}</P>
-          <P>{t("solution3")}</P>
+          <Ul items={t.raw("solutionList") as Item[]} />
           <Diagram caption={t("fig.beforeAfter")}><BeforeAfterDiagram /></Diagram>
           {/* source image is only 645px wide; keep it near native size */}
           <div className="max-w-2xl"><Fig src="/assets/smp/progress-block.png" caption={t("fig.progress")} width={645} height={340} /></div>
         </section>
 
-        <section id="validacao" className="space-y-4">
+        <section id="team" className="space-y-4">
+          <H2>{t("toc.team")}</H2>
+          <P>{t("team1")}</P>
+          <P>{t("team2")}</P>
+        </section>
+
+        <section id="validation" className="space-y-4">
           <H2>{t("toc.validation")}</H2>
           <P>{t("validation1")}</P>
           <Table data={t.raw("validationTable") as TableData} />
           <P>{t("validation2")}</P>
-          <P>{t("validation3")}</P>
-          <P>{t("validation4")}</P>
         </section>
 
-        <section id="limitacoes" className="space-y-4">
+        <section id="after" className="space-y-4">
+          <H2>{t("toc.after")}</H2>
+          <P>{t("after1")}</P>
+        </section>
+
+        <section id="limits" className="space-y-4">
           <H2>{t("toc.limits")}</H2>
-          <P>{t("limits1")}</P>
+          <Ul items={t.raw("limits") as string[]} />
         </section>
 
-        <section id="fontes" className="space-y-4">
+        <section id="different" className="space-y-4">
+          <H2>{t("toc.different")}</H2>
+          <P>{t("different1")}</P>
+        </section>
+
+        <section id="sources" className="space-y-4">
           <H2>{t("toc.sources")}</H2>
           <ul className="space-y-2 text-fg-secondary marker:text-rose-500 text-base leading-relaxed list-disc list-inside">
             {(t.raw("sources") as Source[]).map((s) => (

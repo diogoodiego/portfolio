@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { Link } from "@/i18n/routing";
 import { ProjectHoverCard, type InfoItem } from "@/components";
 
 // Decorative floating video cards scattered over the list (reference: event schedule layout)
@@ -17,13 +18,18 @@ export const BentoSection = () => {
   const tf = useTranslations("Footer");
 
   // Same items/previews as the footer list
+  const ti = useTranslations("IfSolve");
+  const tg = useTranslations("Geowellex");
+
   const PROJECTS: InfoItem[] = [
-    { name: "SMP Web", meta: "26", href: "/smp-web", thumbnail: "/assets/smp/revised.png", roles: [tf("projectRoles.uxResearch"), tf("projectRoles.usability")], description: tf("projectDesc.smp") },
-    { name: "Croft", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [tf("projectRoles.productDesign"), tf("projectRoles.designSystem")], description: tf("projectDesc.croft") },
-    { name: "Depth Track", meta: "24", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [tf("projectRoles.uxUiDesign"), tf("projectRoles.frontend")], description: tf("projectDesc.depth") },
-    { name: "IFSolve", meta: "23", href: "/ifsolve", thumbnail: "/assets/ifsolve/preview.mp4", roles: [tf("projectRoles.uxResearch"), tf("projectRoles.usability")], description: tf("projectDesc.ifsolve") },
-    { name: "Geowellex Education", meta: "22", href: "/geowellex", thumbnail: "/assets/geox-education/FireShot Capture 001 - Geowellex Education - [www.geowellex.com].png", roles: [tf("projectRoles.uiDesign"), tf("projectRoles.frontend")], description: tf("projectDesc.geowellex") },
-    { name: "Diga Duvido", meta: "21", href: "/diga-duvido", thumbnail: "/assets/diga-duvido/home.webp", roles: [tf("projectRoles.productDesign")], description: tf("projectDesc.diga") },
+    { name: "SMP Web", meta: "26", href: "/smp-web", thumbnail: "/assets/smp/revised.png", roles: [tf("projectRoles.uxResearch"), tf("projectRoles.usability")], description: tf("projectDesc.smp"), result: t("results.smp") },
+    { name: "Depth Track", meta: "25", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [tf("projectRoles.uxUiDesign"), tf("projectRoles.frontend")], description: tf("projectDesc.depth"), result: t("results.depth") },
+    { name: "Croft", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [tf("projectRoles.productDesign"), tf("projectRoles.designSystem")], description: tf("projectDesc.croft"), result: t("results.croft") },
+  ];
+
+  const OTHER = [
+    { href: "/ifsolve", title: ti("title"), text: ti("text") },
+    { href: "/geowellex", title: tg("title"), text: tg("text") },
   ];
 
   return (
@@ -55,6 +61,18 @@ export const BentoSection = () => {
             <video src={card.src} autoPlay muted loop playsInline className="w-full h-full object-cover" />
           </motion.div>
         ))}
+      </div>
+
+      <div className="mt-16">
+        <h3 className="mb-6 font-bold text-fg-primary text-2xl md:text-3xl tracking-tight">{t("otherTitle")}</h3>
+        <ul className="gap-8 grid md:grid-cols-2">
+          {OTHER.map((o) => (
+            <li key={o.href} className="space-y-2">
+              <Link href={o.href} className="font-medium text-fg-primary hover:text-rose-400 text-lg underline underline-offset-4">{o.title}</Link>
+              <p className="text-fg-tertiary text-sm md:text-base leading-relaxed">{o.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
