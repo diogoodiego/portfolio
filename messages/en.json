@@ -15,7 +15,91 @@
   },
   "Bento": {
     "title": "Featured work",
-    "subtitle": "Design system, data-visualization components and usability evaluation."
+    "subtitle": "Design system, data-visualization components and usability evaluation.",
+    "labels": {
+      "problem": "Problem",
+      "result": "Result",
+      "read": "Read the case"
+    },
+    "cases": {
+      "croft": {
+        "problem": "Each product had its own component library, and the systems looked like they came from different companies.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Design lead"
+          },
+          {
+            "label": "Team",
+            "value": "Front-end team"
+          },
+          {
+            "label": "Tools",
+            "value": "Figma and Storybook"
+          }
+        ],
+        "results": [
+          {
+            "value": "1 to 2 days",
+            "label": "to prototype a screen that used to take 3 to 4"
+          }
+        ]
+      },
+      "depth": {
+        "problem": "Adjusting the depth range in STRATVISION took 4 steps, repeated dozens of times a day.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Research, design and development"
+          },
+          {
+            "label": "Period",
+            "value": "June 2025, about 2 weeks"
+          },
+          {
+            "label": "Product",
+            "value": "STRATVISION"
+          }
+        ],
+        "results": [
+          {
+            "value": "30 s → 12 s",
+            "label": "on the most complete task"
+          },
+          {
+            "value": "9 projects",
+            "label": "in the STRATVISION suite use the component"
+          }
+        ]
+      },
+      "smp": {
+        "problem": "Only 1 in 3 users could tell whether the well was ahead of or behind plan.",
+        "facts": [
+          {
+            "label": "Role",
+            "value": "Product designer"
+          },
+          {
+            "label": "Team",
+            "value": "2 developers, 1 PM and 1 director"
+          },
+          {
+            "label": "Period",
+            "value": "August to September 2026"
+          }
+        ],
+        "results": [
+          {
+            "value": "4 of 4",
+            "label": "new users got the answer right (before, 1 of 3)"
+          },
+          {
+            "value": "2.5 s",
+            "label": "average time to answer"
+          }
+        ]
+      }
+    }
   },
   "Footer": {
     "aboutMeTitle": "About me",

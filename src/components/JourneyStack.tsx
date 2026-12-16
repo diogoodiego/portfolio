@@ -31,7 +31,13 @@ export const JourneyStack = () => {
   const sendToBack = () => setOrder(([first, ...rest]) => [...rest, first]);
 
   return (
-    <div className="flex flex-col items-center gap-4 w-full max-w-sm lg:max-w-none lg:w-[clamp(280px,25%,380px)] self-center lg:self-start shrink-0">
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: false, amount: 0.3 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="flex flex-col items-center gap-4 w-full max-w-sm lg:max-w-none lg:w-[clamp(280px,25%,380px)] self-center lg:self-start shrink-0"
+    >
       <div ref={ref} className="relative w-full aspect-[9/16]">
         {order.map((cardIdx, pos) => {
           const card = cards[cardIdx];
@@ -89,6 +95,6 @@ export const JourneyStack = () => {
           );
         })}
       </div>
-    </div>
+    </motion.div>
   );
 };

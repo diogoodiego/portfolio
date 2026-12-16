@@ -4,10 +4,19 @@ import React from "react";
 import { Link } from "@/i18n/routing";
 import { ChevronLeft, ChevronRight, ArrowUpRight, Copy } from "lucide-react";
 import { toast } from "sonner";
+import { motion } from "framer-motion";
 import { BentoCard, ProjectHoverCard, JourneyStack } from "@/components";
 import dribbble from "@/assets/dribbble.png";
 import linkedin from "@/assets/linkedin.svg";
 import { useTranslations } from "next-intl";
+
+// Footer cards appear in sequence, 100 ms apart (the journey stack is card 0)
+const cardIn = (i: number) => ({
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: false, amount: 0.3 },
+  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const, delay: i * 0.1 },
+});
 // ==========================================
 // Types & Data Contracts
 // ==========================================
@@ -184,9 +193,9 @@ export const FooterSection = () => {
         <JourneyStack />
         {/* Right Column: Experience, Education, Projects */}
         <div className="flex flex-col flex-1 gap-4">
-          {/* Top Row: Experience and Education */}
-          <div className="flex lg:flex-row flex-col flex-1 gap-8 bg-surface-panel p-6 rounded-lg">
-            <div className="flex flex-col flex-1 gap-2">
+          {/* Top Row: Experience and Education, one card each */}
+          <div className="flex lg:flex-row flex-col flex-1 gap-4">
+            <motion.div {...cardIn(1)} className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
               {/* Experience Section */}
               <p className="font-medium text-fg-tertiary text-lg">{t("experience")}</p>
               <div className="flex flex-col gap-4">
@@ -194,8 +203,8 @@ export const FooterSection = () => {
                   <ResumeItemComponent key={idx} {...item} />
                 ))}
               </div>
-            </div>
-            <div className="flex flex-col flex-1 gap-2">
+            </motion.div>
+            <motion.div {...cardIn(2)} className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
               {/* Education Section */}
               <p className="font-medium text-fg-tertiary text-lg">{t("education")}</p>
               <div className="flex flex-col gap-4">
@@ -203,18 +212,18 @@ export const FooterSection = () => {
                   <ResumeItemComponent key={idx} {...item} />
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
           {/* Middle Row: Projects and Extra Info */}
           <div className="flex lg:flex-row flex-col gap-4">
             {/* Projects Section */}
-            <div className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
+            <motion.div {...cardIn(3)} className="flex flex-col flex-1 gap-2 bg-surface-panel p-6 rounded-lg">
               <p className="font-medium text-fg-tertiary text-lg">{t("projects")}</p>
               <InfoList items={PROJECTS} />
-            </div>
+            </motion.div>
           </div>
           {/* Bottom Row: Additional Rows */}
-          <div className="flex lg:flex-row flex-col items-center gap-8 bg-surface-panel p-6 rounded-lg overflow-hidden">
+          <motion.div {...cardIn(4)} className="flex lg:flex-row flex-col items-center gap-8 bg-surface-panel p-6 rounded-lg overflow-hidden">
             <p className="lg:me-auto font-semibold text-fg-secondary text-2xl text-center">{t("letsChat")}</p>
             <div className="flex gap-4">
               {/* Desktop Copy Email Button */}
@@ -254,7 +263,7 @@ export const FooterSection = () => {
                 </div>
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </footer>

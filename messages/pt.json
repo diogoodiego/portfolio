@@ -15,7 +15,91 @@
   },
   "Bento": {
     "title": "Cases em destaque",
-    "subtitle": "Design system, componentes de visualização de dados e avaliação de usabilidade."
+    "subtitle": "Design system, componentes de visualização de dados e avaliação de usabilidade.",
+    "labels": {
+      "problem": "Problema",
+      "result": "Resultado",
+      "read": "Ler o case"
+    },
+    "cases": {
+      "croft": {
+        "problem": "Cada produto tinha a própria biblioteca de componentes, e os sistemas pareciam ser de empresas diferentes.",
+        "facts": [
+          {
+            "label": "Papel",
+            "value": "Design lead"
+          },
+          {
+            "label": "Time",
+            "value": "Time de front-end"
+          },
+          {
+            "label": "Ferramentas",
+            "value": "Figma e Storybook"
+          }
+        ],
+        "results": [
+          {
+            "value": "1 a 2 dias",
+            "label": "para prototipar uma tela que antes levava de 3 a 4"
+          }
+        ]
+      },
+      "depth": {
+        "problem": "Ajustar a faixa de profundidade no STRATVISION exigia 4 passos, repetidos dezenas de vezes por dia.",
+        "facts": [
+          {
+            "label": "Papel",
+            "value": "Pesquisa, design e desenvolvimento"
+          },
+          {
+            "label": "Período",
+            "value": "Junho de 2025, cerca de 2 semanas"
+          },
+          {
+            "label": "Produto",
+            "value": "STRATVISION"
+          }
+        ],
+        "results": [
+          {
+            "value": "30 s → 12 s",
+            "label": "na tarefa mais completa"
+          },
+          {
+            "value": "9 projetos",
+            "label": "da suíte STRATVISION usam o componente"
+          }
+        ]
+      },
+      "smp": {
+        "problem": "Só 1 em cada 3 usuários conseguia dizer se o poço estava adiantado ou atrasado em relação ao plano.",
+        "facts": [
+          {
+            "label": "Papel",
+            "value": "Product designer"
+          },
+          {
+            "label": "Time",
+            "value": "2 desenvolvedores, 1 PM e 1 diretor"
+          },
+          {
+            "label": "Período",
+            "value": "Agosto a setembro de 2026"
+          }
+        ],
+        "results": [
+          {
+            "value": "4 de 4",
+            "label": "usuários novos acertaram a resposta (antes, 1 de 3)"
+          },
+          {
+            "value": "2,5 s",
+            "label": "de tempo médio para responder"
+          }
+        ]
+      }
+    }
   },
   "Footer": {
     "aboutMeTitle": "Sobre mim",
