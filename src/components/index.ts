@@ -12,3 +12,4 @@ export * from './ProjectHoverCard';
 export * from './Sketch';
 export * from './JourneyStack';
 export * from './ImageSphere';
+export * from './JourneyDeck';

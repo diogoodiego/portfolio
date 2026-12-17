@@ -2,9 +2,11 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useInView } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { useTranslations } from "next-intl";
 import side from "../assets/side.png";
+import { Button } from "./Button";
+import { JourneyDeck } from "./JourneyDeck";
 
 interface JourneyItem {
   period: string;
@@ -20,6 +22,8 @@ const swipeHint = { x: { delay: 0.5, duration: 1.1, ease: "easeInOut", repeat: I
 export const JourneyStack = () => {
   const t = useTranslations("Journey");
   const tf = useTranslations("Footer");
+  const td = useTranslations("Deck");
+  const [deckOpen, setDeckOpen] = useState(false);
   const items = t.raw("items") as JourneyItem[];
   // The first card is the "about me" card; its text lives in Footer.aboutMeText.
   const cards = items.map((item, i) => (i === 0 ? { ...item, text: tf("aboutMeText") } : item));
@@ -95,6 +99,10 @@ export const JourneyStack = () => {
           );
         })}
       </div>
+      <Button variant="secondary" size="lg" fullWidth onClick={() => setDeckOpen(true)}>
+        {td("open")}
+      </Button>
+      <AnimatePresence>{deckOpen && <JourneyDeck onClose={() => setDeckOpen(false)} />}</AnimatePresence>
     </motion.div>
   );
 };

@@ -562,5 +562,102 @@
     "meta": "Other work",
     "title": "Geowellex Education (Jun/2024)",
     "text": "At the CEO's request, I designed and coded, in 1 month, a portal for clients to learn about Geowellex's training courses, with the syllabus, format and location of the classes. The portal was informational only, with no sign-up, and went offline when the company paused the courses. By my estimate, the course promoted on the portal trained more than 120 students."
+  },
+  "Deck": {
+    "open": "See my journey",
+    "close": "Close",
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "label": "My journey",
+    "slides": [
+      {
+        "period": "Natal, Brazil",
+        "title": "Diogo Santos",
+        "text": "Product designer for B2B products with complex data. I design real-time monitoring dashboards for oil and gas and the design systems behind them."
+      },
+      {
+        "period": "2017 – 2021",
+        "title": "Where I started",
+        "text": "The Web Development Technician course at IFRN taught me web development, a background I still use to work close to engineering."
+      },
+      {
+        "period": "2019 – 2021",
+        "title": "First jobs",
+        "text": "In 2019 I worked as a freelance UI designer for Assembleia Smart. From 2020 to 2021, at the IFRN Extension Center (DIATINF), I did UI design and front-end development."
+      },
+      {
+        "period": "2021",
+        "title": "Geowellex",
+        "text": "I joined Geowellex, which builds real-time well drilling monitoring software, as a front-end developer. The same year I moved to UX/UI."
+      },
+      {
+        "period": "2024",
+        "title": "Croft Design System",
+        "text": "Each product had its own component library, and they looked like they came from different companies. I led the creation of a design system from scratch with the front-end team and pushed for its adoption across the products.",
+        "stats": [
+          {
+            "value": "9 products",
+            "label": "use Croft"
+          },
+          {
+            "value": "1 to 2 days",
+            "label": "to prototype a screen that used to take 3 to 4"
+          }
+        ],
+        "media": "/assets/croft_banner_dark_animated.mp4"
+      },
+      {
+        "period": "2025",
+        "title": "Depth Track",
+        "text": "Adjusting the depth range in STRATVISION took 4 steps, repeated dozens of times a day. I redesigned the ruler so that it became the control itself, and I built the component.",
+        "stats": [
+          {
+            "value": "30 s → 12 s",
+            "label": "on the most complete task"
+          },
+          {
+            "value": "9 projects",
+            "label": "in the STRATVISION suite use the component"
+          }
+        ],
+        "media": "/assets/depth/preview.mp4"
+      },
+      {
+        "period": "2025",
+        "title": "Graduating from IFRN",
+        "text": "I finished my degree as a Technologist in Software Analysis and Development. My thesis was a heuristic evaluation of IFSolve, a web exam system from an academic project, where I logged 51 usability violations."
+      },
+      {
+        "period": "2026",
+        "title": "SMP Web",
+        "text": "Only 1 in 3 users could tell whether the well was ahead of or behind plan. I redesigned the indicators page and tested the new version with new users.",
+        "stats": [
+          {
+            "value": "4 of 4",
+            "label": "new users got the answer right"
+          },
+          {
+            "value": "2.5 s",
+            "label": "average time to answer"
+          }
+        ],
+        "media": "/assets/smp/revised.png"
+      },
+      {
+        "period": "At Geowellex",
+        "title": "How I work",
+        "text": "I am usually the only designer, working with 2 PMs and 3 developers, and I handle the process from discovery to delivery. When needed, I build in React. I design for geologists, engineers, petrophysicists and rig operators: few users, all highly specialized."
+      },
+      {
+        "period": "Today",
+        "title": "Current projects",
+        "text": "I am designing the new WellWatcher interface, with custom themes. I built UXBeholder, a desktop app I use to record and analyze Geowellex usability tests, and published Ceni, a Figma plugin. I also make motion for components and product videos."
+      },
+      {
+        "period": "Contact",
+        "title": "Let's talk",
+        "text": "I speak Portuguese and English (C1). To talk about designing products with complex data, reach me on LinkedIn or by email."
+      }
+    ]
   }
 }

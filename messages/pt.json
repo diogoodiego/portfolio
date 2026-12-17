@@ -562,5 +562,102 @@
     "meta": "Outros trabalhos",
     "title": "Geowellex Education (jun/2024)",
     "text": "A pedido do CEO, desenhei e programei, em 1 mês, um portal para que clientes conhecessem os cursos de capacitação da Geowellex, com ementa, formato e local das aulas. O portal era apenas informativo, sem inscrição, e saiu do ar quando a empresa pausou os cursos. Pela minha estimativa, o curso divulgado no portal formou mais de 120 alunos."
+  },
+  "Deck": {
+    "open": "Ver minha trajetória",
+    "close": "Fechar",
+    "prev": "Slide anterior",
+    "next": "Próximo slide",
+    "label": "Minha trajetória",
+    "slides": [
+      {
+        "period": "Natal, RN",
+        "title": "Diogo Santos",
+        "text": "Product designer em produtos B2B com dados complexos. Desenho dashboards de monitoramento em tempo real para óleo e gás e os design systems que os sustentam."
+      },
+      {
+        "period": "2017 – 2021",
+        "title": "Onde comecei",
+        "text": "No técnico em Informática para Internet do IFRN aprendi desenvolvimento web, base que uso até hoje para trabalhar perto da engenharia."
+      },
+      {
+        "period": "2019 – 2021",
+        "title": "Primeiros trabalhos",
+        "text": "Em 2019 trabalhei como UI designer freelancer para a Assembleia Smart. De 2020 a 2021, no Núcleo de Extensão do IFRN (DIATINF), fiz UI design e desenvolvimento front-end."
+      },
+      {
+        "period": "2021",
+        "title": "Geowellex",
+        "text": "Entrei como desenvolvedor front-end na Geowellex, que faz software de monitoramento de perfuração de poços em tempo real. No mesmo ano passei para UX/UI."
+      },
+      {
+        "period": "2024",
+        "title": "Croft Design System",
+        "text": "Cada produto tinha a própria biblioteca de componentes, e eles pareciam ser de empresas diferentes. Liderei a criação de um design system do zero com o time de front-end e defendi sua adoção nos produtos.",
+        "stats": [
+          {
+            "value": "9 produtos",
+            "label": "usam o Croft"
+          },
+          {
+            "value": "1 a 2 dias",
+            "label": "para prototipar uma tela que antes levava de 3 a 4"
+          }
+        ],
+        "media": "/assets/croft_banner_dark_animated.mp4"
+      },
+      {
+        "period": "2025",
+        "title": "Depth Track",
+        "text": "Ajustar a faixa de profundidade no STRATVISION exigia 4 passos, repetidos dezenas de vezes por dia. Redesenhei a régua para que ela mesma fosse o controle e programei o componente.",
+        "stats": [
+          {
+            "value": "30 s → 12 s",
+            "label": "na tarefa mais completa"
+          },
+          {
+            "value": "9 projetos",
+            "label": "da suíte STRATVISION usam o componente"
+          }
+        ],
+        "media": "/assets/depth/preview.mp4"
+      },
+      {
+        "period": "2025",
+        "title": "Formatura no IFRN",
+        "text": "Concluí o curso de Análise e Desenvolvimento de Sistemas. No TCC fiz a avaliação heurística do IFSolve, sistema web de provas de um projeto acadêmico, e registrei 51 violações de usabilidade."
+      },
+      {
+        "period": "2026",
+        "title": "SMP Web",
+        "text": "Só 1 em cada 3 usuários conseguia dizer se o poço estava adiantado ou atrasado em relação ao plano. Redesenhei a página de indicadores e testei a nova versão com usuários novos.",
+        "stats": [
+          {
+            "value": "4 de 4",
+            "label": "usuários novos acertaram a resposta"
+          },
+          {
+            "value": "2,5 s",
+            "label": "de tempo médio para responder"
+          }
+        ],
+        "media": "/assets/smp/revised.png"
+      },
+      {
+        "period": "Na Geowellex",
+        "title": "Como trabalho",
+        "text": "Costumo ser o único designer, ao lado de 2 PMs e 3 desenvolvedores, e cuido do processo do discovery à entrega. Quando precisa, implemento em React. Desenho para geólogos, engenheiros, petrofísicos e operadores de sonda: poucos usuários, todos muito especializados."
+      },
+      {
+        "period": "Hoje",
+        "title": "Projetos atuais",
+        "text": "Desenho a nova interface do WellWatcher, com temas customizáveis. Criei o UXBeholder, app desktop que uso para gravar e analisar os testes de usabilidade da Geowellex, e publiquei o Ceni, um plugin de Figma. Também faço motion para componentes e vídeos dos produtos."
+      },
+      {
+        "period": "Contato",
+        "title": "Vamos conversar",
+        "text": "Falo português e inglês (C1). Para conversar sobre design de produtos com dados complexos, me chame no LinkedIn ou por email."
+      }
+    ]
   }
 }
