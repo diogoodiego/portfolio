@@ -46,7 +46,7 @@ export const BentoSection = () => {
         return (
           <article
             key={c.key}
-            className="items-start gap-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)] py-16 lg:py-24"
+            className="content-center items-start gap-8 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)] py-16 lg:min-h-[85vh]"
           >
             <motion.div {...reveal()} className="flex flex-col gap-4">
               <span className="text-fg-tertiary tabular-nums">{c.year}</span>

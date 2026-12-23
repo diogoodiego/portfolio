@@ -122,9 +122,14 @@ export const StoryDot = () => {
     const follow = () => {
       const pts = points();
       const vh = scroller.clientHeight;
-      // Scroll offset that calls the ball to each point; words side by side still get their own stretch of scroll
-      const stops: number[] = [];
-      pts.forEach((p, i) => stops.push(i === 0 ? 0 : Math.max(stops[i - 1] + vh * 0.2, p.y - vh * 0.8)));
+      // Scroll offset that calls the ball to each point: when it enters the lower part of the screen.
+      const stops = pts.map((p, i) => (i === 0 ? 0 : p.y - vh * 0.8));
+      // Order is hero, section title, then problem and result of each case. The result waits until halfway
+      // to the next case, so both get the same time to be read, but never so late that it sits near the top of the screen.
+      for (let i = 3; i < stops.length; i += 2) {
+        const caseScroll = i + 1 < stops.length ? stops[i + 1] - stops[i - 1] : stops[i - 1] - stops[i - 3];
+        stops[i] = Math.min(stops[i - 1] + caseScroll / 2, pts[i].y - vh * 0.28);
+      }
       target = Math.max(0, stops.filter((s) => s <= scroller.scrollTop).length - 1);
       if (!leg && at !== target) {
         launch(pts);
