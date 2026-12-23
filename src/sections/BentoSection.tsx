@@ -31,7 +31,8 @@ export const BentoSection = () => {
     <section id="projects" className="flex flex-col bg-surface-canvas px-6 md:px-16 lg:px-12 py-4 lg:pt-24">
       <div className="flex md:flex-row flex-col flex-shrink-0 justify-between md:items-baseline gap-4 mb-8">
         <h2 className="font-bold text-fg-primary text-4xl md:text-5xl lg:text-6xl tracking-tight">
-          {t("title")}
+          {/* First surface the hero dot falls on */}
+          <span data-dot-word>{t("title")}</span>
         </h2>
         <p className="max-w-md text-fg-tertiary text-sm md:text-base md:text-right">
           {t("subtitle")}
