@@ -13,10 +13,12 @@ type SketchProps = {
   pill?: boolean;
   label?: string;
   className?: string;
+  /** Set to false to hold the drawing until the element is on screen */
+  play?: boolean;
 };
 
 /** Draws an outlined wireframe of the element, like a prototype being sketched, then reveals the real content. */
-export function Sketch({ children, delay = 0, radius = 0, pill = false, label, className = "" }: SketchProps) {
+export function Sketch({ children, delay = 0, radius = 0, pill = false, label, className = "", play = true }: SketchProps) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [r, setR] = useState(radius);
@@ -32,7 +34,7 @@ export function Sketch({ children, delay = 0, radius = 0, pill = false, label, c
     <div ref={ref} className={`relative ${className}`}>
       <motion.div
         initial={{ opacity: 0, filter: "blur(6px)" }}
-        animate={{ opacity: 1, filter: "blur(0px)" }}
+        animate={play && { opacity: 1, filter: "blur(0px)" }}
         transition={{ delay: delay + 1, duration: 0.6, ease: "easeOut" }}
       >
         {children}
@@ -42,7 +44,7 @@ export function Sketch({ children, delay = 0, radius = 0, pill = false, label, c
         aria-hidden
         className="absolute inset-0 text-fg-tertiary pointer-events-none"
         initial={{ opacity: 1 }}
-        animate={{ opacity: 0 }}
+        animate={play && { opacity: 0 }}
         transition={{ delay: delay + 1.5, duration: 0.5 }}
       >
         <svg className="absolute inset-0 w-full h-full overflow-visible">
@@ -55,7 +57,7 @@ export function Sketch({ children, delay = 0, radius = 0, pill = false, label, c
             stroke="currentColor"
             strokeWidth={1}
             initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
+            animate={play && { pathLength: 1 }}
             transition={{ delay, duration: 0.8, ease: draw }}
           />
         </svg>
@@ -64,7 +66,7 @@ export function Sketch({ children, delay = 0, radius = 0, pill = false, label, c
             key={pos}
             className={`absolute ${pos} bg-surface-canvas border border-current w-[7px] h-[7px]`}
             initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
+            animate={play && { scale: 1 }}
             transition={{ delay: delay + 0.6 + i * 0.04, duration: 0.2 }}
           />
         ))}
@@ -72,7 +74,7 @@ export function Sketch({ children, delay = 0, radius = 0, pill = false, label, c
           <motion.span
             className="-top-6 left-0 absolute text-[11px] text-fg-tertiary whitespace-nowrap"
             initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={play && { opacity: 1, y: 0 }}
             transition={{ delay: delay + 0.3, duration: 0.3 }}
           >
             {label}

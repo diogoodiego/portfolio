@@ -22,7 +22,7 @@
     },
     "cases": {
       "croft": {
-        "problem": "Cada produto tinha a própria biblioteca de componentes, e os sistemas pareciam ser de <k>empresas diferentes</k>.",
+        "problem": "Cada produto tinha a própria biblioteca de componentes, e os sistemas pareciam ser de empresas diferentes.",
         "facts": [
           {
             "label": "Papel",
@@ -45,7 +45,7 @@
         ]
       },
       "depth": {
-        "problem": "Ajustar a faixa de profundidade no STRATVISION exigia <k>4 passos</k>, repetidos dezenas de vezes por dia.",
+        "problem": "Ajustar a faixa de profundidade no STRATVISION exigia 4 passos, repetidos dezenas de vezes por dia.",
         "facts": [
           {
             "label": "Papel",
@@ -72,7 +72,7 @@
         ]
       },
       "smp": {
-        "problem": "Só <k>1 em cada 3 usuários</k> conseguia dizer se o poço estava adiantado ou atrasado em relação ao plano.",
+        "problem": "Só 1 em cada 3 usuários conseguia dizer se o poço estava adiantado ou atrasado em relação ao plano.",
         "facts": [
           {
             "label": "Papel",

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, Variants } from "framer-motion";
 import me from "@/assets/me.png";
-import { Navbar, Button, MusicPlayer, Sketch, SketchCanvas, StoryDot, StoryDotStart } from "@/components";
+import { Navbar, Button, MusicPlayer, Sketch, SketchCanvas } from "@/components";
 import { BentoSection } from "@/sections/BentoSection";
 import { FooterSection } from "@/sections/FooterSection";
 import { useTranslations } from "next-intl";
@@ -24,8 +24,6 @@ const widgetVariants: Variants = {
 
 export default function Home() {
   const t = useTranslations("Home");
-  // The last word and the full stop share a nowrap span, so the dot never wraps alone
-  const [, title, lastWord] = t("title").match(/^(.*\s)(\S+?)\.?$/)!;
 
   return (
     <main id="main-scroll" className="h-screen overflow-y-auto scroll-auto scrollbar-thumb-white/20 scrollbar-thin">
@@ -62,11 +60,7 @@ export default function Home() {
         <div className="z-10 relative flex flex-col justify-end items-start gap-4 sm:gap-8 p-6 sm:p-12 px-6 sm:px-12 md:px-16 lg:px-24 w-full lg:w-1/2 xl:w-2/5 h-full">
           <Sketch delay={0.5} radius={4} label="h1">
             <h1 className="drop-shadow-lg max-w-4xl font-medium text-fg-primary text-3xl sm:text-4xl md:text-5xl text-start leading-tight tracking-tight">
-              {title}
-              <span className="whitespace-nowrap">
-                {lastWord}
-                <StoryDotStart />
-              </span>
+              {t("title")}
             </h1>
           </Sketch>
           <Sketch delay={0.7} radius={4} label="p">
@@ -90,7 +84,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <StoryDot />
       <BentoSection />
       <FooterSection />
     </main>

@@ -13,4 +13,3 @@ export * from './Sketch';
 export * from './JourneyStack';
 export * from './Media';
 export * from './JourneyDeck';
-export * from './StoryDot';
