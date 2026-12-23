@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Copy, X } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { Button } from "./Button";
-import { SphereMedia } from "./ImageSphere";
+import { Media } from "./Media";
 
 interface Slide {
   period: string;
@@ -120,7 +120,7 @@ export const JourneyDeck = ({ onClose }: { onClose: () => void }) => {
             </div>
             {slide.media && (
               <div className="hidden lg:block relative bg-surface-panel shadow-2xl w-full aspect-video overflow-hidden">
-                <SphereMedia tile={slide.media} sizes="45vw" />
+                <Media src={slide.media} sizes="45vw" />
               </div>
             )}
           </motion.section>

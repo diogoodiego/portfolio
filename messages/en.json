@@ -17,13 +17,12 @@
     "title": "Featured work",
     "subtitle": "Design system, data-visualization components and usability evaluation.",
     "labels": {
-      "problem": "Problem",
       "result": "Result",
       "read": "Read the case"
     },
     "cases": {
       "croft": {
-        "problem": "Each product had its own component library, and the systems looked like they came from different companies.",
+        "problem": "Each product had its own component library, and the systems looked like they came from <k>different companies</k>.",
         "facts": [
           {
             "label": "Role",
@@ -46,7 +45,7 @@
         ]
       },
       "depth": {
-        "problem": "Adjusting the depth range in STRATVISION took 4 steps, repeated dozens of times a day.",
+        "problem": "Adjusting the depth range in STRATVISION took <k>4 steps</k>, repeated dozens of times a day.",
         "facts": [
           {
             "label": "Role",
@@ -73,7 +72,7 @@
         ]
       },
       "smp": {
-        "problem": "Only 1 in 3 users could tell whether the well was ahead of or behind plan.",
+        "problem": "Only <k>1 in 3 users</k> could tell whether the well was ahead of or behind plan.",
         "facts": [
           {
             "label": "Role",
