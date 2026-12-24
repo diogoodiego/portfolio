@@ -79,8 +79,8 @@ export const JourneyStack = () => {
                 <>
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-stone-950/20 mix-blend-overlay pointer-events-none" />
                   <div className="top-[45%] left-1/2 absolute font-black text-[240px] text-fg-primary/10 rotate-6 -translate-x-1/2 -translate-y-1/2 pointer-events-none">DIO</div>
-                  <Image src={side} alt="" draggable={false} className="bottom-[24%] -left-2 z-1 absolute opacity-20 blur-lg w-80 scale-x-[-1] pointer-events-none" />
-                  <Image src={side} alt="Diogo" draggable={false} className="bottom-[24%] -left-2 z-2 absolute w-[80%] scale-x-[-1] pointer-events-none" />
+                  <Image src={side} alt="" draggable={false} className="bottom-[7%] left-0 z-1 absolute opacity-20 blur-lg w-full scale-x-[-1] pointer-events-none" />
+                  <Image src={side} alt="Diogo" draggable={false} className="bottom-[7%] left-0 z-2 absolute w-full [mask-image:linear-gradient(black_50%,transparent_90%)] scale-x-[-1] pointer-events-none" />
                   <div className="z-3 absolute inset-0 bg-gradient-to-b from-60% from-orange-700/0 to-red-700 pointer-events-none" />
                   <div className="flex-1" />
                 </>
@@ -93,7 +93,7 @@ export const JourneyStack = () => {
               <div className="z-10 relative flex flex-col gap-1">
                 <span className={`text-fg-tertiary text-sm italic ${cardIdx === 0 ? "hidden" : ""}`}>{card.period}</span>
                 <h3 className={`font-medium text-fg-primary text-lg leading-snug ${cardIdx === 0 ? "hidden" : ""}`}>{card.title}</h3>
-                <p className={`text-fg-secondary leading-snug ${cardIdx === 0 ? "text-xs xl:text-sm" : "text-sm"}`}>{card.text}</p>
+                <p className={`text-fg-secondary leading-snug ${cardIdx === 0 ? "text-xs 2xl:text-sm" : "text-sm"}`}>{card.text}</p>
               </div>
             </motion.article>
           );
