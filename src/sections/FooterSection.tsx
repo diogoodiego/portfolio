@@ -179,7 +179,7 @@ export const FooterSection = () => {
   const PROJECTS: InfoItem[] = [
     { name: "SMP Web", meta: "26", href: "/smp-web", thumbnail: "/assets/smp/revised.png", roles: [t("projectRoles.uxResearch"), t("projectRoles.usability")], description: t("projectDesc.smp") },
     { name: "Croft Design System", meta: "24", href: "/croft", thumbnail: "/assets/croft-mockup.mp4", roles: [t("projectRoles.productDesign"), t("projectRoles.designSystem")], description: t("projectDesc.croft") },
-    { name: "Depth Track", meta: "24", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [t("projectRoles.uxUiDesign"), t("projectRoles.frontend")], description: t("projectDesc.depth") },
+    { name: "Depth Track", meta: "25", href: "/depth-track", thumbnail: "/assets/depth/preview.mp4", roles: [t("projectRoles.uxUiDesign"), t("projectRoles.frontend")], description: t("projectDesc.depth") },
     { name: "IFSolve Platform", meta: "23", href: "/ifsolve", thumbnail: "/assets/ifsolve/preview.mp4", roles: [t("projectRoles.uxResearch"), t("projectRoles.usability")], description: t("projectDesc.ifsolve") },
     { name: "Geowellex Education", meta: "24", href: "/geowellex", thumbnail: encodeURI("/assets/geox-education/FireShot Capture 001 - Geowellex Education - [www.geowellex.com].png"), roles: [t("projectRoles.uiDesign"), t("projectRoles.frontend")], description: t("projectDesc.geowellex") },
   ];

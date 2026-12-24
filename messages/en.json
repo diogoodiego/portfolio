@@ -22,7 +22,12 @@
     },
     "cases": {
       "croft": {
-        "problem": "Each product had its own component library, and the systems looked like they came from different companies.",
+        "tags": [
+          "Design system",
+          "Figma",
+          "Storybook"
+        ],
+        "description": "Design system for B2B dashboards: tokens, components and docs.",
         "facts": [
           {
             "label": "Role",
@@ -31,21 +36,17 @@
           {
             "label": "Team",
             "value": "Front-end team"
-          },
-          {
-            "label": "Tools",
-            "value": "Figma and Storybook"
           }
         ],
-        "results": [
-          {
-            "value": "1 to 2 days",
-            "label": "to prototype a screen that used to take 3 to 4"
-          }
-        ]
+        "results": []
       },
       "depth": {
-        "problem": "Adjusting the depth range in STRATVISION took 4 steps, repeated dozens of times a day.",
+        "tags": [
+          "UI component",
+          "Usability testing",
+          "Front-end"
+        ],
+        "description": "Redesign of the depth control in a real-time dashboard.",
         "facts": [
           {
             "label": "Role",
@@ -63,16 +64,21 @@
         "results": [
           {
             "value": "30 s → 12 s",
-            "label": "on the most complete task"
+            "label": "on the main task"
           },
           {
             "value": "9 projects",
-            "label": "in the STRATVISION suite use the component"
+            "label": "use the component"
           }
         ]
       },
       "smp": {
-        "problem": "Only 1 in 3 users could tell whether the well was ahead of or behind plan.",
+        "tags": [
+          "B2B dashboard",
+          "Data visualization",
+          "User research"
+        ],
+        "description": "Drilling dashboard redesign backed by user research and usability testing.",
         "facts": [
           {
             "label": "Role",
@@ -90,11 +96,11 @@
         "results": [
           {
             "value": "4 of 4",
-            "label": "new users got the answer right (before, 1 of 3)"
+            "label": "correct (before: 1 of 3)"
           },
           {
-            "value": "2.5 s",
-            "label": "average time to answer"
+            "value": "1 month",
+            "label": "from research to production"
           }
         ]
       }
@@ -102,7 +108,7 @@
   },
   "Footer": {
     "aboutMeTitle": "About me",
-    "aboutMeText": "I'm Diogo, a product designer at Geowellex, based in Natal, Brazil. I design interfaces for people who make decisions from real-time data: petroleum engineers, petrophysicists and rig operators. I work close to engineering: I hold a degree in Systems Analysis and Development and have shipped UI in React. Today I'm designing the new interface of WellWatcher, a real-time monitoring application for oil operations data, now in the refinement phase. I built UXBeholder, a desktop app for recording and analyzing usability sessions, which I use in Geowellex's tests.",
+    "aboutMeText": "I'm Diogo, a product designer at Geowellex, based in Natal, Brazil. I design interfaces for people who make decisions from real-time data: petroleum engineers, petrophysicists and rig operators. I work close to engineering: I hold a degree in Systems Analysis and Development and have shipped UI in React. Today I'm designing the new interface of WellWatcher, an app for real-time monitoring of oil operations, now in the final stretch. I built UXBeholder, a desktop app for recording and analyzing usability sessions, which I use in Geowellex's tests.",
     "experience": "Experience",
     "education": "Education",
     "projects": "Projects",
@@ -195,7 +201,7 @@
   },
   "DepthTrack": {
     "meta": "UX/UI Design & Engineering • Case study",
-    "title": "Depth Track: STRATVISION's depth ruler",
+    "title": "Depth Track: depth ruler",
     "summaryTitle": "Summary",
     "summary": {
       "head": [
@@ -206,49 +212,49 @@
       ],
       "rows": [
         [
-          "Research, design and development (individual)",
+          "Research, design and development (solo)",
           "Approval from 1 PM",
-          "June 2025, about 2 weeks",
+          "Jun/2025, about 2 weeks",
           "STRATVISION, Geowellex"
         ]
       ]
     },
-    "intro": "In STRATVISION, adjusting the depth range took 4 steps, and users make this adjustment dozens of times a day. I redesigned the depth ruler so that it works as the control itself. On the most complete task, time dropped from about 30 to 12 seconds. The component was adopted without training and is now in the 9 projects of the STRATVISION suite.",
+    "intro": "In STRATVISION, adjusting the depth range took 4 steps, and people do it dozens of times a day. I redesigned the ruler to be the control itself. On the most complete task, time dropped from about 30 to 12 seconds. The component was adopted without training and is now in the 9 projects of the STRATVISION suite.",
     "toc": {
-      "context": "Context",
-      "appeared": "Origin of the problem",
-      "problem": "Problem",
-      "constraint": "Constraint: avoiding a radical change",
-      "prototype": "Prototype with users",
-      "solution": "Solution",
-      "code": "Implementation",
+      "context": "Context: the piece everything else depends on",
+      "appeared": "How the problem surfaced",
+      "problem": "The problem",
+      "constraint": "The constraint: change without alarming",
+      "prototype": "Prototype with real users",
+      "solution": "The solution",
+      "code": "From design to code",
       "result": "Result",
       "after": "After launch",
       "limits": "Limitations",
-      "takeaways": "Takeaways"
+      "takeaways": "What I take away"
     },
-    "context1": "STRATVISION displays real-time drilling curves as a function of well depth and has 20 to 50 users. The depth ruler defines which interval appears on screen, so every analysis depends on it. A gain of a few seconds therefore repeats dozens of times a day for each user.",
-    "appeared1": "The change did not come from a request. I ran 9 in-person interviews (2 petroleum engineers, 3 geologists and 4 developers) about the product in general. Nobody mentioned the ruler, but it came up constantly while people worked. Because users were already used to it, there were no complaints.",
-    "appeared2": "I presented the problem to one of the PMs, who approved the work.",
+    "context1": "STRATVISION shows real-time drilling curves as a function of well depth, for 20 to 50 users. The depth ruler defines which interval is on screen, so every analysis goes through it. A gain of a few seconds repeats dozens of times a day, per user.",
+    "appeared1": "Nobody asked for this change. I ran 9 in-person interviews (2 petroleum engineers, 3 geologists and 4 developers) about the product in general. The ruler was not mentioned, but it came up all the time while people worked. Since they were already used to it, nobody complained.",
+    "appeared2": "I took the gap to one of the PMs, who approved the work.",
     "problemList": [
       {
-        "b": "Slowness:",
-        "t": "setting the range took 4 steps: filling in the minimum field, filling in the maximum field, selecting the scale and using the scroll bar."
+        "b": "Slow:",
+        "t": "setting the range took 4 steps: minimum field, maximum field, scale selection and scroll bar."
       },
       {
-        "b": "Poor legibility at zoomed-in scales:",
+        "b": "Illegible up close:",
         "t": "at the 1:25 scale, the depth marks were so far apart that the ruler looked empty."
       }
     ],
-    "constraint1": "The geology team is conservative and tends to reject radical changes even before testing them. For that reason, the new ruler could not stray far from the existing component. Instead of replacing the ruler with another control, I turned the ruler itself into the control, keeping it in a place users already looked at.",
-    "prototype1": "I explored a few ruler ideas and used all of them: each became part of the final version. I tested a Figma prototype with the same people I had interviewed, without giving instructions. They tried dragging to navigate and clicking the center column to change the scale, and I built those gestures into the component.",
-    "prototype2": "Two participants, a developer and a geologist, got stuck at the same point and asked \"what do I do?\". Since two different profiles had the same difficulty, I treated it as a design problem. The solution was a floating legend that appears on hover, inspired by game HUDs.",
-    "solution1": "The ruler now has three columns, each addressing one of the problems:",
+    "constraint1": "The geology team is conservative and tends to reject radical changes before even testing them. That is why the new ruler could not stray far from the current component. Instead of replacing the ruler with another control, I turned the ruler itself into the control, in a place users already looked at.",
+    "prototype1": "The other ruler ideas I sketched ended up incorporated into the final version. I tested a Figma prototype with the same people, without giving instructions. They tried dragging to navigate and clicking the center column to change the scale, and I built those gestures into the component.",
+    "prototype2": "Two participants, a developer and a geologist, got stuck at the same point and asked \"what do I do?\". Since two different profiles got stuck in the same way, I treated it as a design problem. The solution was a floating legend that appears on hover, inspired by game HUDs.",
+    "solution1": "The ruler became three columns, each solving one pain point:",
     "solutionTable": {
       "head": [
         "Column",
-        "Function",
-        "Problem solved"
+        "What it does",
+        "Pain point it solves"
       ],
       "rows": [
         [
@@ -268,51 +274,47 @@
         ]
       ]
     },
-    "code1": "Besides research and design, I implemented the component myself, without reducing the scope. Working on both fronts made it possible to go from the observed problem to delivery in about 2 weeks.",
+    "code1": "Besides researching and designing, I implemented the component on my own, without cutting anything from the scope. Being on both sides made it possible to go from the observed problem to delivery in about 2 weeks.",
     "result1": "I timed 3 geologists before and after the change.",
     "resultTable": {
       "head": [
         "Task",
-        "Before",
-        "After"
+        "Result"
       ],
       "rows": [
         [
           "Choose a scale and display a specific depth interval",
-          "~30 s",
-          "~12 s"
+          "From ~30 s to ~12 s"
         ],
         [
-          "Simple tasks (choose scale, choose top and base)",
-          "—",
+          "Simple tasks (scale only, or top and base only)",
           "1 to 5 s faster"
         ],
         [
           "Steps to set the range",
-          "4",
-          "1 gesture"
+          "From 4 to 1 gesture"
         ]
       ]
     },
     "result2": "The component was adopted without training and is now implemented in the 9 projects of the STRATVISION suite.",
-    "after1": "Some users could not find the fixed scales menu, such as 1:100. I am adding tooltips and guided tours to point out this feature in the interface, and studying more intuitive ways to offer this control.",
+    "after1": "Some users could not find the fixed scales menu, such as 1:100. I am adding tooltips and tours to leave these cues in the interface, and studying more intuitive ways to offer this control.",
     "limits": [
-      "Time was measured with 3 geologists, so the numbers indicate a trend and have no statistical value.",
+      "Time was measured with 3 geologists, so the numbers indicate direction, not statistical proof.",
       "There is no usage measurement in production."
     ],
-    "takeaways1": "Some UX problems never generate complaints, because people get used to them. In this case, observing real work and putting prototypes in users' hands early is what revealed the problem. Today I would invest more time in structured tests, including A/B tests, before settling on the solution."
+    "takeaways1": "Some UX problems never turn into complaints: people get used to them. Observing real work and putting prototypes in users' hands early is what revealed this one. Today I would invest more time in structured tests, including A/B tests, before settling on the solution."
   },
   "IfSolve": {
     "meta": "Other work",
     "title": "IFSolve: heuristic evaluation (Feb/2023)",
-    "text": "Academic project at IFRN: a web system of exams and questions for students and teachers, developed by a team of 6. I was responsible for design and front-end; the other 5 members handled front-end and back-end development. On my own, I carried out the full heuristic evaluation of the 9 screens, based on the Lista Eureca (Matos and Freire, 2023). I recorded 51 violations (5 critical, 16 severe, 14 moderate and 16 minor), prioritized the fixes by severity and proposed a new Home. The system was never used by IFRN, so the fixes were not implemented or tested.",
+    "text": "Academic project at IFRN: a web system of exams and questions for students and teachers, built by a team of 6 people. I took on design and front-end, alongside 5 other front-end and back-end devs. On my own, I carried out the full heuristic evaluation of the 9 screens, using the Lista Eureca (Matos and Freire, 2023). I recorded 51 violations (5 critical, 16 severe, 14 moderate and 16 minor), prioritized them by severity and redesigned the Home to fix the violations found on it. The system was never used by IFRN, so the fixes were not implemented or tested.",
     "findingsAltNew": "New Home interface",
     "findingsAltOld": "Old Home interface"
   },
   "SmpWeb": {
     "meta": "Case study: user research on SMP Web",
     "date": "Nov 13, 2026",
-    "title": "SMP Web: whether drilling is ahead of or behind plan",
+    "title": "SMP Web: drilling dashboard",
     "summaryTitle": "Summary",
     "summary": {
       "head": [
@@ -323,21 +325,21 @@
       ],
       "rows": [
         [
-          "Product designer: research, analysis, sketches and Figma prototypes",
-          "2 developers, 1 PM and 1 director",
-          "August to September 2026 (2 research rounds; in production since September 2026)",
+          "Product designer: research, analysis, sketches, Figma prototypes",
+          "2 devs, 1 PM, 1 director",
+          "Aug–Sep 2026 (2 research rounds, in production in Sep/2026)",
           "SMP Web, Geowellex"
         ]
       ]
     },
-    "intro": "On the SMP Web indicators page, only 1 in 3 users could tell whether the well was ahead of or behind plan. I replaced the comparison between two lines with a block that states the difference in meters. In validation, all 4 new users answered correctly, in 2.5 seconds on average. The block went into production one month after the first round.",
+    "intro": "On the SMP Web indicators page, only 1 in 3 users could tell whether drilling was keeping pace with the plan. Above the chart, I created a block that shows the difference in meters. In validation, 4 of 4 new users got it right. The block went into production one month after the first study.",
     "toc": {
       "context": "Context: why drilling delays matter",
-      "arrival": "Where the request came from",
-      "constraint": "Layout constraint",
-      "round1": "First test round",
-      "alternatives": "Alternatives considered",
-      "solution": "Solution",
+      "arrival": "How the problem arrived",
+      "constraint": "The constraint that guided the layout",
+      "round1": "First round: comparing versions",
+      "alternatives": "Alternatives and trade-offs",
+      "solution": "The solution",
       "team": "Decisions with the team",
       "validation": "Validation",
       "after": "After launch",
@@ -345,46 +347,46 @@
       "different": "What I would do differently",
       "sources": "Sources"
     },
-    "context1": "In offshore drilling, cost grows with rig time. For example, bp contracted the Noble Developer rig to drill 3 wells in Trinidad and Tobago over 240 days, at US$ 375 thousand per day. Identifying early that a well is behind makes it possible to act before the delay turns into cost.",
+    "context1": "In drilling, every rig day is expensive. Offshore, for example, bp contracted the Noble Developer rig for 3 wells in Trinidad and Tobago for 240 days, at US$ 375 thousand per day. Knowing early that the well is behind is what makes it possible to act before the delay turns into cost.",
     "contextSource": {
       "pre": "Source: ",
       "label": "OilNOW, Mar/2026",
       "href": "https://oilnow.gy/news/noble-rig-secures-375000-dayrate-contract-to-drill-wells-offshore-trinidad-and-tobago/",
       "post": "."
     },
-    "context2": "SMP Web is Geowellex's web software for monitoring well drilling. The indicators page is currently used by the rig team at the Geowellex tech center, a full rig already in operation, with 6 to 8 users in the base. The team's main question is whether drilling is keeping pace with the plan.",
-    "arrival1": "A director and the PM at Geowellex requested the page to display the indicators of a new performance analysis module. The deadline was short and no success metric had been defined for the interface, so I set my own criterion: in the interviews, users had to answer every indicator and the \"estimated versus actual\" reading correctly.",
-    "constraint1": "The screen cannot scroll, because the operator needs to see all the information at once. For that reason, I ruled out from the start any layout that grew vertically.",
-    "round1_1": "In August 2026, I tested two ways of displaying the charts with 3 users (2 geologists and 1 petroleum engineer), and also compared a bar chart with a donut chart. The main question was whether the well was ahead or behind. With the two-line chart, only 1 of the 3 answered correctly.",
-    "round1_2": "The difficulty is one of visual perception. Comparing two close lines requires estimating the distance between them, and that distance looks smaller than it actually is. The answer was in the chart, but users had to calculate it mentally.",
+    "context2": "SMP Web is Geowellex's web software for monitoring well drilling. Today the indicators page is used by the rig team at the Geowellex tech center, a full rig that is already drilling, with 6 to 8 users at the base. Their central question is: are we keeping pace with the plan?",
+    "arrival1": "A director and the PM at Geowellex asked for the page to house the indicators of a new performance analysis module. The deadline was short and no success metric had been defined for the interface, so I set my own: in the interviews, every indicator and the \"expected vs. observed\" (planned vs. actual) reading had to be answered correctly.",
+    "constraint1": "The screen cannot scroll. The operator needs to see all the information at once, so any layout that grows vertically was ruled out from the start.",
+    "round1_1": "In August 2026, I tested two versions of the chart layout with 3 users (2 geologists and 1 petroleum engineer), and also bars vs. donut. The key question was whether the well was ahead or behind. With the two-line chart, only 1 of the 3 got it right.",
+    "round1_2": "The reason is perceptual. Comparing two lines that come close together forces you to estimate the distance between them, and that distance looks smaller than it is. The answer was in the chart, but users had to work it out in their heads.",
     "alternatives": [
       {
-        "b": "Several small cards or one larger grouped card:",
-        "t": "both versions worked. The difference in reading time was under 2 seconds, so space became the deciding criterion. A larger card spends less room on margin, gap and padding, which matters on a screen without scrolling. The version with the larger grouped card went to production."
+        "b": "Several small cards vs. one larger grouped card:",
+        "t": "both worked. The difference in reading time was under 2 seconds, so space was the deciding criterion. A larger card spends less space on margins and spacing, which matters on a screen without scrolling. The version with the larger grouped card went to production."
       },
       {
         "b": "Chart order:",
-        "t": "while prototyping, I asked a geologist how important each chart was and arranged the blocks in a Z layout, from most to least important. I then validated this order with other geologists and cabin operators, in the interviews and in informal day-to-day conversations."
+        "t": "while prototyping, I asked a geologist how important each chart was and arranged the blocks in a Z layout, from most to least important. I validated this order with other geologists and cabin operators, in the interviews and in quick day-to-day conversations."
       },
       {
-        "b": "Difference shown as a number:",
-        "t": "according to Cleveland and McGill's hierarchy of graphical perception, an explicit number removes the estimate the chart required. For that reason, the block shows the difference in meters, such as +1.61 m."
+        "b": "Writing the difference instead of drawing it:",
+        "t": "Cleveland and McGill's perception studies show that judging the vertical distance between two curves is an imprecise reading. Writing the number removes that estimate. That is why the block shows the difference in meters, for example +1.61 m."
       }
     ],
     "solution1": "The progress block sits above the chart and shows the difference in meters from the plan, with a progress bar to the final depth.",
     "solutionList": [
       {
-        "b": "Component reuse:",
-        "t": "I used the progress block pattern that already existed in other Geowellex systems. This brought consistency across products and reduced development effort, at the cost of less visual freedom."
+        "b": "Reuse instead of a new component:",
+        "t": "I used the progress block pattern that already existed in other Geowellex systems. We gained consistency across products and less development effort, in exchange for less visual freedom."
       },
       {
-        "b": "Chart kept:",
-        "t": "the planned versus actual line sits below the block, for those who need the detail."
+        "b": "The chart stays:",
+        "t": "the planned vs. actual line sits below the block, for those who need the detail."
       }
     ],
-    "team1": "In the final review with the PM and the developers, we changed the card order to put \"actual versus expected\" first. No item of the proposal was cut.",
-    "team2": "The required pace status, the comparison between average and required pace, and the projected finish date came out of a conversation between a developer, a geologist and the PM. The geologists approved the idea, and the implementation had low logic and development complexity, so these elements went in without formal testing.",
-    "validation1": "In September 2026, I tested the block with 4 new participants (2 geologists and 2 cabin operators), using the same question. The sessions were recorded and analyzed in UXBeholder, a usability session analysis tool I developed.",
+    "team1": "In the final review with the PM and devs, we changed the card order to put \"expected vs. observed\" first. It was a refinement: nothing in the proposal was cut.",
+    "team2": "The required pace status, average vs. required pace and the projected finish date came out of a conversation between a dev, a geologist and the PM. The geologists approved the idea and it had low logic and development complexity, so it went straight in, without formal testing.",
+    "validation1": "In September 2026, I tested the block with 4 new participants (2 geologists and 2 cabin operators), with the same question. The sessions were recorded and analyzed in UXBeholder, a usability session analysis tool I developed myself.",
     "validationTable": {
       "head": [
         "Round",
@@ -399,7 +401,7 @@
           "Two-line chart",
           "3",
           "1 of 3",
-          "—"
+          "Not measured"
         ],
         [
           "2 (Sep/2026)",
@@ -410,14 +412,14 @@
         ]
       ]
     },
-    "validation2": "The geologists, the profile that struggled most in the first round, all answered correctly in the second.",
-    "after1": "The block has been in production since September 2026. Post-launch follow-up revealed another problem: 2 users could not find the date selector for viewing the full progress of the well's status. The fix is in progress.",
+    "validation2": "The geologists, who struggled most in the first round, all got it right in the second.",
+    "after1": "The block has been in production since September 2026. Follow-up revealed a new problem: 2 users could not find the date selection to see the full progress of the well's status. I am already working on the fix.",
     "limits": [
-      "The sample is small (7 people across two rounds), so the results indicate a trend and have no statistical value.",
-      "Other components on the page changed at the same time, which prevents attributing the improvement to the block alone.",
+      "The sample is small (7 people across two rounds). The results indicate direction, not statistical proof.",
+      "Other components on the page changed at the same time, so the improvement cannot be attributed to the block alone.",
       "The pace and projected date elements have not been tested with users yet."
     ],
-    "different1": "The first round tested too many elements in a single session: two chart formats and the comparison between bars and donut. One participant even asked whether the test was almost over. Today I would run A/B tests with smaller changes between versions and split the sessions across at least 3 days, each dedicated to one part of the screen.",
+    "different1": "The first round tested too many things at once: two chart formats and bars vs. donut in the same session. One participant even asked whether it was almost over. Today I would run A/B tests with smaller changes between versions and split the sessions across at least 3 days, each focused on one part of the screen.",
     "sources": [
       {
         "pre": "",
@@ -560,7 +562,7 @@
   "Geowellex": {
     "meta": "Other work",
     "title": "Geowellex Education (Jun/2024)",
-    "text": "At the CEO's request, I designed and coded, in 1 month, a portal for clients to learn about Geowellex's training courses, with the syllabus, format and location of the classes. The portal was informational only, with no sign-up, and went offline when the company paused the courses. By my estimate, the course promoted on the portal trained more than 120 students."
+    "text": "At the CEO's request, I designed and coded in 1 month a portal for clients to learn about Geowellex's training courses: syllabus, format and class location. The portal was informational only, with no sign-up, and went offline when the company paused the courses. More than 120 students graduated from the course it promoted, according to an internal estimate."
   },
   "Deck": {
     "open": "See my journey",

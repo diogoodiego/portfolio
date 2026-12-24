@@ -28,7 +28,7 @@ const COLUMNS = "grid xl:grid-cols-[minmax(0,16fr)_minmax(0,5fr)]";
 // The cases draw faster than the hero: at this speed the whole drawing, from the first line to the button, takes 0.8s
 const SPEED = 2.75;
 
-/** Grid line that draws itself once */
+/** Grid line that draws itself once. It sits over the media, in a solid color so it shows on dark and on bright images. */
 const Line = ({ play, vertical = false, delay = 0, className = "" }: { play: boolean; vertical?: boolean; delay?: number; className?: string }) => {
   const reduce = useReducedMotion();
   const axis = vertical ? "scaleY" : "scaleX";
@@ -38,7 +38,7 @@ const Line = ({ play, vertical = false, delay = 0, className = "" }: { play: boo
       initial={{ [axis]: 0 }}
       animate={(play || !!reduce) && { [axis]: 1 }}
       transition={{ duration: reduce ? 0 : 1 / SPEED, delay: delay / SPEED, ease: [0.65, 0, 0.35, 1] }}
-      className={`absolute bg-line-default pointer-events-none ${vertical ? "inset-y-0 w-px origin-top" : "inset-x-0 h-px origin-left"} ${className}`}
+      className={`z-10 absolute bg-[color-mix(in_srgb,var(--text-primary)_30%,var(--surface-canvas))] pointer-events-none ${vertical ? "inset-y-0 w-px origin-top" : "inset-x-0 h-px origin-left"} ${className}`}
     />
   );
 };
@@ -63,6 +63,7 @@ const CaseRow = ({ c, last }: { c: Case; last: boolean }) => {
   const t = useTranslations("Bento");
   const root = useRef<HTMLElement>(null);
   const [play, setPlay] = useState(false);
+  const tags = t.raw(`cases.${c.key}.tags`) as string[];
   const facts = t.raw(`cases.${c.key}.facts`) as Fact[];
   const results = t.raw(`cases.${c.key}.results`) as Result[];
 
@@ -81,7 +82,7 @@ const CaseRow = ({ c, last }: { c: Case; last: boolean }) => {
   }, []);
 
   return (
-    <article ref={root} className="relative overflow-x-clip">
+    <article ref={root} className="isolate relative overflow-x-clip">
       <Line play={play} className="top-0" />
       {/* The top line of the next case closes this one */}
       {last && <Line play={play} delay={0.2} className="bottom-0" />}
@@ -105,6 +106,8 @@ const CaseRow = ({ c, last }: { c: Case; last: boolean }) => {
               className="block relative bg-surface-panel w-full aspect-video overflow-hidden"
             >
               <Media src={c.banner} position={c.position} sizes="(min-width: 1280px) 72vw, 100vw" />
+              {/* Stacked layout: closes the media above the text */}
+              <Line play={play} delay={0.2} className="xl:hidden bottom-0" />
             </Link>
           </Sketch>
 
@@ -113,18 +116,25 @@ const CaseRow = ({ c, last }: { c: Case; last: boolean }) => {
               <Sketch play={play} speed={SPEED} delay={0.1} label="h3">
                 <span className="text-fg-tertiary tabular-nums">{c.year}</span>
                 <h3 className="font-bold text-fg-primary text-4xl min-[112rem]:text-5xl tracking-tight">{c.name}</h3>
+                <ul className="flex flex-wrap gap-1.5 mt-3">
+                  {tags.map((tag) => (
+                    <li key={tag} className="bg-surface-raised px-2 py-0.5 rounded text-fg-secondary text-xs">{tag}</li>
+                  ))}
+                </ul>
               </Sketch>
             </div>
             <div>
               <Sketch play={play} speed={SPEED} delay={0.2} label="p">
-                <p className="text-fg-secondary text-lg xl:text-base min-[112rem]:text-lg leading-snug">{t(`cases.${c.key}.problem`)}</p>
+                <p className="text-fg-secondary text-lg xl:text-base min-[112rem]:text-lg leading-snug">{t(`cases.${c.key}.description`)}</p>
               </Sketch>
             </div>
             {results.map((r, i) => (
               <div key={r.value}>
                 <Sketch play={play} speed={SPEED} delay={0.3 + i * 0.1} label="result">
-                  <span className="block font-bold text-fg-primary text-3xl xl:text-2xl min-[112rem]:text-3xl tracking-tight tabular-nums">{r.value}</span>
-                  <span className="text-fg-secondary text-sm">{r.label}</span>
+                  <p className="text-fg-secondary text-sm">
+                    <strong className="block font-bold text-fg-primary text-3xl xl:text-2xl min-[112rem]:text-3xl tracking-tight tabular-nums">{r.value}</strong>{" "}
+                    {r.label}
+                  </p>
                 </Sketch>
               </div>
             ))}
